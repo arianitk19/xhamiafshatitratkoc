@@ -1,40 +1,99 @@
 {
   "name": "Xhamia e Fshatit Ratkoc",
   "short_name": "Xhamia Ratkoc",
-  "description": "Aplikacioni zyrtar i Xhamise se Fshatit Ratkoc - Rahovec, Kosove. Kohe namazi nga Bashkesia Islame e Kosoves (BIK).",
+  "description": "Aplikacioni zyrtar i Xhamisë së Fshatit Ratkoc — Rahovec, Kosovë. Kohët e namazit sipas BIK, Kurani me audio, kibla, tesbih, dhikri dhe kalendari islam.",
   "id": "/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
-  "background_color": "#0B1020",
+  "background_color": "#070A16",
   "theme_color": "#0B1020",
   "lang": "sq",
   "dir": "ltr",
-  "categories": ["lifestyle", "education", "religion"],
+  "categories": [
+    "lifestyle",
+    "education",
+    "religion"
+  ],
   "icons": [
-    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "assets/icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ],
   "shortcuts": [
     {
-      "name": "Kohet e Namazit",
+      "name": "Kohët e namazit",
       "short_name": "Namazi",
       "url": "./index.html?tab=namazi",
-      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Kurani",
       "short_name": "Kurani",
       "url": "./index.html?tab=kurani",
-      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
-      "name": "Galeria",
-      "short_name": "Galeri",
-      "url": "./index.html?tab=galeria",
-      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "name": "Kibla",
+      "short_name": "Kibla",
+      "url": "./index.html?tab=ibadeti&v=qibla",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tesbihu",
+      "short_name": "Tesbihu",
+      "url": "./index.html?tab=ibadeti&v=tesbih",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

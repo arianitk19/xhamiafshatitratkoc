@@ -68,11 +68,13 @@ async function _showNotification(title,body,tag,data){
 
 function _id(d,p,k){return d+':'+p+':'+k}
 function _offset(k){if(k==='pre10')return-10*60000;if(k==='pre5')return-5*60000;return 0}
+const GEN={Fajr:'sabahut',Dhuhr:'drekës',Asr:'ikindisë',Maghrib:'akshamit',Isha:'jacisë'};
 function _msg(p,k){
   const L=(global.XR_Prayer&&global.XR_Prayer.PRAYER_LABELS[p])||p;
-  if(k==='pre10')return{title:L+' - afrohet',body:'Koha e '+L.toLowerCase()+' hyn pas 10 minutash.'};
-  if(k==='pre5')return{title:L+' - afrohet',body:'Edhe 5 minuta deri ne kohen e '+L.toLowerCase()+'.'};
-  return{title:'Hyri koha e '+L.toLowerCase(),body:'Allahu Ekber! Eja per namaz.'};
+  const g=GEN[p]||L.toLowerCase();
+  if(k==='pre10')return{title:L+' · afrohet',body:'Koha e '+g+' hyn pas 10 minutash.'};
+  if(k==='pre5')return{title:L+' · afrohet',body:'Edhe 5 minuta deri në kohën e '+g+'.'};
+  return{title:'Hyri koha e '+g,body:'Allahu Ekber! Eja në namaz.'};
 }
 
 async function _clearTimers(){for(const id of _rt.timers.keys())clearTimeout(_rt.timers.get(id));_rt.timers.clear()}
@@ -136,13 +138,22 @@ async function enable(){
   return'granted';
 }
 async function disable(){await global.XR_Storage.setPrefs({notificationsEnabled:false});await _clearTimers()}
-async function testNotification(){const ok=await _showNotification('Xhamia Ratkoc','Njoftim prove - sistemi funksionon.','test',{});vibrate([60,40,60]);return ok}
+async function testNotification(){const ok=await _showNotification('Xhamia Ratkoc','Njoftim prove — sistemi funksionon.','test',{});vibrate([60,40,60]);return ok}
 
 async function init(){
   if(_rt.initialized)return;
   _rt.initialized=true;
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')rebuildSchedule()});
-  document.addEventListener('prefs:changed',function(){rebuildSchedule()});
+  let _lastVis=0;
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-_lastVis>20000){_lastVis=Date.now();rebuildSchedule()}});
+  // Rindërto orarin vetëm kur ndryshojnë cilësimet që e prekin (dhe me debounce),
+  // jo në çdo shkrim të preferencave.
+  let _rb=null;
+  const RELEVANT=['notificationsEnabled','adhanEnabled','prayerSource','location','ikamet'];
+  document.addEventListener('prefs:keys',function(ev){
+    const ks=(ev.detail&&ev.detail.keys)||[];
+    if(!ks.some(function(k){return RELEVANT.indexOf(k)>=0}))return;
+    clearTimeout(_rb);_rb=setTimeout(function(){rebuildSchedule()},400);
+  });
   document.addEventListener('prayer:source-changed',function(){rebuildSchedule()});
   global.addEventListener('online',function(){rebuildSchedule()});
   await rebuildSchedule();

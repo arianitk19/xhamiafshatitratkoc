@@ -450,7 +450,7 @@ function setupMediaSession(meta){
   if(!('mediaSession' in navigator))return;
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
-      title:meta.sq+' — '+meta.m,artist:reciterLabel(),album:'Kurani Famelartë',
+      title:meta.sq+' — '+meta.m,artist:reciterLabel(),album:'Kurani Famëlartë',
       artwork:[{src:'assets/icons/icon.svg',sizes:'512x512',type:'image/svg+xml'}]
     });
     navigator.mediaSession.setActionHandler('play',function(){Q.audio.play()});

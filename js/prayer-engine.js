@@ -167,6 +167,7 @@ function bikLookup(data,date){
   const entry=arr.find(function(d){return d.day===day});
   if(!entry)return null;
   return{
+    Imsak:entry.imsak?String(entry.imsak).replace('.',':'):null,
     Fajr:String(entry.fajr).replace('.',':'),
     Sunrise:String(entry.sunrise).replace('.',':'),
     Dhuhr:String(entry.dhuhr).replace('.',':'),
@@ -236,12 +237,23 @@ async function fetchFromAladhan(date,lat,lng,m,sch,tz){
     if(!j||!j.data||!j.data.timings)return null;
     const t=j.data.timings;
     const strip=function(s){return typeof s==='string'?s.split(' ')[0]:s};
-    return{Fajr:strip(t.Fajr),Sunrise:strip(t.Sunrise),Dhuhr:strip(t.Dhuhr),Asr:strip(t.Asr),Maghrib:strip(t.Maghrib),Isha:strip(t.Isha)};
+    return{Imsak:strip(t.Imsak),Fajr:strip(t.Fajr),Sunrise:strip(t.Sunrise),Dhuhr:strip(t.Dhuhr),Asr:strip(t.Asr),Maghrib:strip(t.Maghrib),Isha:strip(t.Isha)};
   }catch(e){return null}
 }
 
 /* ---------- Main API ---------- */
-async function getForDate(date){
+/* Normalizon "6:02" -> "06:02" qe te gjitha kohet te jene uniforme. */
+function normalizeTimes(times){
+  if(!times)return times;
+  const out={};
+  for(const k in times){const m=hhmmToMin(times[k]);out[k]=m==null?times[k]:minToHHMM(m)}
+  return out;
+}
+const _memDay=new Map(); // cache ne memorie per burimet online (shmang thirrjet e perseritura)
+let _lastSyncWrite=0;
+
+async function getForDate(date,opts){
+  opts=opts||{};
   const prefs=await global.XR_Storage.getPrefs();
   const source=currentSource||prefs.prayerSource||'bik';
   const id=ymd(date)+':'+source;
@@ -264,9 +276,11 @@ async function getForDate(date){
       times=applyCityOffset(times,prefs.location.cityOffset||0);
     }
   }else{
-    if(navigator.onLine){
+    const mem=_memDay.get(id);
+    if(mem&&Date.now()-mem.ts<30*60000){times=Object.assign({},mem.times);networkUsed=true}
+    if(!times&&navigator.onLine){
       times=await fetchFromAladhan(date,prefs.location.lat,prefs.location.lng,cfg.method,cfg.school,prefs.location.tz||cfg.timezone);
-      if(times)networkUsed=true;
+      if(times){networkUsed=true;_memDay.set(id,{times:Object.assign({},times),ts:Date.now()})}
     }
     if(!times){
       const c=await global.XR_Storage.getPrayerDay(id);
@@ -275,8 +289,8 @@ async function getForDate(date){
     if(!times)times=computeLocalBIK(date,prefs.location.lat,prefs.location.lng,cfg.school);
   }
 
-  // Rregulli i fiksuar: Lindja = Sabahu + 40 min (dinamike, per cdo burim).
-  times=enforceSunriseRule(times);
+  // Rregulli i fiksuar: Sabahu = Lindja - 40 min (dinamike, per cdo burim).
+  times=normalizeTimes(enforceSunriseRule(normalizeTimes(times)));
 
   const hijri=gregorianToHijri(date);
   const rec={
@@ -287,12 +301,54 @@ async function getForDate(date){
     verified:verified,
     computed:!networkUsed&&!verified
   };
-  if(networkUsed||verified){
+  if(!opts.silent&&networkUsed){
     // Fire-and-forget: mos e blloko kthimin nese IndexedDB ngec (p.sh. ne file://).
     try{global.XR_Storage.savePrayerDay(rec).catch(function(){})}catch(e){}
-    try{global.XR_Storage.setPrefs({lastSync:Date.now()}).catch(function(){})}catch(e){}
+    // Shkruaj "lastSync" rralle — me pare shkruhej ne cdo thirrje dhe shkaktonte
+    // nje cikel te pafund me njoftimet (qindra shkrime ne sekonde).
+    if(Date.now()-_lastSyncWrite>10*60000){
+      _lastSyncWrite=Date.now();
+      try{global.XR_Storage.setPrefs({lastSync:Date.now()}).catch(function(){})}catch(e){}
+    }
   }
   return rec;
+}
+
+/* Kohet per nje muaj te tere (per kalendarin mujor). Nuk ruan asgje. */
+async function getMonth(year,monthIdx){
+  const prefs=await global.XR_Storage.getPrefs();
+  const source=currentSource||prefs.prayerSource||'bik';
+  const days=new Date(year,monthIdx+1,0).getDate();
+  const out=[];
+  if(source!=='bik'&&navigator.onLine){
+    const cfg=SOURCES[source];
+    try{
+      const u=new URL('https://api.aladhan.com/v1/calendar/'+year+'/'+(monthIdx+1));
+      u.searchParams.set('latitude',String(prefs.location.lat));
+      u.searchParams.set('longitude',String(prefs.location.lng));
+      u.searchParams.set('method',String(cfg.method));
+      u.searchParams.set('school',String(cfg.school));
+      u.searchParams.set('timezonestring',prefs.location.tz||cfg.timezone);
+      const ctrl=new AbortController();const tm=setTimeout(function(){ctrl.abort()},9000);
+      const res=await fetch(u.toString(),{signal:ctrl.signal});clearTimeout(tm);
+      if(res.ok){
+        const j=await res.json();
+        if(j&&Array.isArray(j.data)&&j.data.length>=days){
+          const strip=function(x){return typeof x==='string'?x.split(' ')[0]:x};
+          for(let d=1;d<=days;d++){
+            const t=j.data[d-1].timings;
+            const date=new Date(year,monthIdx,d);
+            const times=normalizeTimes(enforceSunriseRule(normalizeTimes({Imsak:strip(t.Imsak),Fajr:strip(t.Fajr),Sunrise:strip(t.Sunrise),Dhuhr:strip(t.Dhuhr),Asr:strip(t.Asr),Maghrib:strip(t.Maghrib),Isha:strip(t.Isha)})));
+            const h=gregorianToHijri(date);
+            out.push({id:ymd(date)+':'+source,date:ymd(date),source:source,times:times,hijri:h,hijriSq:formatHijriSq(h),verified:false,computed:false});
+          }
+          return out;
+        }
+      }
+    }catch(e){}
+  }
+  for(let d=1;d<=days;d++)out.push(await getForDate(new Date(year,monthIdx,d),{silent:true}));
+  return out;
 }
 
 async function getToday(){return getForDate(new Date())}
@@ -315,7 +371,7 @@ async function nextPrayer(now){
   const cn=currentAndNext(today,now);
   if(cn.next&&cn.next.tomorrow){
     const t=new Date();t.setDate(t.getDate()+1);
-    const tom=await getForDate(t);
+    const tom=await getForDate(t,{silent:true});
     const t0=new Date(t);t0.setHours(0,0,0,0);
     cn.next={key:'Fajr',label:LABELS.Fajr,date:parseTimeToDate(t0,tom.times.Fajr),tomorrow:true};
   }
@@ -324,6 +380,14 @@ async function nextPrayer(now){
 async function currentPrayer(now){const t=await getToday();return currentAndNext(t,now).current}
 
 async function preloadBIKData(){return loadBIKData()}
+/* Ngjarjet islame zyrtare nga takvimi i BIK (nese ekzistojne ne JSON). */
+async function getOfficialEvents(){
+  const d=await loadBIKData();
+  if(!d||!d.metadata)return{};
+  const out={};
+  Object.keys(d.metadata).forEach(function(k){if(k.indexOf('islamic_events')===0)Object.assign(out,d.metadata[k])});
+  return out;
+}
 
-global.XR_Prayer={PRAYER_LABELS:LABELS,SOURCES:SOURCES,ORDER:ORDER,PRAYER_ORDER:PRAYER_ORDER,setSource:setSource,getSource:getSource,getForDate:getForDate,getToday:getToday,nextPrayer:nextPrayer,currentPrayer:currentPrayer,currentAndNext:currentAndNext,formatTime:formatTime,formatCountdown:formatCountdown,parseTimeToDate:parseTimeToDate,gregorianToHijri:gregorianToHijri,formatHijriSq:formatHijriSq,ymd:ymd,preloadBIKData:preloadBIKData,BIK_JSON_URL:BIK_JSON_URL};
+global.XR_Prayer={PRAYER_LABELS:LABELS,SOURCES:SOURCES,ORDER:ORDER,PRAYER_ORDER:PRAYER_ORDER,setSource:setSource,getSource:getSource,getForDate:getForDate,getMonth:getMonth,hhmmToMin:hhmmToMin,minToHHMM:minToHHMM,LABELS:LABELS,getToday:getToday,nextPrayer:nextPrayer,currentPrayer:currentPrayer,currentAndNext:currentAndNext,formatTime:formatTime,formatCountdown:formatCountdown,parseTimeToDate:parseTimeToDate,gregorianToHijri:gregorianToHijri,formatHijriSq:formatHijriSq,ymd:ymd,preloadBIKData:preloadBIKData,getOfficialEvents:getOfficialEvents,BIK_JSON_URL:BIK_JSON_URL};
 })(window);

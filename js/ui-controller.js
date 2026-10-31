@@ -10,7 +10,8 @@ const state={
   currentPrayerKey:null,currentPrayerDate:null,
   timers:{clock:null,refresh:null},
   deferredInstallPrompt:null,
-  gallery:{images:[],currentIndex:0,touchStartX:0,touchEndX:0}
+  gallery:{images:[],currentIndex:0,touchStartX:0,touchEndX:0},
+  viewDate:null,viewRec:null   // dita qe shikohet ne faqen e namazit (null = sot)
 };
 
 /* ====== GALLERY: edit this array to add your real photos.
@@ -20,12 +21,14 @@ const state={
  *   { src: '', title: '...' }  -- placeholder (shows nice gradient placeholder)
  */
 const GALLERY_ITEMS = [
-  { src:'assets/gallery/xhamiaa1.jpg', title:'Pamja jashtme' },
-  { src:'assets/gallery/xhamiajasht2.jpg', title:'Pamje e Jashtme' },
-  { src:'assets/gallery/xhamiabrenda1.jpg', title:'Brenda' },
-  { src:'assets/gallery/xhamiabrenda5.jpg', title:'Brenda' },
-  { src:'assets/gallery/xhamiabrenda3.jpg', title:'Brenda' },
-  { src:'assets/gallery/xhamiajasht1.jpg', title:'Minarja' }
+  { src:'assets/bg/xhamia-front.jpg', thumb:'assets/gallery/thumbs/xhamia-front.webp', title:'Xhamia në perëndim të diellit', tag:'Dron' },
+  { src:'assets/bg/xhamia-aerial.jpg', thumb:'assets/gallery/thumbs/xhamia-aerial.webp', title:'Ratkoci nga lart', tag:'Dron' },
+  { src:'assets/gallery/xhamiaa1.jpg', thumb:'assets/gallery/thumbs/xhamiaa1.webp', title:'Pamja e jashtme natën', tag:'Jashtë' },
+  { src:'assets/gallery/xhamiajasht2.jpg', thumb:'assets/gallery/thumbs/xhamiajasht2.webp', title:'Pamje e jashtme', tag:'Jashtë' },
+  { src:'assets/gallery/xhamiabrenda1.jpg', thumb:'assets/gallery/thumbs/xhamiabrenda1.webp', title:'Brenda xhamisë', tag:'Brenda' },
+  { src:'assets/gallery/xhamiabrenda5.jpg', thumb:'assets/gallery/thumbs/xhamiabrenda5.webp', title:'Brenda xhamisë', tag:'Brenda' },
+  { src:'assets/gallery/xhamiabrenda3.jpg', thumb:'assets/gallery/thumbs/xhamiabrenda3.webp', title:'Brenda xhamisë', tag:'Brenda' },
+  { src:'assets/gallery/xhamiajasht1.jpg', thumb:'assets/gallery/thumbs/xhamiajasht1.webp', title:'Minarja', tag:'Jashtë' }
 ];
 
 function tinyHaptic(){if(!state.prefs||state.prefs.hapticEnabled===false)return;try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
@@ -48,36 +51,44 @@ function setTab(tab,opts){
   if(!tab)return;
   if(state.activeTab===tab&&!opts.force)return;
   if(state.activeTab==='kurani'&&tab!=='kurani'&&global.XR_QuranUI&&global.XR_QuranUI.onLeave)global.XR_QuranUI.onLeave();
+  if(state.activeTab==='ibadeti'&&tab!=='ibadeti'&&global.XR_Ibadet&&global.XR_Ibadet.onLeave)global.XR_Ibadet.onLeave();
+  const prevTab=state.activeTab;
   state.activeTab=tab;
-  $$('#bottomNav .nav-btn').forEach(function(b){const on=b.getAttribute('data-tab')===tab;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false')});
+  document.documentElement.setAttribute('data-tab',tab);
+  $$('#bottomNav .nav-btn').forEach(function(b,i){const on=b.getAttribute('data-tab')===tab;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false');if(on){const sh=$('#bottomNav .nav-shell');if(sh)sh.style.setProperty('--i',i)}});
+  const navHasTab=$$('#bottomNav .nav-btn').some(function(b){return b.getAttribute('data-tab')===tab});
+  const gl=$('#bottomNav .nav-glider');if(gl)gl.style.opacity=navHasTab?'1':'0';
   $$('.tab-panel').forEach(function(p){p.style.display=p.getAttribute('data-tab')===tab?'':'none'});
   const panel=$('#tab-'+tab);
   if(panel){panel.style.animation='none';void panel.offsetWidth;panel.style.animation=''}
   tinyHaptic();
-  try{const u=new URL(global.location.href);u.searchParams.set('tab',tab);history.replaceState(null,'',u.toString())}catch(e){}
+  try{const u=new URL(global.location.href);u.searchParams.set('tab',tab);if(tab!=='ibadeti')u.searchParams.delete('v');history.replaceState(null,'',u.toString())}catch(e){}
+  if(prevTab&&prevTab!==tab&&!opts.keepScroll){try{global.scrollTo({top:0,behavior:'instant'})}catch(e){global.scrollTo(0,0)}}
   if(tab==='galeria')ensureGalleryRendered();
   if(tab==='namazi')refreshPrayerView();
   if(tab==='xhamia')refreshHomeView();
   if(tab==='kurani'&&global.XR_QuranUI)global.XR_QuranUI.onEnter();
+  if(tab==='ibadeti'&&global.XR_Ibadet)global.XR_Ibadet.onEnter();
+  document.dispatchEvent(new CustomEvent('tab:changed',{detail:{tab:tab}}));
 }
 function wireNav(){
   $$('#bottomNav .nav-btn').forEach(function(btn){btn.addEventListener('click',function(){setTab(btn.getAttribute('data-tab'))})});
   $$('[data-goto]').forEach(function(btn){btn.addEventListener('click',function(){setTab(btn.getAttribute('data-goto'))})});
 }
 
-const WD=['e Diel','e Hene','e Marte','e Merkure','e Enjte','e Premte','e Shtune'];
-const MO=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nentor','Dhjetor'];
+const WD=['e Diel','e Hënë','e Martë','e Mërkurë','e Enjte','e Premte','e Shtunë'];
+const MO=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
 function pad(n){return String(n).padStart(2,'0')}
 
 function renderClock(){
   const now=new Date();
-  const c=$('#clock');if(c)c.textContent=pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+  const c=$('#clock');if(c)c.innerHTML=pad(now.getHours())+':'+pad(now.getMinutes())+'<span class="clock-sec">:'+pad(now.getSeconds())+'</span>';
   const dg=$('#dateGregorian');if(dg)dg.textContent=WD[now.getDay()]+' · '+now.getDate()+' '+MO[now.getMonth()]+' '+now.getFullYear();
   if(state.today&&state.today.hijriSq){
     const dh=$('#dateHijri');if(dh)dh.textContent=state.today.hijriSq;
-    const ph=$('#prayerHijriLabel');if(ph)ph.textContent=state.today.hijriSq;
+    const ph=$('#prayerHijriLabel');if(ph&&!state.viewDate)ph.textContent=state.today.hijriSq;
   }
-  const pd=$('#prayerDateLabel');if(pd)pd.textContent=WD[now.getDay()]+' · '+now.getDate()+' '+MO[now.getMonth()]+' '+now.getFullYear();
+  if(!state.viewDate){const pd=$('#prayerDateLabel');if(pd)pd.textContent=WD[now.getDay()]+' · '+now.getDate()+' '+MO[now.getMonth()]+' '+now.getFullYear()}
   updateCountdowns(now);
 }
 function updateCountdowns(now){
@@ -91,7 +102,9 @@ function updateCountdowns(now){
     const dn=Math.max(0,Math.min(tot,now-state.currentPrayerDate));
     const pct=Math.round((dn/tot)*100);
     const bar=$('#nextPrayerProgress');if(bar)bar.style.width=pct+'%';
+    const ring=$('#nextRing');if(ring)ring.style.strokeDasharray=((dn/tot)*100).toFixed(2)+' 100';
   }
+  const cdBig=$('#nextCountdownBig');if(cdBig)cdBig.textContent=fmt;
   if(rem<=0)scheduleSoon(800);
 }
 
@@ -104,24 +117,45 @@ const PI={
   Isha:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>'
 };
 
+/* Ikameti: minuta pas ezanit (nese eshte aktivizuar ne cilesime) */
+function ikametFor(k,timeStr){
+  const ik=state.prefs&&state.prefs.ikamet;
+  if(!ik||!ik.enabled||ik[k]==null||ik[k]==='')return null;
+  const m=global.XR_Prayer.hhmmToMin(timeStr);if(m==null)return null;
+  return global.XR_Prayer.minToHHMM(m+parseInt(ik[k],10));
+}
+function isPast(k,rec){
+  if(!rec||rec.date!==global.XR_Prayer.ymd(new Date()))return false;
+  const d0=new Date();d0.setHours(0,0,0,0);
+  const t=global.XR_Prayer.parseTimeToDate(d0,rec.times[k]);
+  return t&&t<new Date()&&state.currentPrayerKey!==k;
+}
 function renderQuickPrayerList(){
   const host=$('#quickPrayerList');if(!host||!state.today)return;
   const L=global.XR_Prayer.PRAYER_LABELS;
   host.innerHTML=global.XR_Prayer.ORDER.map(function(k){
     const t=state.today.times[k]||'--:--';
     const cur=state.currentPrayerKey===k;
-    return '<div class="quick-prayer-item '+(cur?'is-current':'')+'"><div class="qp-name"><span style="color:#BFA46F">'+(PI[k]||'')+'</span>'+L[k]+'</div><div class="qp-time">'+t+'</div></div>';
+    const nx=state.nextPrayerKey===k&&!(state.nextPrayerDate&&state.nextPrayerDate.getDate()!==new Date().getDate());
+    const ik=ikametFor(k,t);
+    const cls=cur?'is-current':(nx?'is-next':(isPast(k,state.today)?'is-past':''));
+    return '<div class="quick-prayer-item '+cls+'" data-k="'+k+'"><div class="qp-name"><span class="qp-ic">'+(PI[k]||'')+'</span>'+L[k]+'</div><div class="qp-time">'+t+'</div>'+(ik?'<div class="qp-ik">Ikameti '+ik+'</div>':'')+(cur?'<span class="qp-tag">Tani</span>':(nx?'<span class="qp-tag is-next">Pastaj</span>':''))+'</div>';
   }).join('');
 }
 function renderFullPrayerList(){
-  const host=$('#prayerList');if(!host||!state.today)return;
+  const host=$('#prayerList');if(!host)return;
+  const rec=state.viewRec||state.today;if(!rec)return;
+  const isToday=!state.viewRec;
   const L=global.XR_Prayer.PRAYER_LABELS;
   host.innerHTML=global.XR_Prayer.ORDER.map(function(k){
-    const t=state.today.times[k]||'--:--';
-    const cur=state.currentPrayerKey===k;
-    const nx=state.nextPrayerKey===k;
-    const tag=cur?'is-current':(nx?'is-next':'');
-    return '<div class="prayer-row '+tag+'"><div class="p-name"><div class="p-icon">'+(PI[k]||'')+'</div>'+L[k]+'</div><div class="p-time">'+t+'</div></div>';
+    const t=rec.times[k]||'--:--';
+    const cur=isToday&&state.currentPrayerKey===k;
+    const nx=isToday&&state.nextPrayerKey===k;
+    const past=isToday&&isPast(k,rec);
+    const tag=cur?'is-current':(nx?'is-next':(past?'is-past':''));
+    const ik=ikametFor(k,t);
+    const sub=k==='Sunrise'?'Nuk falet namaz':(k==='Fajr'&&rec.times.Imsak?'Imsaku '+rec.times.Imsak:'');
+    return '<div class="prayer-row '+tag+'"><div class="p-name"><div class="p-icon">'+(PI[k]||'')+'</div><div class="p-txt"><span>'+L[k]+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div></div><div class="p-right">'+(cur?'<span class="p-chip">Tani</span>':(nx?'<span class="p-chip is-next">Në radhë</span>':''))+'<div class="p-times"><div class="p-time">'+t+'</div>'+(ik?'<div class="p-ik">Ikameti '+ik+'</div>':'')+'</div></div></div>';
   }).join('');
 }
 function updateNextPrayerHero(){
@@ -131,8 +165,36 @@ function updateNextPrayerHero(){
   if(state.nextPrayerKey&&nt&&state.nextPrayerDate)nt.textContent=pad(state.nextPrayerDate.getHours())+':'+pad(state.nextPrayerDate.getMinutes());
   const cn=$('#currentPrayerName');
   if(cn)cn.textContent=state.currentPrayerKey?global.XR_Prayer.PRAYER_LABELS[state.currentPrayerKey]:'—';
+  const ik=$('#nextPrayerIkamet');
+  if(ik){
+    const v=state.nextPrayerKey&&state.nextPrayerDate?ikametFor(state.nextPrayerKey,pad(state.nextPrayerDate.getHours())+':'+pad(state.nextPrayerDate.getMinutes())):null;
+    ik.textContent=v?'Ikameti '+v:'';ik.style.display=v?'':'none';
+  }
+  const ic=$('#nextPrayerIcon');if(ic&&state.nextPrayerKey)ic.innerHTML=PI[state.nextPrayerKey]||'';
 }
 
+/* ====== Navigimi ditë pas dite në faqen e namazit ====== */
+async function showDay(offsetOrDate){
+  let d;
+  if(offsetOrDate instanceof Date)d=new Date(offsetOrDate);
+  else{d=new Date(state.viewDate||new Date());d.setDate(d.getDate()+(offsetOrDate||0))}
+  d.setHours(0,0,0,0);
+  const t0=new Date();t0.setHours(0,0,0,0);
+  if(d.getTime()===t0.getTime()){state.viewDate=null;state.viewRec=null}
+  else{
+    state.viewDate=d;
+    try{state.viewRec=await global.XR_Prayer.getForDate(d,{silent:true})}catch(e){state.viewRec=null;state.viewDate=null}
+  }
+  const shown=state.viewDate||new Date();
+  const pd=$('#prayerDateLabel');if(pd)pd.textContent=WD[shown.getDay()]+' · '+shown.getDate()+' '+MO[shown.getMonth()]+' '+shown.getFullYear();
+  const ph=$('#prayerHijriLabel');if(ph){const rec=state.viewRec||state.today;if(rec)ph.textContent=rec.hijriSq}
+  const card=$('#currentPrayerCard');if(card)card.style.display=state.viewDate?'none':'';
+  const tb=$('#btnDayToday');if(tb)tb.classList.toggle('is-hidden',!state.viewDate);
+  const rel=$('#dayRelLabel');
+  if(rel){const n=Math.round((shown-t0)/86400000);rel.textContent=n===0?'Sot':n===1?'Nesër':n===-1?'Dje':(n>0?'Pas '+n+' ditësh':(-n)+' ditë më parë')}
+  renderFullPrayerList();
+  document.dispatchEvent(new CustomEvent('prayer:day-shown',{detail:{date:shown,rec:state.viewRec||state.today}}));
+}
 async function refreshPrayerData(){
   try{
     global.XR_Prayer.setSource(state.prefs.prayerSource);
@@ -150,9 +212,9 @@ async function refreshPrayerData(){
     }
     const ls=$('#lastSyncLabel');
     if(ls){
-      if(today.verified)ls.textContent='Burimi: BIK zyrtar (GitHub)';
+      if(today.verified)ls.textContent='Burimi: Takvimi zyrtar i BIK';
       else if(state.prefs.lastSync){const d=new Date(state.prefs.lastSync);ls.textContent='Sinkronizimi: '+pad(d.getHours())+':'+pad(d.getMinutes())+' · '+MO[d.getMonth()]+' '+d.getDate()}
-      else ls.textContent=today.computed?'Llogaritje lokale (BIK parametra)':'Sinkronizimi: tani';
+      else ls.textContent=today.computed?'Llogaritje lokale (parametrat e BIK)':'Sinkronizimi: tani';
     }
     const badge=$('#prayerSourceBadge');
     if(badge){
@@ -161,7 +223,7 @@ async function refreshPrayerData(){
     }
   }catch(e){console.warn('refreshPrayerData',e)}
 }
-function refreshHomeView(){renderQuickPrayerList();updateNextPrayerHero()}
+function refreshHomeView(){renderQuickPrayerList();updateNextPrayerHero();document.dispatchEvent(new CustomEvent('prayer:refreshed'))}
 function refreshPrayerView(){renderFullPrayerList();updateNextPrayerHero()}
 
 let _soon=null;
@@ -176,11 +238,17 @@ function renderSettings(){
   $$('button.src-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-source')===state.prefs.prayerSource)});
   $$('button.theme-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-theme')===state.prefs.theme)});
   applyTheme(state.prefs.theme);
+  $$('button.bg-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-bg')===(state.prefs.background||'front'))});
+  sc('#setBgMotion',state.prefs.bgMotion!==false);
+  const ik=state.prefs.ikamet||{};
+  sc('#setIkametEnabled',ik.enabled);
+  $$('[data-ik]').forEach(function(inp){const k=inp.getAttribute('data-ik');if(document.activeElement!==inp)inp.value=ik[k]!=null?ik[k]:''});
+  const ikb=$('#ikametFields');if(ikb)ikb.classList.toggle('is-off',!ik.enabled);
   const onl=navigator.onLine;
   const dot=$('#onlineDot');if(dot){dot.classList.toggle('online',onl);dot.classList.toggle('offline',!onl)}
   const oi=$('#offlineIndicator');
-  if(oi){oi.textContent=onl?'Online':'Offline';oi.style.background=onl?'rgba(52,211,153,.12)':'rgba(245,158,11,.12)';oi.style.color=onl?'#86efac':'#fbbf24';oi.style.borderColor=onl?'rgba(52,211,153,.3)':'rgba(245,158,11,.3)'}
-  const ol=$('#offlineLabel');if(ol)ol.textContent=onl?'Statusi: i lidhur':'Statusi: pa internet (cache)';
+  if(oi){oi.textContent=onl?'Online':'Pa internet';oi.style.background=onl?'rgba(52,211,153,.12)':'rgba(245,158,11,.12)';oi.style.color=onl?'#86efac':'#fbbf24';oi.style.borderColor=onl?'rgba(52,211,153,.3)':'rgba(245,158,11,.3)'}
+  const ol=$('#offlineLabel');if(ol)ol.textContent=onl?'Statusi: i lidhur':'Statusi: pa internet (po përdoren të dhënat e ruajtura)';
 }
 function applyTheme(t){
   const h=document.documentElement;
@@ -195,16 +263,16 @@ function wireSettings(){
   if(n)n.addEventListener('change',async function(ev){
     if(ev.target.checked){
       const r=await global.XR_Notifications.enable();
-      if(r!=='granted'){ev.target.checked=false;toast(r==='denied'?'Lejet u refuzuan.':'Njoftimet nuk mbeshteten.','error')}
+      if(r!=='granted'){ev.target.checked=false;toast(r==='denied'?'Lejet u refuzuan.':'Njoftimet nuk mbështeten në këtë pajisje.','error')}
       else toast('Njoftimet u aktivizuan.','success');
-    }else{await global.XR_Notifications.disable();toast('Njoftimet u caktivizuan.','info')}
+    }else{await global.XR_Notifications.disable();toast('Njoftimet u çaktivizuan.','info')}
     state.prefs=await global.XR_Storage.getPrefs();renderSettings();
   });
   const a=$('#setAdhanEnabled');
   if(a)a.addEventListener('change',async function(ev){
     await global.XR_Storage.setPrefs({adhanEnabled:ev.target.checked});
     state.prefs=await global.XR_Storage.getPrefs();
-    toast(ev.target.checked?'Ezani u aktivizua.':'Ezani u caktivizua.','info');
+    toast(ev.target.checked?'Ezani u aktivizua.':'Ezani u çaktivizua.','info');
     if(ev.target.checked){try{global.XR_Notifications.playAdhan();setTimeout(function(){global.XR_Notifications.stopAdhan()},800)}catch(e){}}
   });
   const h=$('#setHapticEnabled');
@@ -231,9 +299,46 @@ function wireSettings(){
       state.prefs=await global.XR_Storage.getPrefs();renderSettings();
     });
   });
+  $$('button.bg-btn').forEach(function(btn){
+    btn.addEventListener('click',async function(){
+      await global.XR_Storage.setPrefs({background:btn.getAttribute('data-bg')});
+      state.prefs=await global.XR_Storage.getPrefs();renderSettings();tinyHaptic();
+      if(global.XR_Scene)global.XR_Scene.apply();
+    });
+  });
+  const bm=$('#setBgMotion');
+  if(bm)bm.addEventListener('change',async function(ev){
+    await global.XR_Storage.setPrefs({bgMotion:ev.target.checked});
+    state.prefs=await global.XR_Storage.getPrefs();
+    if(global.XR_Scene)global.XR_Scene.apply();
+  });
+  const ike=$('#setIkametEnabled');
+  if(ike)ike.addEventListener('change',async function(ev){
+    await global.XR_Storage.setPrefs({ikamet:{enabled:ev.target.checked}});
+    state.prefs=await global.XR_Storage.getPrefs();renderSettings();
+    refreshHomeView();refreshPrayerView();
+    toast(ev.target.checked?'Ikameti do të shfaqet pranë kohëve.':'Ikameti u fsheh.','info');
+  });
+  let _ikT=null;
+  $$('[data-ik]').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      clearTimeout(_ikT);
+      _ikT=setTimeout(async function(){
+        const patch={};
+        $$('[data-ik]').forEach(function(i){const v=parseInt(i.value,10);patch[i.getAttribute('data-ik')]=isFinite(v)?Math.max(0,Math.min(120,v)):null});
+        await global.XR_Storage.setPrefs({ikamet:patch});
+        state.prefs=await global.XR_Storage.getPrefs();
+        refreshHomeView();refreshPrayerView();
+      },450);
+    });
+  });
+  const dp=$('#btnDayPrev');if(dp)dp.addEventListener('click',function(){tinyHaptic();showDay(-1)});
+  const dn=$('#btnDayNext');if(dn)dn.addEventListener('click',function(){tinyHaptic();showDay(1)});
+  const dt=$('#btnDayToday');if(dt)dt.addEventListener('click',function(){tinyHaptic();showDay(new Date())});
+  const gs=$('#btnGoSettings');if(gs)gs.addEventListener('click',function(){setTab('cilesimet')});
   const rf=$('#btnRefreshPrayer');
   if(rf)rf.addEventListener('click',async function(){
-    tinyHaptic();toast('Po rifreskoj...','info',1500);
+    tinyHaptic();toast('Po rifreskoj…','info',1500);
     await refreshPrayerData();refreshHomeView();refreshPrayerView();renderSettings();
     toast('U rifreskuan.','success');
   });
@@ -244,17 +349,17 @@ function wireSettings(){
     if(!ok){
       if(global.XR_Notifications.getPermission()!=='granted'){
         const r=await global.XR_Notifications.requestPermission();
-        if(r==='granted'){await global.XR_Notifications.testNotification();toast('Njoftim prove u dergua.','success')}
+        if(r==='granted'){await global.XR_Notifications.testNotification();toast('Njoftimi provë u dërgua.','success')}
         else toast('Lejet u refuzuan.','error');
       }else toast('Njoftimi nuk u shfaq.','error');
-    }else toast('Njoftim prove u dergua.','success');
+    }else toast('Njoftimi provë u dërgua.','success');
   });
   const cc=$('#btnClearCache');
   if(cc)cc.addEventListener('click',async function(){
-    if(!confirm('Pastro te dhenat e ruajtura?'))return;
+    if(!confirm('Të pastrohen të dhënat e ruajtura të aplikacionit?'))return;
     tinyHaptic();await global.XR_Storage.clearAll();
     if('caches' in window){try{const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}}
-    toast('U pastrua. Po ringarkoj...','success',1200);
+    toast('U pastrua. Po ringarkoj…','success',1200);
     setTimeout(function(){location.reload()},1200);
   });
   const qn=$('#btnNotifQuick');
@@ -271,9 +376,9 @@ function ensureGalleryRendered(){
   if(!grid)return;
   grid.innerHTML=GALLERY_ITEMS.map(function(it,i){
     const hasSrc=!!it.src;
-    return '<button class="gallery-item" data-index="'+i+'" aria-label="'+esc(it.title)+'">'+
-      (hasSrc?'<img loading="lazy" data-src="'+esc(it.src)+'" alt="'+esc(it.title)+'" />':'<div class="gi-placeholder"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 9"/></svg></div>')+
-      '<div class="gi-overlay">'+esc(it.title)+'</div></button>';
+    return '<button class="gallery-item'+(i===0?' is-feature':'')+'" data-index="'+i+'" aria-label="'+esc(it.title)+'" style="--d:'+(i*45)+'ms">'+
+      (hasSrc?'<img loading="lazy" decoding="async" data-src="'+esc(i===0?it.src:(it.thumb||it.src))+'" alt="'+esc(it.title)+'" />':'<div class="gi-placeholder"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 9"/></svg></div>')+
+      '<div class="gi-overlay">'+(it.tag?'<span class="gi-tag">'+esc(it.tag)+'</span>':'')+'<span>'+esc(it.title)+'</span></div></button>';
   }).join('');
   const imgs=$$('.gallery-item img',grid);
   if('IntersectionObserver' in window && imgs.length){
@@ -282,7 +387,7 @@ function ensureGalleryRendered(){
   }else{
     imgs.forEach(function(i){i.src=i.dataset.src;i.onload=function(){i.classList.add('loaded')}});
   }
-  $$('.gallery-item',grid).forEach(function(btn){btn.addEventListener('click',function(){const idx=parseInt(btn.dataset.index,10);if(GALLERY_ITEMS[idx].src)openViewer(idx);else toast('Foto e papercaktuar - shih udhezimet.','info')})});
+  $$('.gallery-item',grid).forEach(function(btn){btn.addEventListener('click',function(){const idx=parseInt(btn.dataset.index,10);if(GALLERY_ITEMS[idx].src)openViewer(idx);else toast('Foto e papërcaktuar.','info')})});
 }
 function openViewer(idx){state.gallery.currentIndex=idx;const v=$('#galleryViewer');if(!v)return;v.style.display='';document.body.style.overflow='hidden';renderViewer();pulseHaptic()}
 function closeViewer(){const v=$('#galleryViewer');if(!v)return;v.style.display='none';document.body.style.overflow=''}
@@ -314,12 +419,12 @@ function wireInstall(){
   if(btn)btn.addEventListener('click',async function(){if(!state.deferredInstallPrompt)return;tinyHaptic();state.deferredInstallPrompt.prompt();const ch=await state.deferredInstallPrompt.userChoice;state.deferredInstallPrompt=null;const b=$('#installBanner');if(b)b.style.display='none';if(ch&&ch.outcome==='accepted')toast('Aplikacioni u instalua.','success')});
   const d=$('#btnDismissInstall');
   if(d)d.addEventListener('click',async function(){const b=$('#installBanner');if(b)b.style.display='none';await global.XR_Storage.setPrefs({installDismissed:true})});
-  global.addEventListener('appinstalled',function(){toast('Aplikacioni u shtua ne ekranin tuaj.','success')});
+  global.addEventListener('appinstalled',function(){toast('Aplikacioni u shtua në ekranin tuaj.','success')});
 }
 
 function wireConnectivity(){
-  global.addEventListener('online',function(){renderSettings();toast('Lidhja u rikthye.','success');scheduleSoon(300)});
-  global.addEventListener('offline',function(){renderSettings();toast('Pa internet - po perdor cache.','info')});
+  global.addEventListener('online',function(){renderSettings();toast('Lidhja me internet u rikthye.','success');scheduleSoon(300)});
+  global.addEventListener('offline',function(){renderSettings();toast('Pa internet — po përdor të dhënat e ruajtura.','info')});
 }
 function wireImamVideo(){
   const host=$('#imamRecitim');if(!host)return;
@@ -336,7 +441,7 @@ function applyInitialRoute(){
   try{
     const u=new URL(global.location.href);
     const t=u.searchParams.get('tab');
-    if(t&&['xhamia','namazi','kurani','rreth','galeria','cilesimet'].indexOf(t)>=0)setTab(t,{force:true});
+    if(t&&['xhamia','namazi','kurani','ibadeti','rreth','galeria','cilesimet'].indexOf(t)>=0)setTab(t,{force:true});
     else setTab('xhamia',{force:true});
   }catch(e){setTab('xhamia',{force:true})}
 }
@@ -347,13 +452,17 @@ async function boot(){
   try{wireNav();wireSettings();wireGalleryViewer();wireInstall();wireConnectivity();wireImamVideo()}catch(e){console.warn('wire',e)}
   // Ora dhe navigimi nisin MENJEHERE — pavaresisht nga rrjeti ose te dhenat e namazit.
   try{renderClock();state.timers.clock=setInterval(renderClock,1000)}catch(e){}
+  // Modulet (Kurani, Ibadeti) nisen PARA rrugës fillestare — ndryshe ?tab=kurani dështonte.
+  if(global.XR_QuranUI){try{await global.XR_QuranUI.boot()}catch(e){console.warn('Quran UI boot',e)}}
+  if(global.XR_Ibadet){try{await global.XR_Ibadet.boot()}catch(e){console.warn('Ibadet boot',e)}}
   try{renderSettings();applyInitialRoute()}catch(e){}
   // Pjeset qe varen nga rrjeti — te izoluara, qe te mos bllokojne app-in.
   try{if(global.XR_Prayer){global.XR_Prayer.setSource(state.prefs.prayerSource);global.XR_Prayer.preloadBIKData().catch(function(){})}}catch(e){}
-  if(global.XR_QuranUI){try{await global.XR_QuranUI.boot()}catch(e){console.warn('Quran UI boot',e)}}
+
   try{await refreshPrayerData();refreshHomeView();refreshPrayerView();renderSettings()}catch(e){console.warn('prayer',e)}
   state.timers.refresh=setInterval(async function(){try{await refreshPrayerData();refreshHomeView();refreshPrayerView()}catch(e){}},60000);
+  if(global.XR_Ibadet){try{global.XR_Ibadet.renderHomeWidget()}catch(e){}}
 }
 
-global.XR_UI={boot:boot,setTab:setTab,toast:toast,renderClock:renderClock,refreshPrayerData:refreshPrayerData,state:state,GALLERY_ITEMS:GALLERY_ITEMS};
+global.XR_UI={boot:boot,setTab:setTab,toast:toast,renderClock:renderClock,refreshPrayerData:refreshPrayerData,refreshHomeView:refreshHomeView,refreshPrayerView:refreshPrayerView,showDay:showDay,state:state,GALLERY_ITEMS:GALLERY_ITEMS,PI:PI,MO:MO,WD:WD};
 })(window);

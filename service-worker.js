@@ -1,5 +1,8 @@
-/* service-worker.js — Offline-first cache for Xhamia Ratkoc PWA */
-const APP_VERSION='2.1.2';
+/* service-worker.js — Xhamia Ratkoc PWA v3
+ * Strategjia: kodi i aplikacionit (HTML/JS/CSS/JSON) merret GJITHMONË i freskët nga rrjeti
+ * (network-first) dhe kesh-i përdoret vetëm kur s'ka internet — kështu nuk mbetet kurrë
+ * version i vjetër, por app-i punon edhe offline. Fotot: stale-while-revalidate. */
+const APP_VERSION='3.0.0';
 const STATIC_CACHE='xr-static-'+APP_VERSION;
 const RUNTIME_CACHE='xr-runtime-'+APP_VERSION;
 const PRAYER_CACHE='xr-prayer-'+APP_VERSION;
@@ -9,15 +12,19 @@ const QURAN_CACHE='xr-quran-'+APP_VERSION;   // teksti i sureve (alquran.cloud)
 const AUDIO_CACHE='xr-audio';                // recitimet (i pavarur nga versioni — nuk fshihet ne update)
 
 const PRECACHE=[
-  './','./index.html','./manifest.json','./css/styles.css',
-  './js/app.js','./js/storage.js','./js/prayer-engine.js','./js/quran-data.js','./js/daily-content.js','./js/notifications.js','./js/quran-controller.js','./js/ui-controller.js','./js/sw-register.js',
-  './assets/icons/icon.svg','./assets/icons/maskable.svg'
+  './','./index.html','./manifest.json','./css/styles.css','./css/premium.css',
+  './js/app.js','./js/storage.js','./js/prayer-engine.js','./js/quran-data.js','./js/adhkar-data.js','./js/daily-content.js','./js/notifications.js','./js/quran-controller.js','./js/ibadet.js','./js/ui-controller.js','./js/scene.js','./js/prayer-plus.js','./js/announcements.js','./js/sw-register.js',
+  './data/njoftime.json',
+  './assets/icons/icon.svg','./assets/icons/maskable.svg','./assets/icons/icon-192.png','./assets/icons/apple-touch-icon.png',
+  './assets/bg/xhamia-front.webp','./assets/bg/xhamia-night.webp',
+  './assets/gallery/thumbs/xhamia-front.webp','./assets/gallery/thumbs/xhamia-aerial.webp','./assets/gallery/thumbs/xhamiaa1.webp'
 ];
+const IMG_CACHE='xr-img';
 
 self.addEventListener('install',function(event){
   event.waitUntil((async function(){
     const cache=await caches.open(STATIC_CACHE);
-    try{await cache.addAll(PRECACHE)}
+    try{await cache.addAll(PRECACHE.map(function(u){return new Request(u,{cache:'reload'})}))}
     catch(e){for(const url of PRECACHE){try{await cache.add(url)}catch(_){}}}
     await self.skipWaiting();
   })());
@@ -27,7 +34,7 @@ self.addEventListener('activate',function(event){
   event.waitUntil((async function(){
     const keys=await caches.keys();
     await Promise.all(keys.map(function(k){
-      if([STATIC_CACHE,RUNTIME_CACHE,PRAYER_CACHE,FONT_CACHE,BIK_CACHE,QURAN_CACHE,AUDIO_CACHE].indexOf(k)<0)return caches.delete(k);
+      if([STATIC_CACHE,RUNTIME_CACHE,PRAYER_CACHE,FONT_CACHE,BIK_CACHE,QURAN_CACHE,AUDIO_CACHE,IMG_CACHE].indexOf(k)<0)return caches.delete(k);
     }));
     await self.clients.claim();
   })());
@@ -46,7 +53,7 @@ async function networkFirst(event,cacheName,timeout){
   timeout=timeout||5000;
   const cache=await caches.open(cacheName);
   try{
-    const f=fetch(event.request);
+    const f=fetch(event.request,sameOrigin(new URL(event.request.url))&&event.request.mode!=='navigate'?{cache:'no-cache'}:undefined);
     const to=new Promise(function(res){setTimeout(function(){res('__t__')},timeout)});
     const r=await Promise.race([f,to]);
     if(r==='__t__')throw new Error('timeout');
@@ -108,7 +115,10 @@ self.addEventListener('fetch',function(event){
   if(isAladhan(url)){event.respondWith(networkFirst(event,PRAYER_CACHE,6000));return}
   if(isFont(url)){event.respondWith(staleWhileRevalidate(event,FONT_CACHE));return}
   if(isTailwind(url)){event.respondWith(staleWhileRevalidate(event,RUNTIME_CACHE));return}
-  if(sameOrigin(url)){event.respondWith(isNav(req)?networkFirst(event,STATIC_CACHE,3500):staleWhileRevalidate(event,STATIC_CACHE));return}
+  if(sameOrigin(url)){
+    if(/\.(?:png|jpe?g|webp|svg|gif)$/i.test(url.pathname)){event.respondWith(staleWhileRevalidate(event,IMG_CACHE));return}
+    event.respondWith(networkFirst(event,STATIC_CACHE,4000));return
+  }
   event.respondWith(staleWhileRevalidate(event,RUNTIME_CACHE));
 });
 
