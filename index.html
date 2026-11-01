@@ -93,6 +93,20 @@
     <div class="bg-fade"></div>
   </div>
 
+  <!-- Paneli anësor (vetëm në desktop) -->
+  <aside id="sidePanel" class="side-panel" aria-hidden="true">
+    <div class="sp-inner">
+      <p class="hero-kicker"><span class="hero-dot"></span>Mirë se erdhët</p>
+      <h2 class="hero-title sp-title">Xhamia e Fshatit <em>Ratkoc</em></h2>
+      <p class="hero-loc"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>Ratkoc · Rahovec · Kosovë</p>
+      <div class="sp-clock-row">
+        <div id="sideClock" class="hero-clock tabular-nums">--:--</div>
+        <div class="sp-next"><span class="eyebrow eyebrow-gold">Namazi i radhës</span><b id="sideNext">—</b><span id="sideNextCd" class="tabular-nums">—</span></div>
+      </div>
+      <p id="sideDate" class="sp-date">—</p>
+    </div>
+  </aside>
+
   <div id="splash" class="fixed inset-0 z-100 flex flex-col items-center justify-center">
     <div class="splash-bg"></div>
     <div class="splash-orb relative">
@@ -110,22 +124,10 @@
   <div id="app" class="min-h-screen pb-28" style="display:none">
 
     <header id="appHeader" class="app-header sticky top-0 z-40">
-      <div class="max-w-2xl mx-auto px-5 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="brand-mark">
-            <img src="assets/icons/icon.svg" alt="" class="w-9 h-9" />
-          </div>
-          <div class="leading-tight">
-            <p class="brand-kicker">Bashkësia Islame e Kosovës</p>
-            <p class="brand-name">Xhamia Ratkoc</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="onlineDot" class="status-dot online" title="Statusi i lidhjes"></span>
-          <button id="btnNotifQuick" class="icon-btn" aria-label="Njoftimet dhe cilësimet">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 003.4 0"/></svg>
-          </button>
-        </div>
+      <div class="topbar">
+        <span class="tb-rule" aria-hidden="true"></span>
+        <p class="tb-word">Xhamia e Ratkocit</p>
+        <span class="tb-rule" aria-hidden="true"></span>
       </div>
     </header>
 
@@ -559,7 +561,7 @@
               <span id="offlineIndicator" class="badge">—</span>
             </div>
             <button id="btnClearCache" class="danger-btn" type="button" style="margin-top:1rem;width:100%">Pastro kujtesën e aplikacionit</button>
-            <p class="text-xs text-ink-dim mt-3">Versioni: <span id="appVersion">3.0.0</span></p>
+            <p class="text-xs text-ink-dim mt-3">Versioni: <span id="appVersion">3.1.0</span></p>
           </div>
           <div class="glass-card p-5 text-center">
             <p class="font-arabic text-gold" style="font-size:1.35rem">جَزَاكُمُ اللَّهُ خَيْرًا</p>

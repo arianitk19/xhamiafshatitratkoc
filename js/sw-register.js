@@ -6,11 +6,12 @@ if(!('serviceWorker' in navigator)){console.info('SW not supported');return}
 if(location.protocol==='file:')return;
 function notifyUpdate(){if(global.XR_UI&&global.XR_UI.toast)global.XR_UI.toast('U instalua versioni i ri i aplikacionit.','success',3000)}
 async function register(){
+  const hadController=!!navigator.serviceWorker.controller;
   try{
     const reg=await navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'});
     reg.addEventListener('updatefound',function(){
       const nw=reg.installing;if(!nw)return;
-      nw.addEventListener('statechange',function(){if(nw.state==='activated'&&navigator.serviceWorker.controller)notifyUpdate()});
+      nw.addEventListener('statechange',function(){if(nw.state==='activated'&&hadController)notifyUpdate()});
     });
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){try{reg.update()}catch(e){}}});
     try{if('sync' in reg)await reg.sync.register('xr-prayer-refresh')}catch(e){}

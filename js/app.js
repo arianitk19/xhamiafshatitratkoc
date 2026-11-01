@@ -1,7 +1,7 @@
 /* app.js — Bootstrap */
 (function(global){
 'use strict';
-const APP_VERSION='3.0.0';
+const APP_VERSION='3.1.0';
 function hideSplash(){
   const s=document.getElementById('splash');const a=document.getElementById('app');
   if(s)s.classList.add('hide');

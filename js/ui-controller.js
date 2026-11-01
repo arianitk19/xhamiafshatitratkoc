@@ -88,6 +88,8 @@ function renderClock(){
     const dh=$('#dateHijri');if(dh)dh.textContent=state.today.hijriSq;
     const ph=$('#prayerHijriLabel');if(ph&&!state.viewDate)ph.textContent=state.today.hijriSq;
   }
+  const sc=$('#sideClock');if(sc)sc.innerHTML=pad(now.getHours())+':'+pad(now.getMinutes())+'<span class="clock-sec">:'+pad(now.getSeconds())+'</span>';
+  const sd=$('#sideDate');if(sd)sd.textContent=WD[now.getDay()]+' · '+now.getDate()+' '+MO[now.getMonth()]+' '+now.getFullYear()+(state.today&&state.today.hijriSq?'  ·  '+state.today.hijriSq:'');
   if(!state.viewDate){const pd=$('#prayerDateLabel');if(pd)pd.textContent=WD[now.getDay()]+' · '+now.getDate()+' '+MO[now.getMonth()]+' '+now.getFullYear()}
   updateCountdowns(now);
 }
@@ -105,6 +107,8 @@ function updateCountdowns(now){
     const ring=$('#nextRing');if(ring)ring.style.strokeDasharray=((dn/tot)*100).toFixed(2)+' 100';
   }
   const cdBig=$('#nextCountdownBig');if(cdBig)cdBig.textContent=fmt;
+  const sn=$('#sideNext');if(sn&&state.nextPrayerKey)sn.textContent=global.XR_Prayer.PRAYER_LABELS[state.nextPrayerKey]+' '+pad(state.nextPrayerDate.getHours())+':'+pad(state.nextPrayerDate.getMinutes());
+  const sncd=$('#sideNextCd');if(sncd)sncd.textContent='pas '+fmt;
   if(rem<=0)scheduleSoon(800);
 }
 

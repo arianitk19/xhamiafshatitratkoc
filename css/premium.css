@@ -499,3 +499,80 @@ html.theme-light .z-inp input,html.theme-light .z-rows b{color:#1A1F2E}
 /* Lëvizje e reduktuar */
 @media (prefers-reduced-motion:reduce){.bg-photo.is-on{animation:none !important}}
 @media (min-width:768px){.home-hero{min-height:clamp(360px,58vh,600px)}.tools-grid{gap:.8rem}}
+
+/* =====================================================================
+   v3.1 — Shiriti i sipërm minimalist · sfondi "zoom out" · pamja desktop
+   ===================================================================== */
+:root{--hdr-h:56px;--side-w:0px}
+
+/* ---------- Shiriti i sipërm ---------- */
+.app-header{padding-top:0}
+.topbar{height:var(--hdr-h);max-width:42rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;justify-content:center;gap:16px}
+.tb-word{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;color:#F5EFE2;padding-left:.42em;white-space:nowrap;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.tb-rule{width:30px;height:1px;flex-shrink:0;background:linear-gradient(90deg,rgba(191,164,111,0),rgba(214,199,161,.9))}
+.tb-rule:last-child{background:linear-gradient(90deg,rgba(214,199,161,.9),rgba(191,164,111,0))}
+.app-header.is-scrolled .tb-word{text-shadow:none}
+html.theme-light .app-header.is-scrolled .tb-word{color:#2B2414}
+.reader-topbar{top:calc(var(--hdr-h) + 8px)}
+
+/* ---------- Sfondi: zoom out (gjithë xhamia dhe fshati duken) ---------- */
+.bg-photo{inset:auto;top:0;left:0;right:0;height:max(74vh,130vw);background-size:cover;background-position:50% 0%;
+  -webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%);
+  transform:translate3d(0,var(--bg-shift),0)}
+.bg-photo.lq{inset:0;height:auto;-webkit-mask-image:none;mask-image:none;transform:scale(1.15)}
+html.bg-motion .bg-photo.is-on{animation:kenBurns2 60s ease-in-out infinite alternate}
+@keyframes kenBurns2{0%{transform:translate3d(0,var(--bg-shift),0) scale(1)}100%{transform:translate3d(0,var(--bg-shift),0) scale(1.035)}}
+.bg-tint{background:linear-gradient(180deg,rgba(7,10,22,.32) 0%,rgba(7,10,22,.02) 14%,rgba(7,10,22,.04) 38%,rgba(7,10,22,.5) 56%,rgba(7,10,22,.88) 72%,#070A16 86%)}
+
+/* ---------- Paneli anësor (desktop) ---------- */
+.side-panel{display:none}
+
+@media (min-width:1024px){
+  :root{--side-w:min(46vw,760px);--hdr-h:64px}
+  body{background:#070A16}
+  .bg-scene{right:auto;width:var(--side-w)}
+  .bg-photo{inset:0;height:auto;background-position:50% 58%;-webkit-mask-image:none;mask-image:none}
+  .bg-photo.lq{transform:scale(1.1)}
+  .bg-tint{background:linear-gradient(180deg,rgba(7,10,22,.28) 0%,rgba(7,10,22,0) 18%,rgba(7,10,22,0) 42%,rgba(7,10,22,.5) 66%,rgba(7,10,22,.92) 100%)}
+  .bg-tint::before,.bg-fade{display:none}
+  .bg-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,22,0) 55%,rgba(7,10,22,.6) 100%);pointer-events:none}
+  .side-panel{display:flex;position:fixed;left:0;top:0;bottom:0;width:var(--side-w);z-index:2;flex-direction:column;justify-content:flex-end;padding:3rem clamp(2rem,4vw,4rem) 3.4rem;pointer-events:none;color:#fff}
+  .sp-inner{max-width:560px}
+  .sp-title{font-size:clamp(3.2rem,4.6vw,5rem) !important;margin-top:.6rem}
+  .sp-clock-row{display:flex;align-items:flex-end;gap:2rem;margin-top:2rem}
+  .side-panel .hero-clock{font-size:clamp(4rem,6vw,5.6rem)}
+  .sp-next{display:flex;flex-direction:column;gap:.3rem;padding:0 0 .55rem 1.4rem;border-left:1px solid rgba(214,199,161,.45);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .sp-next b{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.45rem;color:#fff;letter-spacing:-.01em}
+  .sp-next span:last-child{font-size:.82rem;color:rgba(255,255,255,.75)}
+  .sp-date{margin-top:1.2rem;font-size:.9rem;color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(0,0,0,.6);white-space:pre}
+
+  #app{margin-left:var(--side-w);min-height:100vh;border-left:1px solid rgba(214,199,161,.12);
+    background:radial-gradient(900px 520px at 80% -10%,rgba(191,164,111,.10),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(31,59,44,.28),transparent 60%),#070A16 !important}
+  html.theme-light #app{background:radial-gradient(900px 520px at 80% -10%,rgba(191,164,111,.18),transparent 60%),#F4EEDD !important}
+  html.theme-soft #app{background:radial-gradient(900px 520px at 80% -10%,rgba(191,164,111,.10),transparent 60%),#0F1530 !important}
+  html.bg-classic .bg-scene{width:100%}
+  html.bg-classic .side-panel{display:none}
+  html.bg-classic #app{margin-left:0;border-left:0}
+
+  main.max-w-2xl{max-width:48rem !important;padding-left:2.5rem !important;padding-right:2.5rem !important}
+  .topbar{max-width:48rem;justify-content:flex-start;padding:0 2.5rem}
+  .tb-rule:first-child{display:none}
+  .tb-rule:last-child{flex:1;width:auto;max-width:none;background:linear-gradient(90deg,rgba(214,199,161,.5),rgba(191,164,111,0))}
+
+  #tab-xhamia .home-hero{display:none}
+  #tab-xhamia .next-card-x{margin-top:1.75rem}
+  .qp-grid{grid-template-columns:repeat(6,1fr)}
+  .tools-grid{grid-template-columns:repeat(8,1fr)}
+  .ib-grid{grid-template-columns:repeat(3,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .about-hero{aspect-ratio:16/8}
+  .glass-card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+  #bottomNav{left:var(--side-w)}
+  #bottomNav>div{max-width:36rem !important}
+  .quran-mini{left:calc(var(--side-w) + 1.5rem);right:1.5rem}
+  #toastHost{left:var(--side-w) !important}
+  #installBanner{left:calc(var(--side-w) + 1.5rem) !important;right:1.5rem !important;max-width:30rem}
+  .qf-sheet{margin-left:calc(var(--side-w) + .5rem)}
+}
+@media (min-width:1600px){:root{--side-w:min(50vw,900px)}}
