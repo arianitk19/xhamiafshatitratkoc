@@ -21,9 +21,12 @@ const state={
  *   { src: '', title: '...' }  -- placeholder (shows nice gradient placeholder)
  */
 const GALLERY_ITEMS = [
-  { src:'assets/bg/xhamia-front.jpg', thumb:'assets/gallery/thumbs/xhamia-front.webp', title:'Xhamia në perëndim të diellit', tag:'Dron' },
+  { src:'assets/bg/xhamia-front.jpg', thumb:'assets/gallery/thumbs/xhamia-front.webp', title:'Xhamia e Ratkocit në perëndim të diellit', tag:'Dron' },
+  { src:'assets/gallery/xhamia-hyrja.jpg', thumb:'assets/gallery/thumbs/xhamia-hyrja.webp', title:'Hyrja kryesore dhe minarja', tag:'Jashtë' },
+  { src:'assets/gallery/xhamia-brendesia.jpg', thumb:'assets/gallery/thumbs/xhamia-brendesia.webp', title:'Salla e faljes', tag:'Brenda' },
+  { src:'assets/gallery/xhamia-llambadari.jpg', thumb:'assets/gallery/thumbs/xhamia-llambadari.webp', title:'Llambadari para mihrabit', tag:'Brenda' },
   { src:'assets/bg/xhamia-aerial.jpg', thumb:'assets/gallery/thumbs/xhamia-aerial.webp', title:'Ratkoci nga lart', tag:'Dron' },
-  { src:'assets/gallery/xhamiaa1.jpg', thumb:'assets/gallery/thumbs/xhamiaa1.webp', title:'Pamja e jashtme natën', tag:'Jashtë' },
+  { src:'assets/gallery/xhamiaa1.jpg', thumb:'assets/gallery/thumbs/xhamiaa1.webp', title:'Xhamia natën', tag:'Jashtë' },
   { src:'assets/gallery/xhamiajasht2.jpg', thumb:'assets/gallery/thumbs/xhamiajasht2.webp', title:'Pamje e jashtme', tag:'Jashtë' },
   { src:'assets/gallery/xhamiabrenda1.jpg', thumb:'assets/gallery/thumbs/xhamiabrenda1.webp', title:'Brenda xhamisë', tag:'Brenda' },
   { src:'assets/gallery/xhamiabrenda5.jpg', thumb:'assets/gallery/thumbs/xhamiabrenda5.webp', title:'Brenda xhamisë', tag:'Brenda' },
@@ -55,7 +58,9 @@ function setTab(tab,opts){
   const prevTab=state.activeTab;
   state.activeTab=tab;
   document.documentElement.setAttribute('data-tab',tab);
-  $$('#bottomNav .nav-btn').forEach(function(b,i){const on=b.getAttribute('data-tab')===tab;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false');if(on){const sh=$('#bottomNav .nav-shell');if(sh)sh.style.setProperty('--i',i)}});
+  const NAVMAP={galeria:'meshume',rreth:'meshume',cilesimet:'meshume'};
+  const navTab=NAVMAP[tab]||tab;
+  $$('#bottomNav .nav-btn').forEach(function(b,i){const on=b.getAttribute('data-tab')===navTab;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false');if(on){const sh=$('#bottomNav .nav-shell');if(sh)sh.style.setProperty('--i',i)}});
   const navHasTab=$$('#bottomNav .nav-btn').some(function(b){return b.getAttribute('data-tab')===tab});
   const gl=$('#bottomNav .nav-glider');if(gl)gl.style.opacity=navHasTab?'1':'0';
   $$('.tab-panel').forEach(function(p){p.style.display=p.getAttribute('data-tab')===tab?'':'none'});
@@ -73,7 +78,11 @@ function setTab(tab,opts){
 }
 function wireNav(){
   $$('#bottomNav .nav-btn').forEach(function(btn){btn.addEventListener('click',function(){setTab(btn.getAttribute('data-tab'))})});
-  $$('[data-goto]').forEach(function(btn){btn.addEventListener('click',function(){setTab(btn.getAttribute('data-goto'))})});
+  $$('[data-goto]').forEach(function(btn){btn.addEventListener('click',function(){
+    setTab(btn.getAttribute('data-goto'));
+    const f=btn.getAttribute('data-focus');
+    if(f==='notif'){const c=$('#notifCard');if(c)setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('is-flash');setTimeout(function(){c.classList.remove('is-flash')},1600)},120)}
+  })});
 }
 
 const WD=['e Diel','e Hënë','e Martë','e Mërkurë','e Enjte','e Premte','e Shtunë'];
@@ -237,6 +246,17 @@ function renderSettings(){
   if(!state.prefs)return;
   const sc=function(id,v){const e=$(id);if(e)e.checked=!!v};
   sc('#setNotifEnabled',state.prefs.notificationsEnabled);
+  const no=Object.assign({},global.XR_Storage.DEFAULTS.notif,state.prefs.notif||{});
+  $$('#notifPrayers [data-np]').forEach(function(b){b.classList.toggle('is-on',!!(no.prayers&&no.prayers[b.getAttribute('data-np')]))});
+  $$('#notifBefore [data-b]').forEach(function(b){b.classList.toggle('is-active',parseInt(b.getAttribute('data-b'),10)===no.before)});
+  const nOpts=$('#notifOptions');if(nOpts)nOpts.classList.toggle('is-off',!state.prefs.notificationsEnabled);
+  const pushOn=!!(state.prefs.push&&state.prefs.push.active);
+  const nb=$('#notifBadge');
+  if(nb){nb.textContent=state.prefs.notificationsEnabled?(pushOn?'Aktive':'Aktive · lokale'):'Joaktive';nb.classList.toggle('is-verified',!!state.prefs.notificationsEnabled)}
+  const nsl=$('#notifStatusLine');
+  if(nsl)nsl.textContent=state.prefs.notificationsEnabled?(pushOn?'Vijnë edhe kur aplikacioni është i mbyllur':'Vijnë kur aplikacioni është i hapur'):'Njoftim kur hyn koha dhe kujtesë para saj';
+  const ms=$('#moreNotifStatus');if(ms)ms.textContent=state.prefs.notificationsEnabled?(pushOn?'Aktive · edhe me app të mbyllur':'Aktive'):'Joaktive — prek për t’i aktivizuar';
+  try{const N=global.XR_Notifications;const ih=$('#iosHint');if(ih&&N&&N.isIOS()&&!N.isStandalone())ih.style.display=''}catch(e){}
   sc('#setAdhanEnabled',state.prefs.adhanEnabled);
   sc('#setHapticEnabled',state.prefs.hapticEnabled);
   $$('button.src-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-source')===state.prefs.prayerSource)});
@@ -265,12 +285,33 @@ function applyTheme(t){
 function wireSettings(){
   const n=$('#setNotifEnabled');
   if(n)n.addEventListener('change',async function(ev){
+    const N=global.XR_Notifications;
     if(ev.target.checked){
-      const r=await global.XR_Notifications.enable();
-      if(r!=='granted'){ev.target.checked=false;toast(r==='denied'?'Lejet u refuzuan.':'Njoftimet nuk mbështeten në këtë pajisje.','error')}
-      else toast('Njoftimet u aktivizuan.','success');
-    }else{await global.XR_Notifications.disable();toast('Njoftimet u çaktivizuan.','info')}
+      ev.target.disabled=true;
+      const r=await N.enable();
+      ev.target.disabled=false;
+      if(r==='ios-install'){ev.target.checked=false;const h=$('#iosHint');if(h)h.style.display='';toast('Në iPhone: instalo app-in në ekranin kryesor, pastaj aktivizo njoftimet.','info',4200)}
+      else if(r==='granted')toast('Njoftimet u aktivizuan — do të vijnë edhe kur app-i është i mbyllur.','success',3200);
+      else if(r==='granted-local')toast('Njoftimet u aktivizuan (kur app-i është i hapur).','success',3000);
+      else{ev.target.checked=false;toast(r==='denied'?'Lejet për njoftime janë bllokuar te shfletuesi.':'Njoftimet nuk mbështeten në këtë pajisje.','error',3600)}
+    }else{await N.disable();toast('Njoftimet u çaktivizuan.','info')}
     state.prefs=await global.XR_Storage.getPrefs();renderSettings();
+  });
+  $$('#notifPrayers [data-np]').forEach(function(b){
+    b.addEventListener('click',async function(){
+      tinyHaptic();
+      const k=b.getAttribute('data-np');const cur=(state.prefs.notif&&state.prefs.notif.prayers)||{};
+      const patch={};patch[k]=!cur[k];
+      await global.XR_Notifications.setOptions({prayers:patch});
+      state.prefs=await global.XR_Storage.getPrefs();renderSettings();
+    });
+  });
+  $$('#notifBefore [data-b]').forEach(function(b){
+    b.addEventListener('click',async function(){
+      tinyHaptic();
+      await global.XR_Notifications.setOptions({before:parseInt(b.getAttribute('data-b'),10)});
+      state.prefs=await global.XR_Storage.getPrefs();renderSettings();
+    });
   });
   const a=$('#setAdhanEnabled');
   if(a)a.addEventListener('change',async function(ev){
@@ -349,14 +390,18 @@ function wireSettings(){
   const tn=$('#btnTestNotif');
   if(tn)tn.addEventListener('click',async function(){
     tinyHaptic();
-    const ok=await global.XR_Notifications.testNotification();
-    if(!ok){
-      if(global.XR_Notifications.getPermission()!=='granted'){
-        const r=await global.XR_Notifications.requestPermission();
-        if(r==='granted'){await global.XR_Notifications.testNotification();toast('Njoftimi provë u dërgua.','success')}
-        else toast('Lejet u refuzuan.','error');
-      }else toast('Njoftimi nuk u shfaq.','error');
-    }else toast('Njoftimi provë u dërgua.','success');
+    const N=global.XR_Notifications;
+    if(N.getPermission()!=='granted'){
+      if(N.isIOS()&&!N.isStandalone()){const h=$('#iosHint');if(h)h.style.display='';toast('Në iPhone: instalo app-in në ekranin kryesor së pari.','info',3600);return}
+      const r=await N.requestPermission();
+      if(r!=='granted'){toast('Lejet për njoftime janë bllokuar.','error');return}
+    }
+    tn.disabled=true;const old=tn.textContent;tn.textContent='Po dërgohet…';
+    const res=await N.testNotification();
+    tn.disabled=false;tn.textContent=old;
+    if(res==='push')toast('Njoftimi u dërgua nga serveri.','success');
+    else if(res==='local')toast('Njoftimi provë u shfaq.','success');
+    else toast('Njoftimi nuk u shfaq.','error');
   });
   const cc=$('#btnClearCache');
   if(cc)cc.addEventListener('click',async function(){
@@ -423,7 +468,28 @@ function wireInstall(){
   if(btn)btn.addEventListener('click',async function(){if(!state.deferredInstallPrompt)return;tinyHaptic();state.deferredInstallPrompt.prompt();const ch=await state.deferredInstallPrompt.userChoice;state.deferredInstallPrompt=null;const b=$('#installBanner');if(b)b.style.display='none';if(ch&&ch.outcome==='accepted')toast('Aplikacioni u instalua.','success')});
   const d=$('#btnDismissInstall');
   if(d)d.addEventListener('click',async function(){const b=$('#installBanner');if(b)b.style.display='none';await global.XR_Storage.setPrefs({installDismissed:true})});
-  global.addEventListener('appinstalled',function(){toast('Aplikacioni u shtua në ekranin tuaj.','success')});
+  global.addEventListener('appinstalled',function(){toast('Aplikacioni u shtua në ekranin tuaj.','success');const mi=$('#btnMoreInstall');if(mi)mi.style.display='none'});
+  const mi=$('#btnMoreInstall');
+  if(mi){
+    try{if(global.matchMedia('(display-mode: standalone)').matches||navigator.standalone)mi.style.display='none'}catch(e){}
+    mi.addEventListener('click',async function(){
+      tinyHaptic();
+      if(state.deferredInstallPrompt){state.deferredInstallPrompt.prompt();const ch=await state.deferredInstallPrompt.userChoice;state.deferredInstallPrompt=null;if(ch&&ch.outcome==='accepted')toast('Aplikacioni u instalua.','success');return}
+      const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+      toast(ios?'Në Safari: shtyp Share (katrori me shigjetë) → "Add to Home Screen".':'Hape menunë e shfletuesit (⋮) → "Instalo aplikacionin" / "Add to Home screen".','info',5000);
+    });
+  }
+  const ms=$('#btnMoreShare');
+  if(ms)ms.addEventListener('click',async function(){
+    tinyHaptic();
+    const url=location.origin+location.pathname.replace(/index\.html$/,'');
+    const data={title:'Xhamia e Fshatit Ratkoc',text:'Kohët e namazit, Kurani, kibla dhe njoftime për namaz — aplikacioni i Xhamisë së Ratkocit.',url:url};
+    try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(url);toast('Lidhja u kopjua.','success')}catch(e){toast(url,'info',4000)}
+  });
+  const mm=$('#btnMoreMap');
+  if(mm)mm.addEventListener('click',function(){global.open('https://maps.app.goo.gl/pfiu2LZWQPod842F9','_blank','noopener')});
+  const gc=$('#moreGalleryCount');if(gc)gc.textContent=GALLERY_ITEMS.length+' fotografi të xhamisë';
 }
 
 function wireConnectivity(){
@@ -445,7 +511,7 @@ function applyInitialRoute(){
   try{
     const u=new URL(global.location.href);
     const t=u.searchParams.get('tab');
-    if(t&&['xhamia','namazi','kurani','ibadeti','rreth','galeria','cilesimet'].indexOf(t)>=0)setTab(t,{force:true});
+    if(t&&['xhamia','namazi','kurani','ibadeti','meshume','rreth','galeria','cilesimet'].indexOf(t)>=0)setTab(t,{force:true});
     else setTab('xhamia',{force:true});
   }catch(e){setTab('xhamia',{force:true})}
 }

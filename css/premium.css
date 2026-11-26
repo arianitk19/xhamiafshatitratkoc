@@ -576,3 +576,104 @@ html.bg-motion .bg-photo.is-on{animation:kenBurns2 60s ease-in-out infinite alte
   .qf-sheet{margin-left:calc(var(--side-w) + .5rem)}
 }
 @media (min-width:1600px){:root{--side-w:min(50vw,900px)}}
+
+/* =====================================================================
+   v3.2 — Menu profesionale · kreu i pastër · "Më shumë" · njoftimet
+   ===================================================================== */
+:root{--nav-h:64px}
+
+/* ---------- Menuja e poshtme ---------- */
+#bottomNav>div.nav-wrap{padding:0 !important;max-width:none !important;margin:0}
+#bottomNav .nav-shell{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0;border-radius:0;
+  padding:7px max(8px,calc((100% - 34rem)/2)) calc(6px + var(--safe-bottom)) !important;
+  background:rgba(7,10,20,.88);border:0;border-top:1px solid rgba(214,199,161,.14);
+  backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+  box-shadow:0 -14px 34px -16px rgba(0,0,0,.75)}
+#bottomNav .nav-glider,#bottomNav .nav-pill{display:none}
+#bottomNav .nav-btn{position:relative;padding:7px 0 5px;gap:4px;color:rgba(233,237,247,.46);border-radius:0}
+#bottomNav .nav-btn::before{content:"";position:absolute;top:-8px;left:50%;width:28px;height:2.5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#BFA46F,#F0DCA8,#BFA46F);transform:translateX(-50%) scaleX(0);transition:transform .35s var(--ease-out)}
+#bottomNav .nav-btn.is-active::before{transform:translateX(-50%) scaleX(1)}
+#bottomNav .nav-btn .nav-icon{width:26px;height:26px}
+#bottomNav .nav-btn .nav-icon svg{width:24px;height:24px}
+#bottomNav .nav-btn .nav-label{font-size:10.5px;font-weight:600;letter-spacing:.015em}
+#bottomNav .nav-btn.is-active,#bottomNav .nav-btn.is-active .nav-label{color:#E9D4A0}
+#bottomNav .nav-btn:active{transform:scale(.94)}
+html.theme-light #bottomNav .nav-shell{background:rgba(250,246,236,.92);border-top-color:rgba(107,79,29,.14)}
+html.theme-light #bottomNav .nav-btn{color:rgba(26,31,46,.5)}
+html.theme-light #bottomNav .nav-btn.is-active,html.theme-light #bottomNav .nav-btn.is-active .nav-label{color:#7a5a20}
+html.theme-soft #bottomNav .nav-shell{background:rgba(15,21,48,.9)}
+.quran-mini{bottom:calc(var(--nav-h) + 12px + var(--safe-bottom))}
+#toastHost{bottom:calc(var(--nav-h) + 22px + var(--safe-bottom)) !important}
+#installBanner{bottom:calc(var(--nav-h) + 14px + var(--safe-bottom)) !important}
+
+/* ---------- Kreu i pastër ---------- */
+.home-hero{min-height:clamp(250px,44vh,440px);padding:1rem .1rem 1.3rem}
+.home-hero .hero-clock{font-size:clamp(3.6rem,18vw,5rem)}
+.home-hero .hero-dates{margin-top:.55rem}
+.times-card{padding:1rem 1rem .5rem;border-radius:24px}
+.times-head{display:flex;align-items:center;justify-content:space-between;padding:0 .3rem .45rem}
+.times-link{display:inline-flex;align-items:center;gap:.15rem;background:none;border:0;color:var(--sand);font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;padding:.2rem 0}
+.qp-list{display:flex;flex-direction:column}
+.qp-list .quick-prayer-item{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.6rem;padding:.72rem .55rem;border-radius:14px;border-top:1px solid rgba(255,255,255,.055)}
+.qp-list .quick-prayer-item:first-child{border-top-color:transparent}
+.qp-list .quick-prayer-item.is-current{border-top-color:transparent;background:linear-gradient(90deg,rgba(191,164,111,.2),rgba(191,164,111,.05));box-shadow:inset 3px 0 0 #D6C7A1}
+.qp-list .quick-prayer-item.is-current+.quick-prayer-item{border-top-color:transparent}
+.qp-list .quick-prayer-item.is-past{opacity:.48}
+.qp-list .qp-name{font-size:.95rem;font-weight:600;color:var(--ink);gap:.7rem}
+.qp-list .qp-ic{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(191,164,111,.1);color:var(--gold)}
+.qp-list .qp-ic svg{width:15px;height:15px}
+.qp-list .qp-time{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.18rem;font-weight:800;color:#fff;letter-spacing:-.01em}
+.qp-list .is-current .qp-time,.qp-list .is-next .qp-time{color:#EBD7A4}
+.qp-list .qp-ik{grid-column:2;text-align:right;font-size:.64rem;color:var(--sand);opacity:.85;margin-top:-2px}
+.qp-list .qp-tag{display:none}
+.qp-list .quick-prayer-item.is-current .qp-name::after{content:"Tani";font-size:.56rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1B1402;background:linear-gradient(135deg,#E6CF96,#BFA46F);padding:.16rem .42rem;border-radius:99px}
+html.theme-light .qp-list .qp-time{color:#1A1F2E}
+html.theme-light .qp-list .quick-prayer-item{border-top-color:rgba(0,0,0,.06)}
+
+/* ---------- Më shumë ---------- */
+.more-hero{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.1rem;border-radius:24px}
+.more-logo{width:58px;height:58px;border-radius:17px;box-shadow:0 10px 24px -10px rgba(0,0,0,.8),0 0 0 1px rgba(214,199,161,.25)}
+.more-title{font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.1;color:#fff}
+.more-sub{font-size:.78rem;color:var(--ink-dim);margin-top:.25rem}
+.menu-label{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin:1.4rem .3rem .55rem}
+.menu-group{padding:0 !important;border-radius:20px;overflow:hidden}
+.menu-item{display:flex;align-items:center;gap:.85rem;width:100%;padding:.9rem 1rem;background:none;border:0;border-top:1px solid rgba(255,255,255,.06);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .2s ease}
+.menu-item:first-child{border-top:0}
+.menu-item:hover{background:rgba(255,255,255,.035)}
+.menu-item:active{background:rgba(191,164,111,.08)}
+.mi-ic{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gold);background:rgba(191,164,111,.1);border:1px solid rgba(191,164,111,.22)}
+.mi-ic svg{width:20px;height:20px}
+.mi-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mi-txt b{font-size:.94rem;font-weight:700;color:var(--ink)}
+.mi-txt small{font-size:.74rem;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-chev{color:rgba(233,237,247,.3);flex-shrink:0}
+.more-foot{text-align:center;font-size:.7rem;line-height:1.7;color:var(--ink-dim);margin:1.6rem 0 .5rem}
+html.theme-light .more-title,html.theme-light .mi-txt b{color:#1A1F2E}
+html.theme-light .menu-item{border-top-color:rgba(0,0,0,.06)}
+.sub-back{display:inline-flex;align-items:center;gap:.2rem;margin:1.1rem 0 -.4rem -.2rem;padding:.35rem .5rem .35rem .2rem;background:none;border:0;color:var(--sand);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* ---------- Njoftimet ---------- */
+.notif-opts{transition:opacity .3s ease}
+.notif-opts.is-off{opacity:.42;pointer-events:none}
+.nopt-label{font-size:.7rem;font-weight:700;color:var(--ink-dim);margin:1rem 0 .5rem}
+.np-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.np-chips button{padding:.62rem .3rem;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:var(--ink-dim);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s ease}
+.np-chips button.is-on{background:rgba(191,164,111,.16);border-color:rgba(214,199,161,.55);color:#EBD7A4}
+.np-chips button.is-on::before{content:"✓ ";font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);padding:3px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.seg button{padding:.55rem 0;border:0;border-radius:10px;background:none;color:var(--ink-dim);font:inherit;font-size:.76rem;font-weight:700;cursor:pointer}
+.seg button.is-active{background:linear-gradient(135deg,#E6CF96,#BFA46F);color:#1B1402}
+.notif-hint{display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;padding:.8rem .9rem;border-radius:14px;background:rgba(191,164,111,.09);border:1px solid rgba(191,164,111,.25);font-size:.78rem;line-height:1.5;color:var(--ink)}
+.notif-hint svg{flex-shrink:0;color:var(--gold);margin-top:1px}
+#notifCard.is-flash{animation:flashGold 1.5s ease}
+@keyframes flashGold{0%,100%{box-shadow:0 24px 60px -30px rgba(0,0,0,.85)}30%{box-shadow:0 0 0 2px rgba(214,199,161,.7),0 0 40px rgba(191,164,111,.3)}}
+html.theme-light .np-chips button,html.theme-light .seg{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.08)}
+html.theme-light .np-chips button.is-on{color:#6B4F1D}
+
+@media (min-width:1024px){
+  #bottomNav .nav-shell{padding-left:max(12px,calc((100% - 30rem)/2)) !important;padding-right:max(12px,calc((100% - 30rem)/2)) !important}
+}
+
+.arc-mark text{paint-order:stroke;stroke:#0B1020;stroke-width:3.5px;stroke-linejoin:round}
+html.theme-light .arc-mark text{stroke:#F4EEDD}
+.sp-loc{margin-top:.8rem;font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.78);text-shadow:0 1px 10px rgba(0,0,0,.6)}

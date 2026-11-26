@@ -1,13 +1,4 @@
 {
   "_udhezime": "Për të shtuar një njoftim: kopjo një objekt brenda 'njoftime' dhe ndrysho fushat. 'data' në formatin VVVV-MM-DD. 'deri' (opsionale) = data kur njoftimi fshihet vetë. 'lloji' mund të jetë: info, aktivitet, mesim, xhenaze, ramazan, bajram. 'ngjitur': true e mban njoftimin në krye.",
-  "njoftime": [
-    {
-      "id": "app-2026",
-      "titulli": "Aplikacioni i ri i xhamisë",
-      "teksti": "Tani mund të gjeni kiblen, tesbihun, dhikrin e mëngjesit dhe të mbrëmjes, kalendarin islam dhe kohët e namazit për çdo ditë — edhe pa internet.",
-      "data": "2026-10-31",
-      "lloji": "info",
-      "ngjitur": false
-    }
-  ]
+  "njoftime": []
 }

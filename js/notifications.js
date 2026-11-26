@@ -1,7 +1,18 @@
-/* notifications.js — Prayer notifications + tone-only Adhan */
+/* notifications.js — Njoftimet për kohët e namazit (v3.2)
+ *
+ * Dy shtresa që punojnë bashkë:
+ *  1) PUSH NGA SERVERI (kryesorja): telefoni regjistrohet te /api/push dhe serveri
+ *     (/api/cron, çdo minutë) dërgon njoftimin në kohë — edhe kur aplikacioni është
+ *     i mbyllur. Në iPhone kërkon që app-i të jetë i instaluar në ekranin kryesor.
+ *  2) LOKALE (rezervë): kur app-i është i hapur, njoftimet planifikohen edhe në pajisje.
+ *     Të dyja përdorin të njëjtin "tag", ndaj nuk dalin dyfish.
+ */
 (function(global){
 'use strict';
-const _rt={timers:new Map(),ctx:null,initialized:false};
+const _rt={timers:new Map(),ctx:null,initialized:false,pushCfg:null};
+const KINDS_LABEL={pre:'para',onTime:'në kohë'};
+const ALL=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+const GEN={Fajr:'sabahut',Sunrise:'lindjes së diellit',Dhuhr:'drekës',Asr:'ikindisë',Maghrib:'akshamit',Isha:'jacisë'};
 
 function getPermission(){if(!('Notification' in global))return'unsupported';return Notification.permission}
 async function requestPermission(){
@@ -11,7 +22,16 @@ async function requestPermission(){
   try{return await Notification.requestPermission()}catch(e){return'denied'}
 }
 function vibrate(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function isStandalone(){try{return global.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in global&&'Notification' in global}
 
+async function opts(){
+  const p=await global.XR_Storage.getPrefs();
+  return Object.assign({},global.XR_Storage.DEFAULTS.notif,p.notif||{});
+}
+
+/* Ezani: sekuencë e qetë tonesh me Web Audio */
 /* Tone-only Adhan: dignified Web Audio sequence */
 function playAdhan(){
   try{
@@ -52,9 +72,9 @@ function playAdhan(){
 function stopAdhan(){try{if(_rt.ctx){_rt.ctx.close();_rt.ctx=null}}catch(e){}}
 
 async function _showNotification(title,body,tag,data){
-  const p={body:body,icon:'assets/icons/icon.svg',badge:'assets/icons/icon.svg',tag:tag,data:data,vibrate:[100,50,100],requireInteraction:false,lang:'sq'};
-  if('serviceWorker' in navigator && navigator.serviceWorker.controller){
-    try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,p);return true}catch(e){}
+  const p={body:body,icon:'assets/icons/icon-192.png',badge:'assets/icons/badge-96.png',tag:tag,data:Object.assign({url:'./index.html?tab=namazi'},data||{}),vibrate:[120,60,120],renotify:false,requireInteraction:false,lang:'sq'};
+  if('serviceWorker' in navigator){
+    try{const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,p);return true}}catch(e){}
   }
   try{
     if('Notification' in global && Notification.permission==='granted'){
@@ -66,89 +86,159 @@ async function _showNotification(title,body,tag,data){
   return false;
 }
 
-function _id(d,p,k){return d+':'+p+':'+k}
-function _offset(k){if(k==='pre10')return-10*60000;if(k==='pre5')return-5*60000;return 0}
-const GEN={Fajr:'sabahut',Dhuhr:'drekës',Asr:'ikindisë',Maghrib:'akshamit',Isha:'jacisë'};
-function _msg(p,k){
-  const L=(global.XR_Prayer&&global.XR_Prayer.PRAYER_LABELS[p])||p;
-  const g=GEN[p]||L.toLowerCase();
-  if(k==='pre10')return{title:L+' · afrohet',body:'Koha e '+g+' hyn pas 10 minutash.'};
-  if(k==='pre5')return{title:L+' · afrohet',body:'Edhe 5 minuta deri në kohën e '+g+'.'};
-  return{title:'Hyri koha e '+g,body:'Allahu Ekber! Eja në namaz.'};
+function _msg(k,kind,before,time){
+  const L=(global.XR_Prayer&&global.XR_Prayer.PRAYER_LABELS[k])||k;
+  const g=GEN[k]||L.toLowerCase();
+  if(k==='Sunrise'){
+    if(kind==='pre')return{title:'Lindja e diellit pas '+before+' min',body:'Koha e sabahut përfundon në '+time+'.'};
+    return{title:'Lindi dielli · '+time,body:'Koha e namazit të sabahut ka përfunduar.'};
+  }
+  if(kind==='pre')return{title:L+' · pas '+before+' minutash',body:'Koha e '+g+' hyn në '+time+'.'};
+  return{title:'Hyri koha e '+g+' · '+time,body:'Allahu Ekber! Eja në namaz.'};
 }
 
-async function _clearTimers(){for(const id of _rt.timers.keys())clearTimeout(_rt.timers.get(id));_rt.timers.clear()}
-async function _scheduleOne(rec,prefs){
-  const delay=rec.fireAt-Date.now();
-  if(delay<0||delay>86460000)return;
-  const tid=setTimeout(async function(){
-    try{
-      const m=_msg(rec.prayer,rec.kind);
-      await _showNotification(m.title,m.body,rec.id,{prayer:rec.prayer,kind:rec.kind});
-      vibrate(rec.kind==='onTime'?[180,80,180,80,180]:[120,60,120]);
-      if(rec.kind==='onTime'&&prefs.adhanEnabled)playAdhan();
-      await global.XR_Storage.markNotificationFired(rec.id);
-      document.dispatchEvent(new CustomEvent('prayer:fired',{detail:{rec:rec}}));
-    }catch(e){}
-  },delay);
-  _rt.timers.set(rec.id,tid);
-}
-
-async function scheduleForDay(date){
-  const prefs=await global.XR_Storage.getPrefs();
+/* ---------------- Planifikimi lokal (kur app-i është i hapur) ---------------- */
+function _clearTimers(){for(const id of _rt.timers.keys())clearTimeout(_rt.timers.get(id));_rt.timers.clear()}
+async function scheduleForDay(date,o,prefs){
   if(!global.XR_Prayer)return;
-  const today=await global.XR_Prayer.getForDate(date);
+  const rec=await global.XR_Prayer.getForDate(date,{silent:true});
   const dayKey=global.XR_Prayer.ymd(date);
-  const order=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
   const d0=new Date(date);d0.setHours(0,0,0,0);
-  for(const p of order){
-    const dt=global.XR_Prayer.parseTimeToDate(d0,today.times[p]);
-    if(!dt)continue;
-    for(const k of ['pre10','pre5','onTime']){
-      const fireAt=dt.getTime()+_offset(k);
-      if(fireAt<Date.now()-60000)continue;
-      const id=_id(dayKey,p,k);
-      const exist=(await global.XR_Storage.getPendingNotifications()).find(function(n){return n.id===id});
-      const rec=exist||{id:id,prayer:p,kind:k,fireAt:fireAt,fired:false,source:today.source};
-      rec.fireAt=fireAt;rec.fired=false;
-      await global.XR_Storage.saveNotification(rec);
-      if(prefs.notificationsEnabled)await _scheduleOne(rec,prefs);
+  ALL.forEach(function(k){
+    if(!o.prayers||!o.prayers[k])return;
+    const t=global.XR_Prayer.parseTimeToDate(d0,rec.times[k]);if(!t)return;
+    const evs=[];
+    if(o.atTime!==false)evs.push({kind:'onTime',at:t.getTime()});
+    if(o.before>0)evs.push({kind:'pre',at:t.getTime()-o.before*60000});
+    evs.forEach(function(ev){
+      const delay=ev.at-Date.now();
+      if(delay<0||delay>86460000)return;
+      const id=dayKey+':'+k+':'+ev.kind;
+      const tid=setTimeout(async function(){
+        try{
+          // Kur push-i nga serveri është aktiv, ai e shfaq njoftimin; këtu vetëm ezani/vibrimi.
+          const pushOn=!!(prefs.push&&prefs.push.active);
+          if(!pushOn){const m=_msg(k,ev.kind,o.before,rec.times[k]);await _showNotification(m.title,m.body,id,{prayer:k,kind:ev.kind})}
+          if(ev.kind==='onTime'){
+            vibrate([180,80,180,80,180]);
+            if(prefs.adhanEnabled&&k!=='Sunrise'&&document.visibilityState==='visible')playAdhan();
+          }
+          document.dispatchEvent(new CustomEvent('prayer:fired',{detail:{prayer:k,kind:ev.kind}}));
+        }catch(e){}
+      },delay);
+      _rt.timers.set(id,tid);
+    });
+  });
+}
+async function rebuildSchedule(){
+  _clearTimers();
+  const prefs=await global.XR_Storage.getPrefs();
+  if(!prefs.notificationsEnabled)return;
+  const o=await opts();
+  await scheduleForDay(new Date(),o,prefs);
+  const tom=new Date();tom.setDate(tom.getDate()+1);
+  await scheduleForDay(tom,o,prefs);
+}
+
+/* ---------------- Push nga serveri ---------------- */
+function b64ToU8(b64){const pad='='.repeat((4-b64.length%4)%4);const s=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+async function pushConfig(){
+  if(_rt.pushCfg)return _rt.pushCfg;
+  try{const r=await fetch('api/push',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();_rt.pushCfg=j}catch(e){_rt.pushCfg={configured:false}}
+  return _rt.pushCfg;
+}
+async function _reg(){if(!('serviceWorker' in navigator))return null;try{return await navigator.serviceWorker.ready}catch(e){return null}}
+async function subscribePush(){
+  if(!pushSupported())return{ok:false,reason:'unsupported'};
+  const cfg=await pushConfig();
+  if(!cfg.configured||!cfg.publicKey)return{ok:false,reason:'server'};
+  const reg=await _reg();if(!reg)return{ok:false,reason:'sw'};
+  try{
+    let sub=await reg.pushManager.getSubscription();
+    const key=b64ToU8(cfg.publicKey);
+    if(sub&&sub.options&&sub.options.applicationServerKey){
+      const cur=new Uint8Array(sub.options.applicationServerKey);
+      if(cur.length!==key.length||cur.some(function(v,i){return v!==key[i]})){await sub.unsubscribe();sub=null}
     }
+    if(!sub)sub=await Promise.race([
+      reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key}),
+      new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},12000)})
+    ]);
+    const o=await opts();
+    const r=await fetch('api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'subscribe',subscription:sub.toJSON(),prefs:o})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    await global.XR_Storage.setPrefs({push:{active:true,endpoint:sub.endpoint,at:Date.now()}});
+    return{ok:true};
+  }catch(e){
+    await global.XR_Storage.setPrefs({push:{active:false}});
+    return{ok:false,reason:'error',error:String(e&&e.message||e)};
   }
 }
-
-async function rebuildSchedule(){
-  await _clearTimers();
-  await global.XR_Storage.purgeFiredNotifications();
-  await scheduleForDay(new Date());
-  const tom=new Date();tom.setDate(tom.getDate()+1);
-  await scheduleForDay(tom);
-  const pend=await global.XR_Storage.getPendingNotifications();
-  const prefs=await global.XR_Storage.getPrefs();
-  if(prefs.notificationsEnabled){for(const r of pend){if(!_rt.timers.has(r.id))await _scheduleOne(r,prefs)}}
+async function unsubscribePush(){
+  try{
+    const reg=await _reg();const sub=reg&&await reg.pushManager.getSubscription();
+    if(sub){
+      fetch('api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'unsubscribe',endpoint:sub.endpoint})}).catch(function(){});
+      await sub.unsubscribe();
+    }
+  }catch(e){}
+  await global.XR_Storage.setPrefs({push:{active:false}});
 }
+let _syncT=null;
+function syncPushSoon(){clearTimeout(_syncT);_syncT=setTimeout(async function(){const p=await global.XR_Storage.getPrefs();if(p.notificationsEnabled&&p.push&&p.push.active)subscribePush()},700)}
 
-async function disableAll(){await _clearTimers();await global.XR_Storage.clearAllNotifications()}
+/* ---------------- API publike ---------------- */
 async function enable(){
+  if(isIOS()&&!isStandalone())return'ios-install';
   const p=await requestPermission();
   if(p!=='granted')return p;
   await global.XR_Storage.setPrefs({notificationsEnabled:true});
   await rebuildSchedule();
-  try{if('serviceWorker' in navigator && 'SyncManager' in window){const r=await navigator.serviceWorker.ready;if(r.sync)await r.sync.register('xr-prayer-refresh')}}catch(e){}
-  return'granted';
+  const r=await subscribePush();
+  return r.ok?'granted':'granted-local';
 }
-async function disable(){await global.XR_Storage.setPrefs({notificationsEnabled:false});await _clearTimers()}
-async function testNotification(){const ok=await _showNotification('Xhamia Ratkoc','Njoftim prove — sistemi funksionon.','test',{});vibrate([60,40,60]);return ok}
+async function disable(){
+  await global.XR_Storage.setPrefs({notificationsEnabled:false});
+  _clearTimers();
+  await unsubscribePush();
+}
+async function setOptions(patch){
+  const cur=await opts();
+  const nxt=Object.assign({},cur,patch);
+  if(patch.prayers)nxt.prayers=Object.assign({},cur.prayers,patch.prayers);
+  await global.XR_Storage.setPrefs({notif:nxt});
+  await rebuildSchedule();
+  syncPushSoon();
+  return nxt;
+}
+async function status(){
+  const p=await global.XR_Storage.getPrefs();
+  return{enabled:!!p.notificationsEnabled,permission:getPermission(),push:!!(p.push&&p.push.active),ios:isIOS(),standalone:isStandalone(),supported:pushSupported()};
+}
+async function testNotification(){
+  const p=await global.XR_Storage.getPrefs();
+  if(p.push&&p.push.active){
+    try{
+      const reg=await _reg();const sub=reg&&await reg.pushManager.getSubscription();
+      if(sub){
+        const r=await fetch('api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'test',subscription:sub.toJSON()})});
+        if(r.ok)return'push';
+      }
+    }catch(e){}
+  }
+  const ok=await _showNotification('Xhamia e Ratkocit','Njoftimet funksionojnë ✓','test-'+Date.now(),{});
+  vibrate([60,40,60]);
+  return ok?'local':false;
+}
+function disableAll(){_clearTimers()}
 
 async function init(){
   if(_rt.initialized)return;
   _rt.initialized=true;
   let _lastVis=0;
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-_lastVis>20000){_lastVis=Date.now();rebuildSchedule()}});
-  // Rindërto orarin vetëm kur ndryshojnë cilësimet që e prekin (dhe me debounce),
-  // jo në çdo shkrim të preferencave.
   let _rb=null;
-  const RELEVANT=['notificationsEnabled','adhanEnabled','prayerSource','location','ikamet'];
+  const RELEVANT=['notificationsEnabled','adhanEnabled','prayerSource','location','notif'];
   document.addEventListener('prefs:keys',function(ev){
     const ks=(ev.detail&&ev.detail.keys)||[];
     if(!ks.some(function(k){return RELEVANT.indexOf(k)>=0}))return;
@@ -157,7 +247,12 @@ async function init(){
   document.addEventListener('prayer:source-changed',function(){rebuildSchedule()});
   global.addEventListener('online',function(){rebuildSchedule()});
   await rebuildSchedule();
+  // Rifresko abonimin push një herë në ditë (serveri e mban të freskët listën)
+  try{
+    const p=await global.XR_Storage.getPrefs();
+    if(p.notificationsEnabled&&getPermission()==='granted'&&(!p.push||!p.push.active||Date.now()-(p.push.at||0)>86400000))setTimeout(subscribePush,3000);
+  }catch(e){}
 }
 
-global.XR_Notifications={getPermission:getPermission,requestPermission:requestPermission,enable:enable,disable:disable,rebuildSchedule:rebuildSchedule,disableAll:disableAll,testNotification:testNotification,playAdhan:playAdhan,stopAdhan:stopAdhan,vibrate:vibrate,init:init};
+global.XR_Notifications={getPermission:getPermission,requestPermission:requestPermission,enable:enable,disable:disable,setOptions:setOptions,status:status,rebuildSchedule:rebuildSchedule,disableAll:disableAll,testNotification:testNotification,playAdhan:playAdhan,stopAdhan:stopAdhan,vibrate:vibrate,init:init,subscribePush:subscribePush,isIOS:isIOS,isStandalone:isStandalone,pushConfig:pushConfig};
 })(window);

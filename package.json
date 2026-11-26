@@ -1,0 +1,12 @@
+{
+  "name": "xhamia-ratkoc",
+  "version": "3.2.0",
+  "private": true,
+  "description": "Xhamia e Fshatit Ratkoc — PWA + njoftime push për kohët e namazit",
+  "dependencies": {
+    "web-push": "^3.6.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

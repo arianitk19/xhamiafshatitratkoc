@@ -8,6 +8,9 @@ const DEFAULTS=Object.freeze({
   prayerSource:'bik',theme:'dark',
   location:{name:'Ratkoc, Rahovec, Kosove',lat:42.40,lng:20.65,tz:'Europe/Belgrade',cityOffset:0},
   lastSync:null,installDismissed:false,bikDataVersion:null,
+  // Njoftimet: cilat kohë dhe sa minuta para
+  notif:{prayers:{Fajr:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true},before:10,atTime:true},
+  push:{active:false},
   // Pamja: sfondi me foton e xhamise
   background:'front',      // 'front' | 'aerial' | 'dynamic' | 'classic'
   bgMotion:true,           // levizja e lehte e sfondit
@@ -89,7 +92,7 @@ async function getPrefs(){
   p.quran=Object.assign({},DEFAULTS.quran,(rec&&rec.value&&rec.value.quran)||{});
   p.quran.stats=Object.assign({},DEFAULTS.quran.stats,p.quran.stats||{});
   p.location=Object.assign({},DEFAULTS.location,(rec&&rec.value&&rec.value.location)||{});
-  ['ikamet','tesbih','adhkar','zakat'].forEach(function(k){p[k]=Object.assign({},DEFAULTS[k],(rec&&rec.value&&rec.value[k])||{})});
+  ['ikamet','tesbih','adhkar','zakat','notif','push'].forEach(function(k){p[k]=Object.assign({},DEFAULTS[k],(rec&&rec.value&&rec.value[k])||{})});
   mem.prefs=p;return p;
 }
 async function setPrefs(partial){
@@ -97,7 +100,7 @@ async function setPrefs(partial){
   const nxt=Object.assign({},cur,partial);
   if(partial.location)nxt.location=Object.assign({},cur.location,partial.location);
   if(partial.quran)nxt.quran=Object.assign({},cur.quran,partial.quran);
-  ['ikamet','tesbih','adhkar','zakat'].forEach(function(k){if(partial[k])nxt[k]=Object.assign({},cur[k],partial[k])});
+  ['ikamet','tesbih','adhkar','zakat','notif','push'].forEach(function(k){if(partial[k])nxt[k]=Object.assign({},cur[k],partial[k])});
   mem.prefs=nxt;
   await put(SP,{key:'main',value:nxt});
   document.dispatchEvent(new CustomEvent('prefs:changed',{detail:nxt,changed:Object.keys(partial)}));

@@ -1,7 +1,7 @@
 /* app.js — Bootstrap */
 (function(global){
 'use strict';
-const APP_VERSION='3.1.0';
+const APP_VERSION='3.2.0';
 function hideSplash(){
   const s=document.getElementById('splash');const a=document.getElementById('app');
   if(s)s.classList.add('hide');
@@ -14,7 +14,7 @@ function handleSWMessages(){
   navigator.serviceWorker.addEventListener('message',function(ev){
     const d=ev.data||{};
     if(d.type==='PRAYER_FIRED'){if(global.XR_UI)global.XR_UI.refreshPrayerData()}
-    else if(d.type==='CACHE_UPDATED'){if(global.XR_UI)global.XR_UI.toast('Permbajtja u rifreskua.','info',1500)}
+    else if(d.type==='PUSH_RESUBSCRIBE'){if(global.XR_Notifications)global.XR_Notifications.subscribePush()}
   });
 }
 async function start(){

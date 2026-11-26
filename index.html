@@ -19,6 +19,7 @@
 
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="mask-icon" href="assets/icons/icon.svg" color="#BFA46F" />
@@ -79,7 +80,7 @@
     button{font-family:inherit;color:inherit}
     img{max-width:100%;display:block}
   </style>
-  <style>.bg-photo.lq{background-image:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAhABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDrPJprRAVxn/CUXwlKNOnQFcRdf1qaHX9RkeZWCjy42cM0ZAzxjnoetHt2H1dWudZ5NFcmmu6tLHmJFkYHBESZAOe56UU/bsPq6OaeVnu4HiheOfzB5aBt3NdFfvqUmn3E9yZmljhYYKnbyV759q5eaOR+Yly6sDg9vpSh7rYRK0ix5+fL4rGUNVY1jJatlq1k/swC7jv0dpiC1vEp3R55PUY4oqtiL7wBYkA45A+uKKfs29xc9iV/9d+ApJf9Yv1oorcxEb7030NFFFTIaP/Z")}</style>
+  <style>.bg-photo.lq{background-image:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAfABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDq/Ng/56J+dIZIezKfxrzMzOl4sW1F80hRuz8p9f8A69ar2Mlo87TXUEiGFioiYnByOv51HtZGnsYnbF4R1dfzorzywaG9aS3W6MDxHB8wZOM+pIAoodZrcSoxZmyO7SRpLK7qZAHcrkgfStee404abcRRXWWKFV/dncTkd8+1ZM0Cv8kjEc5BApiwBD8rs7DoOg/GiUG9gjNLclM0SRRpa2SxXK7d025mL/8AAemDRSM7CNmOFVR8xH+c0Ucndi5+x//Z")}</style>
 </head>
 <body class="bg-midnight text-ink">
 
@@ -96,9 +97,8 @@
   <!-- Paneli anësor (vetëm në desktop) -->
   <aside id="sidePanel" class="side-panel" aria-hidden="true">
     <div class="sp-inner">
-      <p class="hero-kicker"><span class="hero-dot"></span>Mirë se erdhët</p>
       <h2 class="hero-title sp-title">Xhamia e Fshatit <em>Ratkoc</em></h2>
-      <p class="hero-loc"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>Ratkoc · Rahovec · Kosovë</p>
+      <p class="sp-loc">Ratkoc · Rahovec · Kosovë</p>
       <div class="sp-clock-row">
         <div id="sideClock" class="hero-clock tabular-nums">--:--</div>
         <div class="sp-next"><span class="eyebrow eyebrow-gold">Namazi i radhës</span><b id="sideNext">—</b><span id="sideNextCd" class="tabular-nums">—</span></div>
@@ -136,21 +136,8 @@
       <!-- ================= XHAMIA (KREU) ================= -->
       <section class="tab-panel" id="tab-xhamia" data-tab="xhamia">
         <div class="home-hero">
-          <div class="hero-copy">
-            <p class="hero-kicker"><span class="hero-dot"></span>Mirë se erdhët</p>
-            <h2 class="hero-title">Xhamia e Fshatit <em>Ratkoc</em></h2>
-            <p class="hero-loc">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
-              Ratkoc · Rahovec · Kosovë
-            </p>
-          </div>
-          <div class="hero-clock-row">
-            <div id="clock" class="hero-clock tabular-nums">--:--</div>
-            <div class="hero-dates">
-              <span id="dateGregorian">—</span>
-              <span id="dateHijri" class="hero-hijri">—</span>
-            </div>
-          </div>
+          <div id="clock" class="hero-clock tabular-nums">--:--</div>
+          <p class="hero-dates"><span id="dateGregorian">—</span><span id="dateHijri" class="hero-hijri">—</span></p>
         </div>
 
         <div class="next-card-x glass-card">
@@ -167,54 +154,25 @@
           <div class="nx-bar"><div id="nextPrayerProgress" class="h-1.5 next-progress" style="width:0%"></div></div>
         </div>
 
-        <div id="quickPrayerList" class="qp-grid mt-4"></div>
-
-        <div id="homeEvent" class="mt-4"></div>
-        <div id="homeJumuah" class="mt-3"></div>
-
-        <button class="kuran-cta mt-4" data-goto="kurani" type="button">
-          <div class="kuran-cta-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.3 8.6 4.8 6.3 4.8c-.7 0-1.3.5-1.3 1.2v11c0 .7.6 1.2 1.3 1.2 2.3 0 4.3.5 5.7 1.7 1.4-1.2 3.4-1.7 5.7-1.7.7 0 1.3-.5 1.3-1.2V6c0-.7-.6-1.2-1.3-1.2-2.3 0-4.3.5-5.7 1.7Z"/><path d="M12 6.5v13"/></svg>
+        <div class="glass-card times-card mt-3">
+          <div class="times-head">
+            <p class="eyebrow">Kohët e sotme</p>
+            <button class="times-link" data-goto="namazi" type="button">Të gjitha <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
-          <div class="kuran-cta-txt">
-            <p class="text-xs uppercase tracking-widest text-ink-dim">Lexo &amp; dëgjo</p>
-            <p class="font-display font-extrabold text-base text-sand">Kurani Famëlartë</p>
-            <p id="kuranCtaSub" class="text-xs text-ink-dim mt-1">114 sure · shqip &amp; arabisht · audio</p>
-          </div>
-          <svg class="kuran-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-
-        <div class="section-head mt-6"><p class="eyebrow">Mjetet e besimtarit</p></div>
-        <div class="tools-grid mt-3">
-          <button class="tool" data-open-ib="qibla" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg></span><span>Kibla</span></button>
-          <button class="tool" data-open-ib="tesbih" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><circle cx="12" cy="19.5" r="1.6"/></svg></span><span>Tesbihu</span></button>
-          <button class="tool" data-open-ib="adhkar" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21c-1.7-1.3-3-3.5-3-6.5V9.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 21c1.7-1.3 3-3.5 3-6.5V9.5a1.5 1.5 0 0 0-3 0V13"/><path d="M7 13V6a1.5 1.5 0 0 1 3 0v6M17 13V6a1.5 1.5 0 0 0-3 0v6"/></svg></span><span>Dhikri</span></button>
-          <button class="tool" data-open-ib="kalendari" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M15.5 13.2a2.6 2.6 0 1 0 0 4.6 3.2 3.2 0 1 1 0-4.6z"/></svg></span><span>Kalendari</span></button>
-          <button class="tool" data-open-ib="zekati" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/><path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg></span><span>Zekati</span></button>
-          <button class="tool" data-goto="namazi" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Kohët</span></button>
-          <button class="tool" data-goto="galeria" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 9"/></svg></span><span>Galeria</span></button>
-          <button class="tool" data-goto="rreth" type="button"><span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg></span><span>Rreth</span></button>
+          <div id="quickPrayerList" class="qp-list"></div>
         </div>
 
-        <div id="homeNews" class="mt-4" style="display:none"></div>
+        <div id="homeEvent" class="mt-3"></div>
+        <div id="homeJumuah" class="mt-3"></div>
+        <div id="homeNews" class="mt-3" style="display:none"></div>
 
-        <div class="mt-4" style="display:flex;flex-direction:column;gap:.75rem">
-          <div class="glass-card daily-card p-5" id="dailyCard">
-            <div class="flex items-center justify-between">
-              <p class="text-xs uppercase tracking-widest text-gold" id="dailyKicker">Hadithi i orës</p>
-              <span class="text-xs text-ink-dim tabular-nums" id="dailyTime">—</span>
-            </div>
-            <p class="daily-text mt-3" id="dailyText">—</p>
-            <p class="text-xs text-gold mt-3" id="dailySource">—</p>
+        <div class="glass-card daily-card p-5 mt-3" id="dailyCard">
+          <div class="flex items-center justify-between">
+            <p class="text-xs uppercase tracking-widest text-gold" id="dailyKicker">Hadithi i orës</p>
+            <span class="text-xs text-ink-dim tabular-nums" id="dailyTime">—</span>
           </div>
-          <div class="glass-card p-4 imam-card">
-            <div class="avatar-circle">DA</div>
-            <div>
-              <p class="text-xs uppercase tracking-widest text-ink-dim">Imami</p>
-              <p class="font-semibold mt-1 text-sand">Daim Abazi</p>
-              <p class="text-xs text-ink-dim mt-1">Hatib &amp; udhëheqës fetar</p>
-            </div>
-          </div>
+          <p class="daily-text mt-3" id="dailyText">—</p>
+          <p class="text-xs text-gold mt-3" id="dailySource">—</p>
         </div>
       </section>
 
@@ -296,9 +254,10 @@
 
       <!-- ================= RRETH ================= -->
       <section class="tab-panel" id="tab-rreth" data-tab="rreth" style="display:none">
+        <button class="sub-back" data-goto="meshume" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Më shumë</button>
         <div class="mt-5" style="display:flex;flex-direction:column;gap:1rem">
           <div class="about-hero">
-            <img src="assets/gallery/thumbs/xhamia-aerial.webp" alt="Xhamia e Fshatit Ratkoc nga lart" loading="lazy" />
+            <img src="assets/gallery/thumbs/xhamia-brendesia.webp" alt="Salla e faljes në Xhaminë e Fshatit Ratkoc" loading="lazy" />
             <div class="about-hero-txt">
               <p class="eyebrow eyebrow-gold">Historiku</p>
               <h2 class="hero-title about-title">Xhamia e Fshatit <em>Ratkoc</em></h2>
@@ -448,6 +407,7 @@
 
       <!-- ================= GALERIA ================= -->
       <section class="tab-panel" id="tab-galeria" data-tab="galeria" style="display:none">
+        <button class="sub-back" data-goto="meshume" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Më shumë</button>
         <div class="mt-5">
           <div class="flex items-end justify-between">
             <div>
@@ -461,12 +421,94 @@
         </div>
       </section>
 
+      <!-- ================= MË SHUMË ================= -->
+      <section class="tab-panel" id="tab-meshume" data-tab="meshume" style="display:none">
+        <div class="mt-5">
+          <div class="more-hero glass-card">
+            <img src="assets/icons/icon.svg" alt="" class="more-logo" />
+            <div>
+              <p class="more-title">Xhamia e Fshatit Ratkoc</p>
+              <p class="more-sub">Ratkoc · Rahovec · Kosovë</p>
+            </div>
+          </div>
+          <p class="menu-label">Xhamia</p>
+          <div class="menu-group glass-card">
+            <button class="menu-item" data-goto="rreth" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M6 21v-7a6 6 0 0 1 12 0v7"/><path d="M12 3c1.4 1.5 2.5 2.3 2.5 3.7 0 1.2-1.1 2.1-2.5 2.1S9.5 7.9 9.5 6.7C9.5 5.3 10.6 4.5 12 3z"/></svg></span><span class="mi-txt"><b>Rreth xhamisë</b><small>Historiku, imami, muezini, kontakti</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="menu-item" data-goto="galeria" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.8"/><path d="m20 16-4.5-4.5L7 20"/></svg></span><span class="mi-txt"><b>Galeria</b><small><span id="moreGalleryCount">Fotografi të xhamisë</span></small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="menu-item" id="btnMoreMap" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg></span><span class="mi-txt"><b>Vendndodhja</b><small>Hap në Google Maps</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <p class="menu-label">Aplikacioni</p>
+          <div class="menu-group glass-card">
+            <button class="menu-item" data-goto="cilesimet" data-focus="notif" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="mi-txt"><b>Njoftimet për namaz</b><small><span id="moreNotifStatus">Joaktive</span></small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="menu-item" data-goto="cilesimet" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="mi-txt"><b>Cilësimet</b><small>Sfondi, tema, recituesi, ikameti</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="menu-item" id="btnMoreInstall" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M9 12l3 3 3-3"/></svg></span><span class="mi-txt"><b>Instalo aplikacionin</b><small>Në ekranin kryesor të telefonit</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="menu-item" id="btnMoreShare" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="mi-txt"><b>Ndaj aplikacionin</b><small>Dërgoja familjes dhe miqve</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <p class="more-foot">Bashkësia Islame e Kosovës · Xhamia e Fshatit Ratkoc<br/>Versioni <span class="app-ver">3.2.0</span></p>
+        </div>
+      </section>
+
       <!-- ================= CILËSIMET ================= -->
       <section class="tab-panel" id="tab-cilesimet" data-tab="cilesimet" style="display:none">
+        <button class="sub-back" data-goto="meshume" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Më shumë</button>
         <div class="mt-5" style="display:flex;flex-direction:column;gap:1rem">
           <div>
             <p class="eyebrow">Personalizo</p>
             <h2 class="font-display font-extrabold text-2xl mt-1">Cilësimet</h2>
+          </div>
+          <div class="glass-card p-5" id="notifCard">
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-widest text-ink-dim">Njoftimet për namaz</p>
+              <span id="notifBadge" class="badge">Joaktive</span>
+            </div>
+            <label class="toggle-row mt-3">
+              <div>
+                <p class="text-sm font-semibold">Më njofto për namazin</p>
+                <p class="text-xs text-ink-dim" id="notifStatusLine">Njoftim kur hyn koha dhe kujtesë para saj</p>
+              </div>
+              <input type="checkbox" id="setNotifEnabled" class="toggle" />
+            </label>
+            <div id="notifOptions" class="notif-opts">
+              <p class="nopt-label">Për cilat kohë</p>
+              <div class="np-chips" id="notifPrayers">
+                <button type="button" data-np="Fajr">Sabahu</button>
+                <button type="button" data-np="Sunrise">Lindja</button>
+                <button type="button" data-np="Dhuhr">Dreka</button>
+                <button type="button" data-np="Asr">Ikindia</button>
+                <button type="button" data-np="Maghrib">Akshami</button>
+                <button type="button" data-np="Isha">Jacia</button>
+              </div>
+              <p class="nopt-label">Kujtesa para kohës</p>
+              <div class="seg" id="notifBefore">
+                <button type="button" data-b="0">Jo</button>
+                <button type="button" data-b="5">5 min</button>
+                <button type="button" data-b="10">10 min</button>
+                <button type="button" data-b="15">15 min</button>
+                <button type="button" data-b="30">30 min</button>
+              </div>
+              <label class="toggle-row mt-2">
+                <div>
+                  <p class="text-sm font-semibold">Ezani (tingull)</p>
+                  <p class="text-xs text-ink-dim">Ton i qetë kur hyn koha, kur app-i është i hapur</p>
+                </div>
+                <input type="checkbox" id="setAdhanEnabled" class="toggle" />
+              </label>
+            </div>
+            <div id="iosHint" class="notif-hint" style="display:none">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+              <span>Në iPhone njoftimet funksionojnë vetëm kur app-i është i instaluar: shtyp <b>Share</b> → <b>Add to Home Screen</b>, pastaj hape nga ikona dhe aktivizo njoftimet.</span>
+            </div>
+            <button id="btnTestNotif" class="secondary-btn" type="button" style="margin-top:1rem;width:100%">Provo një njoftim tani</button>
+          </div>
+          <div class="glass-card p-5">
+            <p class="text-xs uppercase tracking-widest text-ink-dim">Vibrimi</p>
+            <label class="toggle-row mt-3">
+              <div>
+                <p class="text-sm font-semibold">Reagim haptik</p>
+                <p class="text-xs text-ink-dim">Dridhje e lehtë te butonat dhe njoftimet</p>
+              </div>
+              <input type="checkbox" id="setHapticEnabled" class="toggle" />
+            </label>
           </div>
           <div class="glass-card p-5">
             <p class="text-xs uppercase tracking-widest text-ink-dim">Sfondi</p>
@@ -489,33 +531,6 @@
             <p class="text-xs uppercase tracking-widest text-ink-dim">Recituesi i Kuranit</p>
             <p class="text-xs text-ink-dim mt-1">Zgjidh zërin e recitimit për të gjitha suret</p>
             <select id="setReciterSel" class="settings-select mt-3" aria-label="Recituesi i Kuranit"></select>
-          </div>
-          <div class="glass-card p-5">
-            <p class="text-xs uppercase tracking-widest text-ink-dim">Njoftimet</p>
-            <div class="mt-3" style="display:flex;flex-direction:column;gap:.5rem">
-              <label class="toggle-row">
-                <div>
-                  <p class="text-sm font-semibold">Njoftime për kohën e namazit</p>
-                  <p class="text-xs text-ink-dim">10 min para, 5 min para dhe kur hyn koha</p>
-                </div>
-                <input type="checkbox" id="setNotifEnabled" class="toggle" />
-              </label>
-              <label class="toggle-row">
-                <div>
-                  <p class="text-sm font-semibold">Ezani (tingull)</p>
-                  <p class="text-xs text-ink-dim">Luaj një ton të qetë kur hyn koha</p>
-                </div>
-                <input type="checkbox" id="setAdhanEnabled" class="toggle" />
-              </label>
-              <label class="toggle-row">
-                <div>
-                  <p class="text-sm font-semibold">Vibrimi</p>
-                  <p class="text-xs text-ink-dim">Reagim haptik për butonat dhe njoftimet</p>
-                </div>
-                <input type="checkbox" id="setHapticEnabled" class="toggle" />
-              </label>
-            </div>
-            <button id="btnTestNotif" class="secondary-btn" type="button" style="margin-top:1rem;width:100%">Provo një njoftim tani</button>
           </div>
           <div class="glass-card p-5">
             <p class="text-xs uppercase tracking-widest text-ink-dim">Ikameti</p>
@@ -561,7 +576,7 @@
               <span id="offlineIndicator" class="badge">—</span>
             </div>
             <button id="btnClearCache" class="danger-btn" type="button" style="margin-top:1rem;width:100%">Pastro kujtesën e aplikacionit</button>
-            <p class="text-xs text-ink-dim mt-3">Versioni: <span id="appVersion">3.1.0</span></p>
+            <p class="text-xs text-ink-dim mt-3">Versioni: <span id="appVersion">3.2.0</span></p>
           </div>
           <div class="glass-card p-5 text-center">
             <p class="font-arabic text-gold" style="font-size:1.35rem">جَزَاكُمُ اللَّهُ خَيْرًا</p>
@@ -576,56 +591,42 @@
     </main>
 
     <nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-40" aria-label="Navigimi kryesor">
-      <div class="max-w-2xl mx-auto px-4 pb-3 pt-2">
+      <div class="nav-wrap">
         <div class="nav-shell" role="tablist">
-          <span class="nav-glider" aria-hidden="true"></span>
-          <button class="nav-btn is-active" data-tab="xhamia" type="button" role="tab" aria-selected="true" aria-label="Xhamia">
-            <span class="nav-pill" aria-hidden="true"></span>
+          <button class="nav-btn is-active" data-tab="xhamia" type="button" role="tab" aria-selected="true" aria-label="Kreu">
             <span class="nav-icon">
-              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 1.8 3 2.7 3 4.4 0 1.5-1.3 2.6-3 2.6S9 8.9 9 7.4C9 5.7 10.4 4.8 12 3Z"/><path d="M4 21v-7.5c0-1.2 1-2.5 2.4-3M19.6 10.5c1.4.5 2.4 1.8 2.4 3V21M4 21h16M8 21v-3a4 4 0 0 1 8 0v3"/></svg>
-              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c1.9 2 3.4 3.2 3.4 5.2 0 1.8-1.5 3-3.4 3S8.6 9.2 8.6 7.4C8.6 5.4 10.1 4.2 12 2.2Z"/><path d="M3.5 21v-7.4c0-1.4 1.1-2.8 2.7-3.3.5-.15.95.28.83.79C6.9 11.9 6.7 12.9 6.7 14V21H3.5Zm13.8 0v-7c0-1.1-.2-2.1-.16-2.9-.12-.5.33-.94.83-.79 1.6.5 2.73 1.9 2.73 3.3V21h-3.2ZM8 21v-3a4 4 0 0 1 8 0v3H8Z"/></svg>
+              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-6.5a7 7 0 0 1 14 0V21"/><path d="M12 7.5V4.2"/><path d="M10.6 5.4 12 4l1.4 1.4"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg>
+              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4.4 21.2V14.5a7.6 7.6 0 0 1 15.2 0v6.7h-4.9V18a2.7 2.7 0 0 0-5.4 0v3.2z"/><path d="M11.4 7.2V4.6h1.2v2.6z"/><path d="M12 2.8l1.5 1.6-1.5 1.1-1.5-1.1z"/></svg>
             </span>
-            <span class="nav-label">Xhamia</span>
+            <span class="nav-label">Kreu</span>
           </button>
           <button class="nav-btn" data-tab="namazi" type="button" role="tab" aria-selected="false" aria-label="Namazi">
-            <span class="nav-pill" aria-hidden="true"></span>
             <span class="nav-icon">
-              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.7M12 2.5v1.6M8.5 3.2l.7 1.5M15.5 3.2l-.7 1.5"/></svg>
-              <svg class="ico-fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8" fill="currentColor" stroke="none"/><path d="M12 9.2v4l2.4 1.6" stroke="#0B1020"/><path d="M12 2.5v1.6M8.5 3.2l.7 1.5M15.5 3.2l-.7 1.5"/></svg>
+              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.6"/><path d="M9.5 2.5h5"/></svg>
+              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M12 4.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8zm.8 4.4v3.6l2.2 1.4-.8 1.3-3-1.9V9z"/><path d="M9.5 1.9h5v1.3h-5z"/></svg>
             </span>
             <span class="nav-label">Namazi</span>
           </button>
           <button class="nav-btn" data-tab="kurani" type="button" role="tab" aria-selected="false" aria-label="Kurani">
-            <span class="nav-pill" aria-hidden="true"></span>
             <span class="nav-icon">
-              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.3 8.6 4.8 6.3 4.8c-.7 0-1.3.5-1.3 1.2v11c0 .7.6 1.2 1.3 1.2 2.3 0 4.3.5 5.7 1.7 1.4-1.2 3.4-1.7 5.7-1.7.7 0 1.3-.5 1.3-1.2V6c0-.7-.6-1.2-1.3-1.2-2.3 0-4.3.5-5.7 1.7Z"/><path d="M12 6.5v13"/></svg>
-              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M11.25 6.1C9.8 5 7.9 4.5 5.9 4.5c-.8 0-1.4.6-1.4 1.4v10.7c0 .8.66 1.36 1.4 1.36 1.9 0 3.66.42 5.05 1.4.18.13.3.06.3-.16V6.5a.5.5 0 0 0 0-.4Zm1.5 0c1.45-1.1 3.35-1.6 5.35-1.6.8 0 1.4.6 1.4 1.4v10.7c0 .8-.66 1.36-1.4 1.36-1.9 0-3.66.42-5.05 1.4-.18.13-.3.06-.3-.16V6.5c0-.16 0-.3 0-.4Z"/></svg>
+              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.3 8.6 4.8 6.3 4.8c-.7 0-1.3.5-1.3 1.2v11c0 .7.6 1.2 1.3 1.2 2.3 0 4.3.5 5.7 1.7 1.4-1.2 3.4-1.7 5.7-1.7.7 0 1.3-.5 1.3-1.2V6c0-.7-.6-1.2-1.3-1.2-2.3 0-4.3.5-5.7 1.7Z"/><path d="M12 6.5v13"/></svg>
+              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M11.3 6.1C9.8 5 7.9 4.5 5.9 4.5c-.8 0-1.4.6-1.4 1.4v10.7c0 .8.66 1.36 1.4 1.36 1.9 0 3.66.42 5.05 1.4.18.13.35.06.35-.16zm1.4 0c1.5-1.1 3.4-1.6 5.4-1.6.8 0 1.4.6 1.4 1.4v10.7c0 .8-.66 1.36-1.4 1.36-1.9 0-3.66.42-5.05 1.4-.18.13-.35.06-.35-.16z"/></svg>
             </span>
             <span class="nav-label">Kurani</span>
           </button>
           <button class="nav-btn" data-tab="ibadeti" type="button" role="tab" aria-selected="false" aria-label="Ibadeti">
-            <span class="nav-pill" aria-hidden="true"></span>
             <span class="nav-icon">
-              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="m17 3 .6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z"/></svg>
-              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.3a.8.8 0 0 0-1-.9A6.5 6.5 0 0 1 10.6 4.4a.8.8 0 0 0-.9-1A9 9 0 1 0 20.6 14.3z"/><path d="m17 2.6.8 1.8 1.8.8-1.8.8L17 7.8l-.8-1.8-1.8-.8 1.8-.8z"/></svg>
+              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="m17 3 .6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z"/></svg>
+              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M20.6 14.3a.8.8 0 0 0-1-.9A6.5 6.5 0 0 1 10.6 4.4a.8.8 0 0 0-.9-1A9 9 0 1 0 20.6 14.3z"/><path d="m17 2.6.8 1.8 1.8.8-1.8.8L17 7.8l-.8-1.8-1.8-.8 1.8-.8z"/></svg>
             </span>
             <span class="nav-label">Ibadeti</span>
           </button>
-          <button class="nav-btn" data-tab="galeria" type="button" role="tab" aria-selected="false" aria-label="Galeria">
-            <span class="nav-pill" aria-hidden="true"></span>
+          <button class="nav-btn" data-tab="meshume" type="button" role="tab" aria-selected="false" aria-label="Më shumë">
             <span class="nav-icon">
-              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.8"/><path d="m20 16-4.5-4.5L7 20"/></svg>
-              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5h12A3.5 3.5 0 0 1 21.5 8v8a3.5 3.5 0 0 1-.7 2.1l-6.3-6.3a1 1 0 0 0-1.4 0l-2 2-1.1-1.1a1 1 0 0 0-1.4 0l-4.1 4.1A3.5 3.5 0 0 1 2.5 16V8A3.5 3.5 0 0 1 6 4.5Zm2.4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>
+              <svg class="ico-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7.3" height="7.3" rx="2.2"/><rect x="13.1" y="3.6" width="7.3" height="7.3" rx="2.2"/><rect x="3.6" y="13.1" width="7.3" height="7.3" rx="2.2"/><rect x="13.1" y="13.1" width="7.3" height="7.3" rx="2.2"/></svg>
             </span>
-            <span class="nav-label">Galeria</span>
-          </button>
-          <button class="nav-btn" data-tab="cilesimet" type="button" role="tab" aria-selected="false" aria-label="Cilësimet">
-            <span class="nav-pill" aria-hidden="true"></span>
-            <span class="nav-icon">
-              <svg class="ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h10M5 12h7M5 17h12"/><circle cx="18" cy="7" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="20" cy="17" r="2.2"/></svg>
-              <svg class="ico-fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h10M5 12h7M5 17h12"/><circle cx="18" cy="7" r="2.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="20" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
-            </span>
-            <span class="nav-label">Cilësimet</span>
+            <span class="nav-label">Më shumë</span>
           </button>
         </div>
       </div>

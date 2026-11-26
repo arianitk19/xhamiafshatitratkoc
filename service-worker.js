@@ -2,7 +2,7 @@
  * Strategjia: kodi i aplikacionit (HTML/JS/CSS/JSON) merret GJITHMONË i freskët nga rrjeti
  * (network-first) dhe kesh-i përdoret vetëm kur s'ka internet — kështu nuk mbetet kurrë
  * version i vjetër, por app-i punon edhe offline. Fotot: stale-while-revalidate. */
-const APP_VERSION='3.1.0';
+const APP_VERSION='3.2.0';
 const STATIC_CACHE='xr-static-'+APP_VERSION;
 const RUNTIME_CACHE='xr-runtime-'+APP_VERSION;
 const PRAYER_CACHE='xr-prayer-'+APP_VERSION;
@@ -15,7 +15,7 @@ const PRECACHE=[
   './','./index.html','./manifest.json','./css/styles.css','./css/premium.css',
   './js/app.js','./js/storage.js','./js/prayer-engine.js','./js/quran-data.js','./js/adhkar-data.js','./js/daily-content.js','./js/notifications.js','./js/quran-controller.js','./js/ibadet.js','./js/ui-controller.js','./js/scene.js','./js/prayer-plus.js','./js/announcements.js','./js/sw-register.js',
   './data/njoftime.json',
-  './assets/icons/icon.svg','./assets/icons/maskable.svg','./assets/icons/icon-192.png','./assets/icons/apple-touch-icon.png',
+  './assets/icons/icon.svg','./assets/icons/maskable.svg','./assets/icons/icon-192.png','./assets/icons/badge-96.png','./assets/icons/apple-touch-icon.png',
   './assets/bg/xhamia-front.webp','./assets/bg/xhamia-night.webp',
   './assets/gallery/thumbs/xhamia-front.webp','./assets/gallery/thumbs/xhamia-aerial.webp','./assets/gallery/thumbs/xhamiaa1.webp'
 ];
@@ -115,6 +115,7 @@ self.addEventListener('fetch',function(event){
   if(isAladhan(url)){event.respondWith(networkFirst(event,PRAYER_CACHE,6000));return}
   if(isFont(url)){event.respondWith(staleWhileRevalidate(event,FONT_CACHE));return}
   if(isTailwind(url)){event.respondWith(staleWhileRevalidate(event,RUNTIME_CACHE));return}
+  if(sameOrigin(url)&&url.pathname.indexOf('/api/')>=0)return;
   if(sameOrigin(url)){
     if(/\.(?:png|jpe?g|webp|svg|gif)$/i.test(url.pathname)){event.respondWith(staleWhileRevalidate(event,IMG_CACHE));return}
     event.respondWith(networkFirst(event,STATIC_CACHE,4000));return
@@ -138,20 +139,39 @@ async function refreshPrayerCache(){
   }catch(e){}
 }
 
+/* ---- Njoftimet PUSH nga serveri (vijnë edhe kur app-i është i mbyllur) ---- */
+self.addEventListener('push',function(event){
+  let d={};
+  try{d=event.data?event.data.json():{}}catch(e){d={title:'Xhamia e Ratkocit',body:event.data?event.data.text():''}}
+  const title=d.title||'Xhamia e Ratkocit';
+  const opts={
+    body:d.body||'',tag:d.tag||('xr-'+Date.now()),renotify:false,
+    icon:'assets/icons/icon-192.png',badge:'assets/icons/badge-96.png',
+    vibrate:d.kind==='onTime'?[200,100,200,100,200]:[120,60,120],
+    requireInteraction:false,lang:'sq',
+    data:{url:d.url||'./index.html?tab=namazi',prayer:d.prayer,kind:d.kind}
+  };
+  event.waitUntil(self.registration.showNotification(title,opts));
+});
+self.addEventListener('pushsubscriptionchange',function(event){
+  // Shfletuesi ndërroi abonimin: app-i do ta rifreskojë në hapjen e radhës.
+  event.waitUntil(self.clients.matchAll({includeUncontrolled:true}).then(function(cs){cs.forEach(function(c){c.postMessage({type:'PUSH_RESUBSCRIBE'})})}));
+});
+
 self.addEventListener('notificationclick',function(event){
   event.notification.close();
+  const data=event.notification.data||{};
+  const target=data.url||'./index.html?tab=namazi';
   event.waitUntil((async function(){
     const all=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-    const data=event.notification.data||{};
-    const target=data.prayer?'?tab=namazi':'';
     for(const c of all){
       if('focus' in c){
         c.postMessage({type:'PRAYER_FIRED',data:data});
-        try{c.navigate('./index.html'+target)}catch(_){}
+        try{await c.navigate(target)}catch(_){}
         return c.focus();
       }
     }
-    if(self.clients.openWindow)return self.clients.openWindow('./index.html'+target);
+    if(self.clients.openWindow)return self.clients.openWindow(target);
   })());
 });
 
