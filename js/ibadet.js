@@ -10,7 +10,7 @@ function pad(n){return String(n).padStart(2,'0')}
 function P(){return global.XR_Prayer}
 function S(){return global.XR_Storage}
 function toast(m,k,d){try{global.XR_UI.toast(m,k,d)}catch(e){}}
-function hap(p){try{const st=global.XR_UI&&global.XR_UI.state;if(st&&st.prefs&&st.prefs.hapticEnabled===false)return;if(navigator.vibrate)navigator.vibrate(p||8)}catch(e){}}
+function hap(p){try{const st=global.XR_UI&&global.XR_UI.state;if(st&&st.prefs&&st.prefs.hapticEnabled===false)return;if(global.XR_Apple){global.XR_Apple.haptic(p||8);return}if(navigator.vibrate)navigator.vibrate(p||8)}catch(e){}}
 
 const WD=['e Diel','e Hënë','e Martë','e Mërkurë','e Enjte','e Premte','e Shtunë'];
 const WD_SHORT=['Hën','Mar','Mër','Enj','Pre','Sht','Die'];

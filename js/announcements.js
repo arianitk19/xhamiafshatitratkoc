@@ -8,6 +8,26 @@ const WD=['e Diel','e Hënë','e Martë','e Mërkurë','e Enjte','e Premte','e S
 const MO=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
 const TYPES={info:'Njoftim',aktivitet:'Aktivitet',mesim:'Mësim',xhenaze:'Xhenaze',ramazan:'Ramazan',bajram:'Bajram'};
 const N={items:[],expanded:false};
+/* Njoftimet e palexuara: shenjë (badge) në ikonën e aplikacionit (iPhone iOS 16.4+, Android, desktop) */
+const SEEN_KEY='xr.news.seen';
+function nid(n){return String(n.data||'')+'|'+String(n.titulli||'')}
+function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||'[]'))}catch(e){return new Set()}}
+function unseen(){const s=seenSet();return N.items.filter(function(n){return !s.has(nid(n))})}
+function syncBadge(){
+  const c=unseen().length;
+  try{if('setAppBadge' in navigator){if(c>0)navigator.setAppBadge(c).catch(function(){});else navigator.clearAppBadge().catch(function(){})}}catch(e){}
+}
+function markSeen(){
+  try{const s=seenSet();N.items.forEach(function(n){s.add(nid(n))});localStorage.setItem(SEEN_KEY,JSON.stringify(Array.from(s).slice(-200)))}catch(e){}
+  syncBadge();
+}
+let _seenT=null;
+function scheduleSeen(){
+  clearTimeout(_seenT);
+  const st=global.XR_UI&&global.XR_UI.state;
+  if(!N.items.length||document.visibilityState!=='visible'||!st||st.activeTab!=='xhamia')return;
+  _seenT=setTimeout(markSeen,4000);
+}
 
 function parseYmd(s){const p=String(s||'').split('-').map(Number);if(p.length<3||!p[0])return null;return new Date(p[0],p[1]-1,p[2])}
 function fmt(d){return d?d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear():''}
@@ -38,7 +58,8 @@ function render(){
   host.innerHTML='<div class="glass-card p-5 news-card"><div class="flex items-center justify-between"><p class="eyebrow">Njoftimet e xhamisë</p><span class="news-count">'+N.items.length+'</span></div>'+
     '<div class="news-list mt-3">'+shown.map(function(n){
       const d=parseYmd(n.data);
-      return '<article class="news-item'+(n.ngjitur?' is-pinned':'')+'"><div class="news-meta"><span class="news-type t-'+esc(n.lloji||'info')+'">'+esc(TYPES[n.lloji]||'Njoftim')+'</span><span>'+fmt(d)+'</span></div><p class="news-title">'+esc(n.titulli)+'</p>'+(n.teksti?'<p class="news-text">'+esc(n.teksti)+'</p>':'')+'</article>';
+      const isNew=!seenSet().has(nid(n));
+      return '<article class="news-item'+(n.ngjitur?' is-pinned':'')+(isNew?' is-new':'')+'"><div class="news-meta"><span class="news-type t-'+esc(n.lloji||'info')+'">'+esc(TYPES[n.lloji]||'Njoftim')+'</span><span>'+fmt(d)+'</span></div><p class="news-title">'+esc(n.titulli)+'</p>'+(n.teksti?'<p class="news-text">'+esc(n.teksti)+'</p>':'')+'</article>';
     }).join('')+'</div>'+
     (N.items.length>2?'<button type="button" class="link-btn mt-3" id="newsMore">'+(N.expanded?'Shfaq më pak':'Shiko të gjitha ('+N.items.length+')')+'</button>':'')+'</div>';
   const m=$('#newsMore');if(m)m.addEventListener('click',function(){N.expanded=!N.expanded;render()});
@@ -67,6 +88,8 @@ async function boot(){
   const j=await load();
   N.items=active(j&&j.njoftime);
   render();
+  syncBadge();scheduleSeen();
+  if(!N._wired){N._wired=true;document.addEventListener('tab:changed',scheduleSeen);document.addEventListener('visibilitychange',scheduleSeen)}
   renderJumuah();
   document.addEventListener('prayer:source-changed',renderJumuah);
   setInterval(renderJumuah,30*60000);
