@@ -36,7 +36,7 @@ let _wp = null;
 function webpush(){
   if (_wp) return _wp;
   const wp = require('web-push');
-  wp.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:info@xhamiafshatitratkoc.vercel.app', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
+  wp.setVapidDetails(process.env.VAPID_SUBJECT || 'https://xhamiafshatitratkoc.vercel.app', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
   _wp = wp; return wp;
 }
 function pushConfigured(){ return !!(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY && redisCfg()); }
@@ -46,7 +46,8 @@ function subId(endpoint){ return crypto.createHash('sha256').update(String(endpo
 function localNow(d){
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(d || new Date());
   const o = {}; parts.forEach(p => { o[p.type] = p.value; });
-  return { y:+o.year, m:+o.month, d:+o.day, H:+o.hour, M:+o.minute, ymd: o.year + '-' + o.month + '-' + o.day, min: (+o.hour) * 60 + (+o.minute) };
+  const wd = new Date(Date.UTC(+o.year, +o.month - 1, +o.day)).getUTCDay();
+  return { wd, y:+o.year, m:+o.month, d:+o.day, H:+o.hour, M:+o.minute, ymd: o.year + '-' + o.month + '-' + o.day, min: (+o.hour) * 60 + (+o.minute) };
 }
 
 /* ---------- Kohët e namazit (njëjtë si në aplikacion) ---------- */
@@ -71,8 +72,9 @@ async function timesFor(m, d){
 }
 
 /* ---------- Teksti i njoftimeve ---------- */
-function message(k, kind, before, time){
-  const L = LABELS[k], g = GEN[k];
+function message(k, kind, before, time, friday){
+  // E premte: dreka është namazi i xhumasë
+  const L = (friday && k === 'Dhuhr') ? 'Xhumaja' : LABELS[k], g = (friday && k === 'Dhuhr') ? 'xhumasë' : GEN[k];
   if (k === 'Sunrise'){
     if (kind === 'pre') return { title:'Lindja e diellit pas ' + before + ' min', body:'Koha e sabahut përfundon në ' + time + '.' };
     return { title:'Lindi dielli · ' + time, body:'Koha e namazit të sabahut ka përfunduar.' };

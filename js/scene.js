@@ -98,24 +98,11 @@ function onScroll(){
   });
 }
 
-function buildStars(){
-  const host=SC.el.querySelector('.bg-stars');if(!host||host.childElementCount)return;
-  let html='';
-  // yje deterministike (pa Math.random qe te mos "kercejne" ne cdo hapje)
-  let seed=7;const rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
-  for(let i=0;i<46;i++){
-    const x=(rnd()*100).toFixed(2),y=(rnd()*42).toFixed(2),s=(rnd()*1.6+0.6).toFixed(2),d=(rnd()*6).toFixed(2);
-    html+='<i style="left:'+x+'%;top:'+y+'%;width:'+s+'px;height:'+s+'px;animation-delay:-'+d+'s"></i>';
-  }
-  host.innerHTML=html;
-}
-
 async function boot(){
   try{SC.p=await global.XR_Storage.getPrefs()}catch(e){SC.p={}}
   SC.el=document.getElementById('bgScene');
   if(!SC.el)return;
   SC.a=SC.el.querySelector('.bg-photo.a');SC.b=SC.el.querySelector('.bg-photo.b');
-  buildStars();
   apply();
   global.addEventListener('scroll',onScroll,{passive:true});
   onScroll();

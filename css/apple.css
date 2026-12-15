@@ -176,3 +176,25 @@ html.sheet-open body{overflow:hidden}
 html.theme-light .glass-card.next-card-x{background:linear-gradient(135deg,rgba(31,59,44,.96),rgba(14,20,48,.95));border-color:rgba(191,164,111,.25);box-shadow:0 24px 50px -24px rgba(20,30,40,.55)}
 html.theme-light .next-card-x .nx-cd-l,html.theme-light .next-card-x .nx-sub{color:rgba(233,237,247,.7)}
 .news-item.is-new .news-title::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.45rem;border-radius:50%;background:#0A84FF;vertical-align:middle;box-shadow:0 0 0 3px rgba(10,132,255,.18)}
+
+/* ================= NDJESIA iOS (v3.4) ================= */
+/* Hyrja e faqeve si në iPhone */
+.ios-push{animation:iosPush .42s cubic-bezier(.2,.85,.25,1) both !important}
+.ios-pop{animation:iosPop .38s cubic-bezier(.2,.85,.25,1) both !important}
+@keyframes iosPush{from{opacity:.35;transform:translate3d(32%,0,0)}to{opacity:1;transform:none}}
+@keyframes iosPop{from{opacity:.4;transform:translate3d(-14%,0,0)}to{opacity:1;transform:none}}
+/* Shiriti i progresit: pa shkëlqim të animuar, i qetë */
+.next-progress{animation:none !important;background:linear-gradient(90deg,#BFA46F,#E6CF96) !important}
+/* Reagimi i prekjes si në iOS */
+.menu-item,.prayer-row,.quick-prayer-item,.ib-tile,.surah-item,.gallery-item,.news-item,.xs-btn,.theme-btn,.src-btn,.bg-btn{transition:transform .18s ease,background-color .18s ease,opacity .18s ease}
+.menu-item:active{background:rgba(255,255,255,.06)}
+html.theme-light .menu-item:active{background:rgba(0,0,0,.045)}
+.ib-tile:active,.gallery-item:active,.theme-btn:active,.src-btn:active,.bg-btn:active{transform:scale(.97)}
+.primary-btn:active,.secondary-btn:active,.icon-btn:active{transform:scale(.96);opacity:.85}
+/* Teksti nuk zgjidhet rastësisht me prekje të gjatë, si në aplikacionet iOS */
+.nav-btn,.menu-item,.primary-btn,.secondary-btn,.icon-btn,.qfilter,.seg button,.np-chips button,.tes-btn,.live-pill,.xs-btn{-webkit-user-select:none;user-select:none}
+/* Kibla: butoni menjëherë nën busull, me hapësirë të vogël */
+.qibla-card .qibla-dial-wrap{margin-bottom:0}
+.qibla-btn{width:100%;margin-top:.85rem}
+.qibla-status{margin-top:.55rem}
+.qibla-status:empty{display:none}

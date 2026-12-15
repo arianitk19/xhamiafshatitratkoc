@@ -82,7 +82,7 @@ async function shareDay(){
   const st=U().state;const rec=st.viewRec||st.today;if(!rec)return;
   const d=st.viewDate||new Date();
   const L=P().PRAYER_LABELS;
-  const lines=['🕌 Xhamia e Fshatit Ratkoc','📅 '+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()+(rec.hijriSq?' · '+rec.hijriSq:''),''];
+  const lines=['Xhamia e Fshatit Ratkoc',WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()+(rec.hijriSq?' · '+rec.hijriSq:''),''];
   P().ORDER.forEach(function(k){lines.push(L[k]+': '+rec.times[k])});
   lines.push('','Burimi: '+((P().SOURCES[rec.source]||{}).label||'BIK'));
   const url=(function(){try{const u=new URL(global.location.href);u.search='?tab=namazi';return u.toString()}catch(e){return''}})();

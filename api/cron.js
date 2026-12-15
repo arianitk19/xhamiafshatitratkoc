@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
             // mos e dërgo dy herë të njëjtin njoftim
             const ok = await L.redis(['SET', 'xr:sent:' + now.ymd + ':' + id + ':' + k + ':' + ev.kind, '1', 'NX', 'EX', 86400]);
             if (ok !== 'OK') return;
-            const msg = L.message(k, ev.kind, p.before, L.hhmm(times[k]));
+            const msg = L.message(k, ev.kind, p.before, L.hhmm(times[k]), now.wd === 5);
             try {
               await L.webpush().sendNotification(rec.sub, JSON.stringify({ title: msg.title, body: msg.body, tag: now.ymd + ':' + k + ':' + ev.kind, url: './index.html?tab=namazi', prayer: k, kind: ev.kind }), { TTL: 600, urgency: 'high' });
               sent++;
