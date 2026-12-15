@@ -34,8 +34,8 @@ const GALLERY_ITEMS = [
   { src:'assets/gallery/xhamiajasht1.jpg', thumb:'assets/gallery/thumbs/xhamiajasht1.webp', title:'Minarja', tag:'Jashtë' }
 ];
 
-function tinyHaptic(){if(!state.prefs||state.prefs.hapticEnabled===false)return;try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
-function pulseHaptic(){if(!state.prefs||state.prefs.hapticEnabled===false)return;try{if(navigator.vibrate)navigator.vibrate([14,20,14])}catch(e){}}
+function tinyHaptic(){if(!state.prefs||state.prefs.hapticEnabled===false)return;try{if(global.XR_Apple)global.XR_Apple.haptic(8);else if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+function pulseHaptic(){if(!state.prefs||state.prefs.hapticEnabled===false)return;try{if(global.XR_Apple)global.XR_Apple.haptic([14,20,14]);else if(navigator.vibrate)navigator.vibrate([14,20,14])}catch(e){}}
 
 function toast(msg,kind,dur){
   kind=kind||'info';dur=dur||2600;
@@ -106,7 +106,7 @@ function updateCountdowns(now){
   if(!state.nextPrayerDate)return;
   const rem=state.nextPrayerDate.getTime()-now.getTime();
   const fmt=global.XR_Prayer.formatCountdown(rem);
-  const c1=$('#nextPrayerCountdown');if(c1)c1.textContent='Mbetet '+fmt;
+  const c1=$('#nextPrayerCountdown');if(c1)c1.textContent=humanIn(rem);
   const c2=$('#currentPrayerCountdown');if(c2)c2.textContent=fmt;
   if(state.currentPrayerDate&&state.nextPrayerDate&&state.currentPrayerDate<state.nextPrayerDate){
     const tot=state.nextPrayerDate-state.currentPrayerDate;
@@ -121,6 +121,15 @@ function updateCountdowns(now){
   if(rem<=0)scheduleSoon(800);
 }
 
+/* "pas 2 orë e 5 min" — teksti njerëzor pranë numëruesit */
+function humanIn(ms){
+  if(!isFinite(ms)||ms<=0)return 'Tani hyn koha';
+  const m=Math.ceil(ms/60000);
+  if(m<1)return 'pas pak sekondash';
+  if(m<60)return 'pas '+m+' minut'+(m===1?'e':'ash');
+  const h=Math.floor(m/60),r=m%60;
+  return 'pas '+h+' or'+(h===1?'e':'ësh')+(r?' e '+r+' min':'');
+}
 const PI={
   Fajr:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.5 5.5 4 4M20 20l-1.5-1.5M5.5 18.5 4 20M20 4l-1.5 1.5"/></svg>',
   Sunrise:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18h18"/><path d="M5 14a7 7 0 0114 0"/><path d="M12 4v3M5 7l2 2M19 7l-2 2"/></svg>',
@@ -217,6 +226,8 @@ async function refreshPrayerData(){
     const cn=global.XR_Prayer.currentAndNext(today,now);
     state.currentPrayerKey=cn.current?cn.current.key:null;
     state.currentPrayerDate=cn.current&&cn.current.date?cn.current.date:null;
+    // Pas mesnatës "Jacia" aktive është ajo e mbrëmjes së djeshme — përndryshe unaza mbetej bosh.
+    if(cn.current&&cn.current.previousDay&&state.currentPrayerDate){const y=new Date(state.currentPrayerDate);y.setDate(y.getDate()-1);state.currentPrayerDate=y}
     state.nextPrayerKey=cn.next?cn.next.key:null;
     state.nextPrayerDate=cn.next&&cn.next.date?cn.next.date:null;
     if(cn.next&&cn.next.tomorrow){
@@ -274,10 +285,18 @@ function renderSettings(){
   if(oi){oi.textContent=onl?'Online':'Pa internet';oi.style.background=onl?'rgba(52,211,153,.12)':'rgba(245,158,11,.12)';oi.style.color=onl?'#86efac':'#fbbf24';oi.style.borderColor=onl?'rgba(52,211,153,.3)':'rgba(245,158,11,.3)'}
   const ol=$('#offlineLabel');if(ol)ol.textContent=onl?'Statusi: i lidhur':'Statusi: pa internet (po përdoren të dhënat e ruajtura)';
 }
-function applyTheme(t){
+let _schemeMQ=null;
+function resolveTheme(t){
+  if(t!=='auto')return t||'dark';
+  try{return global.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){return'dark'}
+}
+function applyTheme(pref){
   const h=document.documentElement;
+  const t=resolveTheme(pref);
   h.classList.remove('theme-dark','theme-soft','theme-light');
   h.classList.add('theme-'+t);
+  h.classList.toggle('theme-auto',pref==='auto');
+  if(!_schemeMQ){try{_schemeMQ=global.matchMedia('(prefers-color-scheme: light)');_schemeMQ.addEventListener('change',function(){if(state.prefs&&state.prefs.theme==='auto')applyTheme('auto')})}catch(e){}}
   const m=document.querySelector('meta[name="theme-color"]');
   if(m)m.setAttribute('content',t==='light'?'#F4EEDD':(t==='soft'?'#0F1530':'#0B1020'));
 }
