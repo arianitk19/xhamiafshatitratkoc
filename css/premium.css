@@ -45,12 +45,8 @@ html.tod-golden .bg-tint::after{background:linear-gradient(180deg,rgba(255,180,9
 html.tod-sunset .bg-tint::after{background:linear-gradient(180deg,rgba(240,110,70,.26),rgba(160,60,90,.16) 45%,rgba(30,20,60,.2))}
 html.tod-night .bg-photo.is-on{filter:brightness(.62) saturate(.75)}
 html.bg-dynamic-night .bg-photo.is-on{filter:none}
-.bg-stars{position:absolute;inset:0 0 50% 0;opacity:0;transition:opacity 3s ease}
-html.tod-night .bg-stars{opacity:1}
-.bg-stars i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:twinkle 5.5s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
 .bg-fade{position:absolute;inset:0;background:#070A16;opacity:calc(var(--scroll-k) * .55);transition:opacity .2s linear}
-html.bg-classic .bg-photo,html.bg-classic .bg-tint,html.bg-classic .bg-stars{display:none}
+html.bg-classic .bg-photo,html.bg-classic .bg-tint{display:none}
 html.theme-soft .bg-tint{background:linear-gradient(180deg,rgba(15,21,48,.2) 0%,rgba(15,21,48,.05) 22%,rgba(15,21,48,.25) 42%,rgba(15,21,48,.72) 66%,rgba(15,21,48,.95) 86%,#0F1530 100%)}
 html.theme-soft .bg-fade{background:#0F1530}
 html.theme-light body{background:#F4EEDD}

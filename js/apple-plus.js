@@ -182,7 +182,7 @@ async function calMonth(year,month){
     Object.keys(CAL_LBL).forEach(function(k){
       const t=P().parseTimeToDate(d0,r.times[k]);if(!t)return;
       const fri=k==='Dhuhr'&&d0.getDay()===5;
-      ev.push({uid:r.date+'-'+k,start:t,dur:fri?60:15,title:(fri?'🕌 Xhumaja':'🕌 '+CAL_LBL[k])+' · '+r.times[k],desc:'Koha e '+(fri?'namazit të xhumasë':CAL_LBL[k].toLowerCase())+' sipas '+((P().SOURCES[r.source]||{}).label||'BIK')+' për Ratkocin.',alarm:0});
+      ev.push({uid:r.date+'-'+k,start:t,dur:fri?60:15,title:(fri?'Xhumaja':CAL_LBL[k])+' · '+r.times[k],desc:'Koha e '+(fri?'namazit të xhumasë':CAL_LBL[k].toLowerCase())+' sipas '+((P().SOURCES[r.source]||{}).label||'BIK')+' për Ratkocin.',alarm:0});
     });
   });
   await deliverICS('kohet-e-namazit-'+MO[month].toLowerCase()+'-'+year+'.ics',buildICS('Kohët e namazit · Ratkoc',ev));
@@ -195,7 +195,7 @@ async function calJumuah(){
     const day=new Date(d);day.setDate(d.getDate()+i*7);
     const r=await P().getForDate(day,{silent:true});
     const t=P().parseTimeToDate(day,r.times.Dhuhr);if(!t)continue;
-    ev.push({uid:P().ymd(day)+'-xhuma',start:t,dur:60,title:'🕌 Namazi i xhumasë · '+r.times.Dhuhr,desc:'Hytbeja dhe namazi i xhumasë në Xhaminë e Fshatit Ratkoc.',alarm:30});
+    ev.push({uid:P().ymd(day)+'-xhuma',start:t,dur:60,title:'Namazi i xhumasë · '+r.times.Dhuhr,desc:'Hytbeja dhe namazi i xhumasë në Xhaminë e Fshatit Ratkoc.',alarm:30});
   }
   await deliverICS('xhumaja-ratkoc.ics',buildICS('Xhumaja · Ratkoc',ev));
   toast('13 xhuma u përgatitën, me kujtesë 30 min para.','success',4000);
@@ -204,7 +204,7 @@ async function calHolidays(){
   if(!global.XR_Ibadet||!global.XR_Ibadet.upcomingEvents){toast('Festat nuk u ngarkuan.','error');return}
   const list=await global.XR_Ibadet.upcomingEvents(20);
   const ev=list.map(function(e){
-    return{uid:P().ymd(e.date)+'-'+e.ev.key,start:e.date,allDay:true,title:'☪︎ '+e.ev.name+(e.ev.night?' (mbrëmja)':''),desc:e.ev.desc+(e.official?' · Data zyrtare e BIK.':' · Data e llogaritur (±1 ditë).'),alarm:null};
+    return{uid:P().ymd(e.date)+'-'+e.ev.key,start:e.date,allDay:true,title:e.ev.name+(e.ev.night?' (mbrëmja)':''),desc:e.ev.desc+(e.official?' · Data zyrtare e BIK.':' · Data e llogaritur (±1 ditë).'),alarm:null};
   });
   await deliverICS('festat-islame.ics',buildICS('Festat islame · Ratkoc',ev));
   toast(ev.length+' festa dhe netë të shenjta u përgatitën.','success',3600);
@@ -345,6 +345,51 @@ async function syncWake(){
   }catch(e){WL.sentinel=null}
 }
 
+/* ===================== NAVIGIMI SI NË iOS ===================== */
+/* Faqet e brendshme hyjnë nga e djathta ("push") dhe kthehen nga e majta ("pop"),
+ * dhe mund të mbyllen duke rrëshqitur nga skaji i majtë i ekranit — si në iPhone. */
+const NAV={last:'xhamia'};
+const SUB={rreth:'meshume',galeria:'meshume',cilesimet:'meshume'};
+function animate(el,cls){
+  if(!el||reduced())return;
+  el.classList.remove('ios-push','ios-pop');void el.offsetWidth;el.classList.add(cls);
+  setTimeout(function(){el.classList.remove(cls)},460);
+}
+function onTabNav(e){
+  const tab=e.detail&&e.detail.tab;const prev=NAV.last;NAV.last=tab;
+  const panel=document.getElementById('tab-'+tab);
+  if(SUB[tab]&&prev===SUB[tab])animate(panel,'ios-push');
+  else if(SUB[prev]&&tab===SUB[prev])animate(panel,'ios-pop');
+}
+function visibleBack(){
+  const st=U()&&U().state;if(!st)return null;
+  if(SUB[st.activeTab])return $('#tab-'+st.activeTab+' .sub-back');
+  if(st.activeTab==='ibadeti'){const v=$('#ibView');if(v&&v.style.display!=='none')return $('#ibBack')}
+  if(st.activeTab==='kurani'){const r=$('#quranReaderView');if(r&&r.style.display!=='none')return $('#btnReaderBack')}
+  return null;
+}
+function wireEdgeSwipe(){
+  let x0=0,y0=0,t0=0,on=false;
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1)return;const t=e.touches[0];
+    on=t.clientX<28&&!!visibleBack()&&!document.documentElement.classList.contains('sheet-open');
+    x0=t.clientX;y0=t.clientY;t0=Date.now();
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!on)return;on=false;
+    const t=e.changedTouches[0];const dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
+    if(dx>70&&dy<dx*0.6&&Date.now()-t0<800){const b=visibleBack();if(b){haptic();b.click()}}
+  },{passive:true});
+}
+function watchPushViews(){
+  // Lexuesi i Kuranit dhe mjetet e Ibadetit hyjnë si faqe e re
+  [['quranReaderView'],['ibView']].forEach(function(x){
+    const el=document.getElementById(x[0]);if(!el)return;
+    let was=el.style.display!=='none';
+    new MutationObserver(function(){const now=el.style.display!=='none';if(now&&!was)animate(el,'ios-push');was=now}).observe(el,{attributes:true,attributeFilter:['style']});
+  });
+}
+
 /* ===================== BOOT ===================== */
 function addButtons(){
   // Butoni "Ndaj" i ditës hap fletën me dy mundësi (foto / tekst)
@@ -360,6 +405,10 @@ function boot(){
   buildPill();
   addButtons();
   wireSwipeDays();
+  wireEdgeSwipe();
+  watchPushViews();
+  document.addEventListener('tab:changed',onTabNav);
+  try{NAV.last=U().state.activeTab}catch(e){}
   let raf=0;
   global.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;updatePill()})},{passive:true});
   setInterval(updatePill,1000);

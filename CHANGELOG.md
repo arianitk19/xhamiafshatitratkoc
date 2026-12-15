@@ -1,5 +1,21 @@
 # Ndryshimet
 
+## 3.4.0
+
+### Ndjesia e një aplikacioni iOS
+- Faqet e brendshme (Rreth xhamisë, Galeria, Cilësimet, mjetet e Ibadetit, lexuesi i Kuranit) hyjnë nga e djathta dhe kthehen nga e majta, si në iPhone.
+- **Rrëshqit nga skaji i majtë** i ekranit për t'u kthyer pas.
+- Reagim i butë kur prek butonat, kartat dhe menytë. Teksti nuk zgjidhet më rastësisht me prekje të gjatë.
+- Pamje më serioze: hoqa yjet që shkëlqenin në sfond, animacionin e shkëlqimit te shiriti i progresit dhe emoji-t nga njoftimet, kalendari dhe ndarja.
+
+### Kibla
+- Butoni "Aktivizo busullën" tani është menjëherë nën busull, me një hapësirë të vogël. Mesazhi i statusit del vetëm kur busulla është aktive.
+
+### Njoftimet
+- Të premteve njoftimi i drekës thotë "Hyri koha e xhumasë".
+- Serveri dhe aplikacioni u testuan nga fillimi në fund: kujtesa para kohës, njoftimi në kohë, mosdërgimi dy herë dhe njoftimi provë.
+- Udhëzuesi `NJOFTIMET-SETUP.md` u rishkrua, hap pas hapi.
+
 ## 3.3.0
 
 ### Të reja

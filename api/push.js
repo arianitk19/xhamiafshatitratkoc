@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
       const now = L.localNow();
       await L.webpush().sendNotification(body.subscription, JSON.stringify({
         title: 'Xhamia e Ratkocit',
-        body: 'Njoftimet funksionojnë ✓ Do të njoftoheni për çdo kohë namazi, edhe kur aplikacioni është i mbyllur.',
+        body: 'Njoftimet funksionojnë. Do të njoftoheni për çdo kohë namazi, edhe kur aplikacioni është i mbyllur.',
         tag: 'test-' + now.ymd + '-' + now.min, url: './index.html?tab=namazi'
       }), { TTL: 120, urgency: 'high' });
       return L.send(res, 200, { ok: true });

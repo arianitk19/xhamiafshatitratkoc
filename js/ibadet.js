@@ -181,8 +181,8 @@ function renderQibla(host){
       '<div class="qibla-head"><div><p class="eyebrow">Drejtimi i kibles</p><p class="qibla-deg"><span id="qBearing">'+Math.round(b)+'</span>°</p><p class="text-xs text-ink-dim">nga veriu · '+compassDir(b)+'</p></div>'+
       '<div class="text-right"><p class="eyebrow">Distanca</p><p class="qibla-km">'+fmtNum(km)+' km</p><p class="text-xs text-ink-dim">deri në Mekë</p></div></div>'+
       '<div class="qibla-dial-wrap" id="qWrap">'+buildDial()+'<div class="qibla-glow" id="qGlow"></div></div>'+
-      '<p id="qStatus" class="qibla-status">Shtyp butonin për të ndezur busullën e telefonit.</p>'+
-      '<button id="qStart" class="primary-btn" type="button" style="width:100%;margin-top:.9rem">Aktivizo busullën</button>'+
+      '<button id="qStart" class="primary-btn qibla-btn" type="button">Aktivizo busullën</button>'+
+      '<p id="qStatus" class="qibla-status" aria-live="polite"></p>'+
       '<p class="text-xs text-ink-dim mt-3 leading-relaxed">Mbaje telefonin rrafsh, larg metaleve dhe magneteve. Kur ikona e Qabes të jetë lart te shenja e artë, je kthyer drejt kibles.</p>'+
     '</div>';
   setDial(0);
@@ -196,7 +196,7 @@ function setDial(heading){
   const on=I.qibla.live&&diff<5;
   const w=$('#qWrap');if(w)w.classList.toggle('is-aligned',!!on);
   const st=$('#qStatus');
-  if(st&&I.qibla.live){st.textContent=on?'Je drejt kibles ✓':('Rrotullohu '+Math.round(diff)+'° '+(((I.qibla.bearing-heading+360)%360)<180?'djathtas':'majtas'))}
+  if(st&&I.qibla.live){st.textContent=on?'Je drejt kibles':('Rrotullohu '+Math.round(diff)+'° '+(((I.qibla.bearing-heading+360)%360)<180?'djathtas':'majtas'))}
   if(on&&!I.qibla.wasOn){hap([30,40,30])}
   I.qibla.wasOn=on;
 }
@@ -299,7 +299,7 @@ function tesTap(){
   if(I.tes.target>0&&I.tes.count>=I.tes.target){
     I.tes.rounds++;hap([40,50,40]);
     const done=global.XR_Adhkar.TESBIH[I.tes.dhikr];
-    if(I.tes.auto&&I.tes.dhikr<2){toast(done.tr+' ✓','success',1200);setTimeout(function(){setDhikr(I.tes.dhikr+1)},350)}
+    if(I.tes.auto&&I.tes.dhikr<2){toast(done.tr,'success',1200);setTimeout(function(){setDhikr(I.tes.dhikr+1)},350)}
     else{toast('Mashallah! '+I.tes.target+' × '+done.tr,'success',1600);I.tes.count=0}
   }else hap(10);
   updateTes();saveTes();

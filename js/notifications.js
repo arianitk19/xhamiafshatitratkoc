@@ -86,9 +86,10 @@ async function _showNotification(title,body,tag,data){
   return false;
 }
 
-function _msg(k,kind,before,time){
-  const L=(global.XR_Prayer&&global.XR_Prayer.PRAYER_LABELS[k])||k;
-  const g=GEN[k]||L.toLowerCase();
+function _msg(k,kind,before,time,friday){
+  const fri=friday&&k==='Dhuhr';
+  const L=fri?'Xhumaja':((global.XR_Prayer&&global.XR_Prayer.PRAYER_LABELS[k])||k);
+  const g=fri?'xhumasë':(GEN[k]||L.toLowerCase());
   if(k==='Sunrise'){
     if(kind==='pre')return{title:'Lindja e diellit pas '+before+' min',body:'Koha e sabahut përfundon në '+time+'.'};
     return{title:'Lindi dielli · '+time,body:'Koha e namazit të sabahut ka përfunduar.'};
@@ -118,7 +119,7 @@ async function scheduleForDay(date,o,prefs){
         try{
           // Kur push-i nga serveri është aktiv, ai e shfaq njoftimin; këtu vetëm ezani/vibrimi.
           const pushOn=!!(prefs.push&&prefs.push.active);
-          if(!pushOn){const m=_msg(k,ev.kind,o.before,rec.times[k]);await _showNotification(m.title,m.body,id,{prayer:k,kind:ev.kind})}
+          if(!pushOn){const m=_msg(k,ev.kind,o.before,rec.times[k],d0.getDay()===5);await _showNotification(m.title,m.body,id,{prayer:k,kind:ev.kind})}
           if(ev.kind==='onTime'){
             vibrate([180,80,180,80,180]);
             if(prefs.adhanEnabled&&k!=='Sunrise'&&document.visibilityState==='visible')playAdhan();
@@ -226,7 +227,7 @@ async function testNotification(){
       }
     }catch(e){}
   }
-  const ok=await _showNotification('Xhamia e Ratkocit','Njoftimet funksionojnë ✓','test-'+Date.now(),{});
+  const ok=await _showNotification('Xhamia e Ratkocit','Njoftimet funksionojnë. Do të njoftoheni për kohët e namazit.','test-'+Date.now(),{});
   vibrate([60,40,60]);
   return ok?'local':false;
 }
