@@ -5,7 +5,7 @@ const DB='xhamia-ratkoc-db',V=3;
 const SP='preferences',SR='prayerCache',SN='notifications',SM='meta',SQ='quranCache';
 const DEFAULTS=Object.freeze({
   notificationsEnabled:false,adhanEnabled:false,hapticEnabled:true,
-  prayerSource:'bik',theme:'dark',
+  prayerSource:'bik',theme:'light',
   location:{name:'Ratkoc, Rahovec, Kosove',lat:42.40,lng:20.65,tz:'Europe/Belgrade',cityOffset:0},
   lastSync:null,installDismissed:false,bikDataVersion:null,
   // Njoftimet: cilat kohë dhe sa minuta para

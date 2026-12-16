@@ -1,5 +1,15 @@
 # Ndryshimet
 
+## 3.7.0
+
+- **Kremi është pamja kryesore** (si letër): kartat janë të bardha me fije ari, dhe logoja e teksti marrin të gjelbrën e xhamisë. Karta e namazit të radhës, namazi aktiv dhe shiriti "Tani" mbeten të gjelbra si theks.
+- **E gjelbra e plotë mbetet opsion** te Cilësimet → Tema ("E gjelbër"). Opsionet tani janë: Krem · E gjelbër · E butë · Automatike.
+- Ekrani i hapjes, ekranet e hapjes për iPhone/iPad dhe paneli i desktopit janë krem, me logon e gjelbër dhe kornizë ari.
+- Tema aplikohet menjëherë, pa u shfaqur për një çast ngjyra tjetër.
+- Ikona e aplikacionit dhe ikona te "Më shumë" përdorin logon reale të xhamisë.
+- **Hyrje e re, e butë:** logoja del nga mjegulla, emri shtrëngohet në vend, vija e artë vizatohet nga qendra dhe pastaj del bismilja. Dalja është një fade i butë dhe aplikacioni hyn me një lëvizje të lehtë. Nuk ka më kornizë dhe shirit progresi. Ekranet e nisjes së iPhone/iPad kanë logon në të njëjtin vend, që kalimi të mos kërcejë.
+- Hoqa vijat anësore pranë emrit të xhamisë në krye.
+
 ## 3.6.0
 
 ### Identiteti i xhamisë, si në postimet në rrjete sociale

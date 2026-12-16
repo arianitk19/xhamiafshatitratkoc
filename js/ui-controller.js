@@ -300,6 +300,7 @@ function applyTheme(pref){
   h.classList.remove('theme-dark','theme-soft','theme-light');
   h.classList.add('theme-'+t);
   h.classList.toggle('theme-auto',pref==='auto');
+  try{localStorage.setItem('xr.theme',pref||'light')}catch(e){}
   if(!_schemeMQ){try{_schemeMQ=global.matchMedia('(prefers-color-scheme: light)');_schemeMQ.addEventListener('change',function(){if(state.prefs&&state.prefs.theme==='auto')applyTheme('auto')})}catch(e){}}
   const m=document.querySelector('meta[name="theme-color"]');
   if(m)m.setAttribute('content',t==='light'?'#F4EEDD':(t==='soft'?'#1D4A3E':'#183F35'));
@@ -541,6 +542,8 @@ function applyInitialRoute(){
 
 async function boot(){
   try{state.prefs=await global.XR_Storage.getPrefs()}catch(e){state.prefs=global.XR_Storage.DEFAULTS}
+  // v3.7: pamja parazgjedhur është kremi (e gjelbra mbetet opsion) — kalim i njëhershëm për të gjithë
+  if(!state.prefs.themeV37){state.prefs.theme='light';state.prefs.themeV37=true;try{global.XR_Storage.setPrefs({theme:'light',themeV37:true}).catch(function(){})}catch(e){}}
   try{applyTheme(state.prefs.theme)}catch(e){}
   try{wireNav();wireSettings();wireGalleryViewer();wireInstall();wireConnectivity();wireImamVideo()}catch(e){console.warn('wire',e)}
   // Ora dhe navigimi nisin MENJEHERE — pavaresisht nga rrjeti ose te dhenat e namazit.
