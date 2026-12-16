@@ -1,7 +1,7 @@
 {
   "name": "Xhamia e Ratkocit",
   "short_name": "Xhamia Ratkoc",
-  "description": "Aplikacioni zyrtar i Xhamisë së Fshatit Ratkoc — Rahovec, Kosovë. Kohët e namazit sipas BIK, Kurani me audio, kibla, tesbih, dhikri dhe kalendari islam.",
+  "description": "Aplikacioni zyrtar i Xhamisë së Fshatit Ratkoc. Kohët e namazit sipas BIK, Kurani me audio, kibla, tesbih, dhikri dhe kalendari islam.",
   "id": "/",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#070A16",
-  "theme_color": "#0B1020",
+  "background_color": "#183F35",
+  "theme_color": "#183F35",
   "lang": "sq",
   "dir": "ltr",
   "categories": [

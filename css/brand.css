@@ -1,0 +1,173 @@
+/* brand.css — v3.6: identiteti i Xhamisë së Fshatit Ratkoc, si në postimet në rrjete sociale.
+ * E gjelbër e thellë #183F35 · ar #D9B46A · krem #F4EFE4 · serif Cormorant + shkronja kapitale të ndara.
+ * Ngarkohet i fundit. */
+:root{
+  --brand:#183F35;--brand-deep:#123129;--brand-card:rgba(9,30,24,.34);
+  --gold:#D9B46A;--gold-line:rgba(217,180,106,.55);--gold-hair:rgba(217,180,106,.16);
+  --cream:#F4EFE4;
+}
+
+/* ================= ELEMENTET E MARKËS ================= */
+.brand-caps{margin:0;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:#fff;text-align:center;padding-left:.34em}
+.brand-rule{display:block;width:118px;height:1px;margin:1.15rem auto 0;background:var(--gold)}
+
+/* ================= SFONDI PA FOTO (parazgjedhja) ================= */
+html.bg-classic body,html.bg-classic .bg-scene{background:var(--brand) !important}
+html.bg-classic #app{background:radial-gradient(1100px 520px at 50% -12%,rgba(255,255,255,.05),transparent 62%),var(--brand) !important}
+html.bg-classic.theme-light body,html.bg-classic.theme-light .bg-scene{background:#F4EEDD !important}
+html.bg-classic.theme-light #app{background:radial-gradient(1100px 520px at 50% -12%,rgba(217,180,106,.16),transparent 62%),#F4EEDD !important}
+html.bg-classic .app-header{background:linear-gradient(180deg,rgba(24,63,53,.96),rgba(24,63,53,0))}
+html.bg-classic .app-header.is-scrolled{background:rgba(24,63,53,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 var(--gold-hair)}
+html.bg-classic.theme-light .app-header{background:linear-gradient(180deg,rgba(244,238,221,.96),rgba(244,238,221,0))}
+html.bg-classic.theme-light .app-header.is-scrolled{background:rgba(244,238,221,.88);box-shadow:0 1px 0 rgba(122,91,34,.15)}
+
+/* Kartat: të qeta, me kornizë të hollë ari si postimet */
+html.bg-classic:not(.theme-light) .glass-card{background:var(--brand-card) !important;border:1px solid var(--gold-hair) !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.bg-classic:not(.theme-light) .glass-card::before{display:none}
+
+/* ================= KOKA ================= */
+.tb-word{display:inline-flex;align-items:center;letter-spacing:.3em !important}
+.tb-logo{width:22px;height:auto;margin-right:.8em;flex:none}
+html.theme-light .tb-logo{filter:brightness(0) saturate(100%) invert(19%) sepia(23%) saturate(1046%) hue-rotate(115deg) brightness(92%)}
+html.theme-light .app-header .tb-word{color:#183F35 !important;text-shadow:none !important}
+.tb-rule{background:linear-gradient(90deg,transparent,var(--gold-line),transparent) !important}
+
+/* ================= EKRANI I HAPJES ================= */
+#splash{background:var(--brand) !important}
+#splash .splash-bg{display:none}
+.splash-frame{position:absolute;inset:clamp(14px,3.5vw,28px);border:1px solid var(--gold-line);pointer-events:none}
+.splash-logo{width:clamp(84px,22vw,118px);height:auto;opacity:0;animation:brandIn .9s .05s cubic-bezier(.2,.8,.2,1) forwards}
+.splash-caps{margin-top:1.6rem;font-size:.76rem;opacity:0;animation:brandIn .9s .2s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .brand-rule{opacity:0;animation:brandIn .9s .32s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .splash-bismillah{margin-top:1.6rem;color:var(--gold);opacity:0;animation:brandIn .9s .45s ease forwards}
+#splash .next-progress{background:var(--gold) !important}
+@keyframes brandIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ================= KREU ================= */
+html.bg-classic .home-hero{text-align:center;padding-top:1.6rem}
+html.bg-classic .home-hero .hero-clock{justify-content:center;text-shadow:none}
+html.bg-classic .home-hero .hero-dates{justify-content:center;text-shadow:none}
+.hero-hijri{color:var(--gold) !important}
+
+/* Karta e namazit të radhës — tipografia e postimeve */
+.next-card-v2{display:block !important;padding:1.35rem 1.4rem 1.2rem !important;background:var(--brand-card);border:1px solid var(--gold-line) !important}
+html.bg-classic:not(.theme-light) .next-card-v2{border-color:var(--gold-line) !important}
+.nx2-kicker{margin:0;font-size:.68rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.nx2-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:.35rem}
+.nx2-name{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:2.6rem;line-height:1.05;color:#fff}
+.nx2-time{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:2.4rem;letter-spacing:-.02em;color:var(--gold)}
+.nx2-rule{height:1px;margin:.9rem 0 .75rem;background:linear-gradient(90deg,var(--gold-line),rgba(217,180,106,.08))}
+.nx2-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nx2-sub{margin:0;font-size:.84rem;color:rgba(244,239,228,.72)}
+.nx2-cd{margin:0;display:flex;align-items:baseline;gap:.5rem}
+.nx2-cd span{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,239,228,.55)}
+.nx2-cd b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:1.05rem;color:#fff}
+.next-card-v2 .nx-bar{margin-top:.95rem}
+html.theme-light .next-card-v2{background:#183F35 !important;border-color:rgba(217,180,106,.6) !important}
+
+/* Lista e sotme */
+.qp-list .quick-prayer-item.is-current{background:rgba(217,180,106,.09) !important;box-shadow:inset 2px 0 0 var(--gold) !important}
+.qp-list .is-current .qp-time,.qp-list .is-next .qp-time{color:var(--gold) !important}
+.qp-ic{color:var(--gold)}
+.eyebrow{letter-spacing:.28em}
+.times-link{color:var(--gold) !important}
+
+/* Shiriti i ditës: ar */
+.tl-seg{background:var(--gold) !important}
+.tl-seg.is-muted{opacity:.28}
+.tl-now{background:#fff;box-shadow:0 0 0 3px var(--brand),0 0 12px rgba(217,180,106,.7) !important}
+
+/* ================= FAQJA NAMAZI ================= */
+.now-strip{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.2rem 1rem;padding:1.15rem 1.25rem 1.25rem;border-radius:18px;border:1px solid var(--gold-line);background:rgba(9,30,24,.3);overflow:hidden}
+.now-strip:empty{display:none}
+.ns-l,.ns-r{display:flex;flex-direction:column;gap:.15rem}
+.ns-r{align-items:flex-end}
+.ns-kicker{font-size:.64rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.ns-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:2.3rem;line-height:1;color:#fff}
+.ns-cd{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:1.9rem;letter-spacing:-.02em;color:#fff}
+.ns-sub{grid-column:1/-1;margin:.45rem 0 0;font-size:.8rem;color:rgba(244,239,228,.7)}
+.ns-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(217,180,106,.12)}
+.ns-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width 1s linear}
+.now-strip[data-mode="day"] .ns-name{font-size:2rem}
+html.theme-light .now-strip{background:#183F35;border-color:rgba(217,180,106,.6)}
+
+.ps-dot{background:var(--gold) !important;box-shadow:none !important;width:7px !important;height:7px !important}
+.ps-row{background:rgba(9,30,24,.22) !important;border-color:var(--gold-hair) !important}
+.ps-row.is-current{background:rgba(217,180,106,.1) !important;border-color:var(--gold-line) !important;box-shadow:none !important}
+.ps-row.is-current .ps-time{color:var(--gold) !important}
+.ps-row.is-next{border-color:rgba(217,180,106,.3) !important}
+.ps-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.28rem !important;font-weight:700 !important;letter-spacing:.005em}
+.ps-bar{background:rgba(217,180,106,.12) !important}
+.ps-bar i{background:var(--gold) !important}
+.ins-item{background:rgba(9,30,24,.22) !important;border-color:var(--gold-hair) !important}
+.ins-item span{color:var(--gold) !important;letter-spacing:.18em !important}
+html.theme-light .ps-row,html.theme-light .ins-item{background:rgba(255,255,255,.75) !important;border-color:rgba(122,91,34,.14) !important}
+html.theme-light .ps-row.is-current{--ink:#F4EFE4;--ink-dim:#B9C7BF;background:#183F35 !important}
+html.theme-light .ins-item span{color:#7A5B22 !important}
+
+/* Studio: pa unazë — "Tani" sipër, kohët poshtë */
+.prayer-studio{grid-template-columns:1fr !important;grid-template-areas:none !important}
+@container (min-width:600px){
+  .prayer-studio{grid-template-areas:"now now" "list list" "ins ins" !important;grid-template-columns:1fr 1fr !important}
+  .now-strip{grid-area:now}
+  .studio-side{grid-area:list}
+  .day-insights{grid-area:ins;grid-template-columns:repeat(4,1fr) !important}
+}
+
+/* ================= DESKTOP: paneli si postimi ================= */
+@media (min-width:1024px){
+  html.bg-classic .bg-scene{width:var(--side-w) !important;background:var(--brand) !important}
+  html.bg-classic .side-panel{display:flex !important;justify-content:center;align-items:center;text-align:center;padding:3rem}
+  html.bg-classic #app{margin-left:var(--side-w) !important;border-left:1px solid var(--gold-hair) !important;background:var(--brand-deep) !important}
+  html.bg-classic.theme-light #app{background:#F4EEDD !important}
+  html.bg-classic .side-panel::before{content:"";position:absolute;inset:28px;border:1px solid var(--gold-line);pointer-events:none}
+  html.bg-classic .sp-inner{display:flex;flex-direction:column;align-items:center;max-width:none}
+  html.bg-classic .sp-title{display:none}
+  .sp-brand{display:none}
+  html.bg-classic .sp-brand{display:flex;flex-direction:column;align-items:center}
+  .sp-logo{width:clamp(110px,9vw,150px);height:auto}
+  html.bg-classic .sp-brand .brand-caps{margin-top:2rem;font-size:clamp(.78rem,.9vw,.95rem)}
+  html.bg-classic .sp-clock-row{flex-direction:column;align-items:center;gap:1.6rem;margin-top:3.2rem}
+  html.bg-classic .side-panel .hero-clock{text-shadow:none;justify-content:center}
+  html.bg-classic .sp-next{border-left:0;padding:0;align-items:center;text-shadow:none}
+  html.bg-classic .sp-next .eyebrow{color:var(--gold)}
+  html.bg-classic .sp-next b{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:700}
+  html.bg-classic .sp-date{text-shadow:none;margin-top:1.6rem;color:rgba(244,239,228,.75)}
+  html.bg-classic .bg-scene::after{display:none}
+  html.bg-classic #tab-xhamia .home-hero{display:none}
+  html.bg-classic .app-header{background:linear-gradient(180deg,rgba(18,49,41,.96),rgba(18,49,41,0))}
+  html.bg-classic .app-header.is-scrolled{background:rgba(18,49,41,.88)}
+  html.bg-classic.theme-light .app-header{background:linear-gradient(180deg,rgba(244,238,221,.96),rgba(244,238,221,0))}
+  html.bg-classic #bottomNav .nav-shell{background:rgba(9,30,24,.7) !important;border-color:var(--gold-hair) !important}
+  html.bg-classic #bottomNav .nav-btn.is-active{background:rgba(217,180,106,.14)}
+  html.bg-classic.theme-light #bottomNav .nav-shell{background:rgba(255,253,248,.9) !important}
+}
+
+/* ================= NAVIGIMI (celular) ================= */
+#bottomNav .nav-btn.is-active,#bottomNav .nav-btn.is-active .nav-label{color:var(--gold) !important}
+@media (max-width:1023px){
+  html.bg-classic #bottomNav .nav-shell{background:rgba(18,49,41,.92) !important;border-top:1px solid var(--gold-hair) !important}
+  html.bg-classic.theme-light #bottomNav .nav-shell{background:rgba(250,246,236,.94) !important}
+}
+
+/* v3.6: pa etiketa "Tani" dhe pa shkëlqim — vetëm ngjyra e artë tregon kohën aktuale */
+.qp-list .quick-prayer-item.is-current .qp-name::after{display:none !important;content:none !important}
+.next-card-v2::after,.next-card-v2::before{display:none !important}
+/* Kreu pa foto: pa hapësirë bosh sipër orës */
+html.bg-classic .home-hero{min-height:0 !important;justify-content:center;padding:2.4rem .1rem 1.8rem !important}
+/* Desktop: emri dhe logoja janë te paneli anësor — koka mban vetëm navigimin */
+@media (min-width:1024px){
+  .app-header .tb-word{display:none !important}
+  #bottomNav{justify-content:center !important}
+}
+@media (min-width:1024px){html:not(.bg-classic) .app-header .tb-word{display:inline-flex !important}html:not(.bg-classic) #bottomNav{justify-content:flex-end !important}}
+@media (min-width:1024px) and (max-width:1279px){html:not(.bg-classic) .app-header .tb-word{display:none !important}}
+/* Tema e çelët: ora e Kreut e errët; paneli i desktopit mbetet i gjelbër si postimi */
+html.bg-classic.theme-light .home-hero,html.bg-classic.theme-light .home-hero .hero-clock{color:#183F35 !important;text-shadow:none !important}
+html.bg-classic.theme-light .home-hero .hero-dates{color:#4C5A53 !important;text-shadow:none !important}
+html.bg-classic.theme-light .hero-hijri{color:#8A6A2E !important}
+@media (min-width:1024px){
+  html.bg-classic.theme-light .bg-scene{background:#183F35 !important}
+  html.bg-classic.theme-light .side-panel{color:#fff}
+  html.bg-classic.theme-light .side-panel .hero-clock{color:#fff !important}
+}

@@ -1,5 +1,23 @@
 # Ndryshimet
 
+## 3.6.0
+
+### Identiteti i xhamisë, si në postimet në rrjete sociale
+- **Logoja reale** (harku me hënën, pena dhe libri i hapur), e vektorizuar si SVG. Përdoret te ikonat e aplikacionit, në krye, në ekranin e hapjes, në panelin e desktopit dhe te fotoja e ndarjes.
+- **Ngjyrat e postimeve:** e gjelbër `#183F35`, ar `#D9B46A`, tekst krem. Emrat e namazeve shkruhen me serif Cormorant, dhe kokat me shkronja kapitale të ndara e vijë ari.
+- **Ekrani i hapjes** dhe **fotoja "Ndaj"** kanë kornizën e hollë të artë të postimeve.
+- **Desktop:** paneli anësor ndërtohet si postimi (logo, emri, vija e artë, ora, namazi i radhës).
+
+### Të thjeshtuara
+- **Sfondi parazgjedhur është i gjelbër, pa foto.** Fotot e xhamisë mbeten si opsion te Cilësimet → Sfondi.
+- Hoqa unazën nga faqja e namazit dhe rrethin nga karta e namazit të radhës.
+- Hoqa ikametin dhe etiketat "Tani" / "Në radhë" / "Pastaj".
+- Hoqa "Rahovec · Kosovë" nga titujt.
+
+### Të dhënat e namazit
+- Takvimi i BIK ruhet tani brenda aplikacionit (`data/bik-2026.json`) dhe nuk varet më nga një repo i jashtëm.
+- **Rregullim për 2027:** derisa të shtohet takvimi i ri, përdoret dita përkatëse e 2026 dhe korrigjohet ndryshimi i orës verore. Pa këtë, më 28 mars dhe 25–30 tetor 2027 kohët do të dilnin gabim me një orë. I njëjti rregullim vlen edhe për serverin e njoftimeve.
+
 ## 3.5.0
 
 ### Studio e kohëve të namazit

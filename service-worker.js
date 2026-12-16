@@ -2,7 +2,7 @@
  * Strategjia: kodi i aplikacionit (HTML/JS/CSS/JSON) merret GJITHMONË i freskët nga rrjeti
  * (network-first) dhe kesh-i përdoret vetëm kur s'ka internet — kështu nuk mbetet kurrë
  * version i vjetër, por app-i punon edhe offline. Fotot: stale-while-revalidate. */
-const APP_VERSION='3.5.0';
+const APP_VERSION='3.6.0';
 const STATIC_CACHE='xr-static-'+APP_VERSION;
 const RUNTIME_CACHE='xr-runtime-'+APP_VERSION;
 const PRAYER_CACHE='xr-prayer-'+APP_VERSION;
@@ -12,9 +12,9 @@ const QURAN_CACHE='xr-quran-'+APP_VERSION;   // teksti i sureve (alquran.cloud)
 const AUDIO_CACHE='xr-audio';                // recitimet (i pavarur nga versioni — nuk fshihet ne update)
 
 const PRECACHE=[
-  './','./index.html','./manifest.json','./css/fonts.css','./css/styles.css','./css/premium.css','./css/apple.css','./css/studio.css',
+  './','./index.html','./manifest.json','./css/fonts.css','./css/styles.css','./css/premium.css','./css/apple.css','./css/studio.css','./css/brand.css',
   './js/app.js','./js/storage.js','./js/prayer-engine.js','./js/quran-data.js','./js/adhkar-data.js','./js/daily-content.js','./js/notifications.js','./js/quran-controller.js','./js/ibadet.js','./js/ui-controller.js','./js/scene.js','./js/prayer-plus.js','./js/apple-plus.js','./js/prayer-studio.js','./js/announcements.js','./js/sw-register.js',
-  './data/njoftime.json',
+  './data/njoftime.json','./data/bik-2026.json','./assets/icons/logo.svg','./assets/icons/logo-white.svg',
   './assets/fonts/amiri-arabic-400-normal.woff2','./assets/fonts/amiri-arabic-700-normal.woff2','./assets/fonts/amiri-latin-400-normal.woff2','./assets/fonts/amiri-latin-700-normal.woff2','./assets/fonts/cormorant-garamond-latin-600-italic.woff2','./assets/fonts/cormorant-garamond-latin-600-normal.woff2','./assets/fonts/cormorant-garamond-latin-700-italic.woff2','./assets/fonts/cormorant-garamond-latin-700-normal.woff2','./assets/fonts/inter-latin-400-normal.woff2','./assets/fonts/inter-latin-500-normal.woff2','./assets/fonts/inter-latin-600-normal.woff2','./assets/fonts/inter-latin-700-normal.woff2','./assets/fonts/inter-latin-800-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-500-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-600-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-700-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-800-normal.woff2',
   './assets/icons/icon.svg','./assets/icons/maskable.svg','./assets/icons/icon-192.png','./assets/icons/badge-96.png','./assets/icons/apple-touch-icon.png',
   './assets/bg/xhamia-front.webp','./assets/bg/xhamia-night.webp',
@@ -44,7 +44,7 @@ self.addEventListener('activate',function(event){
 function isAladhan(url){return url.hostname==='api.aladhan.com'}
 function isQuranAPI(url){return url.hostname==='api.alquran.cloud'}
 function isQuranAudio(url){return url.hostname==='cdn.islamic.network' && url.pathname.indexOf('/quran/audio')>=0}
-function isBIKGithub(url){return url.hostname==='raw.githubusercontent.com' && url.pathname.indexOf('drilonjaha/kohet-e-namazit-kosove-json')>=0}
+function isBIKData(url){return url.origin===self.location.origin && /\/data\/bik-\d{4}\.json$/.test(url.pathname)}
 function isFont(url){return url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com'}
 function isTailwind(url){return url.hostname==='cdn.tailwindcss.com'}
 function sameOrigin(url){return url.origin===self.location.origin}
@@ -110,7 +110,7 @@ self.addEventListener('fetch',function(event){
   const req=event.request;
   if(req.method!=='GET')return;
   const url=new URL(req.url);
-  if(isBIKGithub(url)){event.respondWith(staleWhileRevalidate(event,BIK_CACHE));return}
+  if(isBIKData(url)){event.respondWith(staleWhileRevalidate(event,BIK_CACHE));return}
   if(isQuranAudio(url)){event.respondWith(audioStrategy(event));return}
   if(isQuranAPI(url)){event.respondWith(staleWhileRevalidate(event,QURAN_CACHE));return}
   if(isAladhan(url)){event.respondWith(networkFirst(event,PRAYER_CACHE,6000));return}
@@ -130,7 +130,7 @@ self.addEventListener('periodicsync',function(event){if(event.tag==='xr-prayer-p
 
 async function refreshPrayerCache(){
   try{
-    const url='https://raw.githubusercontent.com/drilonjaha/kohet-e-namazit-kosove-json/main/kosovo-prayer-times.min.json';
+    const url=new URL('data/bik-'+new Date().getFullYear()+'.json',self.registration.scope).href;
     const r=await fetch(url);
     if(r&&r.ok){
       const c=await caches.open(BIK_CACHE);

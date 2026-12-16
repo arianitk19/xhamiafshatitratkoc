@@ -151,7 +151,7 @@ function buildICS(name,events){
     }
     L.push(fold('SUMMARY:'+icsText(e.title)));
     if(e.desc)L.push(fold('DESCRIPTION:'+icsText(e.desc)));
-    L.push(fold('LOCATION:'+icsText('Xhamia e Fshatit Ratkoc, Rahovec, Kosovë')));
+    L.push(fold('LOCATION:'+icsText('Xhamia e Fshatit Ratkoc')));
     L.push('TRANSP:TRANSPARENT');
     if(e.alarm!=null){
       L.push('BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+icsText(e.title)),'TRIGGER:'+(e.alarm>0?'-PT'+e.alarm+'M':'PT0M'),'END:VALARM');
@@ -234,58 +234,42 @@ function openCalendarSheet(){
 function loadImg(src){return new Promise(function(res){const i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 async function renderShareCard(rec,date){
-  const W=1080,H=1350;
+  // Stili i postimeve të xhamisë: e gjelbër, kornizë ari, logo, shkronja kapitale të ndara, serif
+  const W=1080,H=1350,G='#183F35',GOLD='#D9B46A';
   const c=document.createElement('canvas');c.width=W;c.height=H;
   const ctx=c.getContext('2d');
-  try{await Promise.all(["700 64px 'Cormorant Garamond'","italic 700 64px 'Cormorant Garamond'","800 40px 'Plus Jakarta Sans'","600 30px Inter","500 30px Inter"].map(function(f){return document.fonts.load(f)}))}catch(e){}
-  ctx.fillStyle='#0B1020';ctx.fillRect(0,0,W,H);
-  const img=await loadImg('assets/bg/xhamia-front.jpg');
-  if(img){
-    const s=Math.max(W/img.width,(H*0.62)/img.height);
-    const iw=img.width*s,ih=img.height*s;
-    ctx.drawImage(img,(W-iw)/2,-ih*0.06,iw,ih);
-  }
-  let g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,'rgba(7,10,22,.55)');g.addColorStop(.22,'rgba(7,10,22,.15)');g.addColorStop(.42,'rgba(11,16,32,.75)');g.addColorStop(.56,'#0B1020');g.addColorStop(1,'#0B1020');
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  // titulli
-  ctx.textAlign='center';ctx.fillStyle='rgba(233,237,247,.85)';
-  ctx.font="600 24px Inter";
-  if('letterSpacing' in ctx)ctx.letterSpacing='9px';
-  ctx.fillText('KOHËT E NAMAZIT',W/2,92);
-  if('letterSpacing' in ctx)ctx.letterSpacing='0px';
-  ctx.fillStyle='#fff';ctx.font="700 78px 'Cormorant Garamond', Georgia, serif";
-  ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=24;
-  ctx.fillText('Xhamia e Fshatit',W/2,440);
-  ctx.fillStyle='#E6CF96';ctx.font="italic 700 92px 'Cormorant Garamond', Georgia, serif";
-  ctx.fillText('Ratkoc',W/2,528);
-  ctx.shadowBlur=0;
-  ctx.fillStyle='rgba(233,237,247,.9)';ctx.font="500 32px Inter, sans-serif";
-  ctx.fillText(WD[date.getDay()].replace(/^e /,'').replace(/^./,function(x){return x.toUpperCase()})+', '+date.getDate()+' '+MO[date.getMonth()]+' '+date.getFullYear(),W/2,600);
-  if(rec.hijriSq){ctx.fillStyle='#BFA46F';ctx.font="600 28px Inter, sans-serif";ctx.fillText(rec.hijriSq,W/2,646)}
-  // lista
+  try{await Promise.all(["700 64px 'Cormorant Garamond'","600 30px Inter","500 30px Inter","800 40px 'Plus Jakarta Sans'"].map(function(f){return document.fonts.load(f)}))}catch(e){}
+  ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(217,180,106,.75)';ctx.lineWidth=2;ctx.strokeRect(40,40,W-80,H-80);
+  const logo=await loadImg('assets/icons/logo-white.svg');
+  if(logo){const lw=150,lh=lw*(logo.height||1)/(logo.width||1);ctx.drawImage(logo,(W-lw)/2,120,lw,lh||160)}
+  const spaced=function(txt,y,size,color,track){
+    ctx.font='600 '+size+'px Inter, sans-serif';ctx.fillStyle=color;ctx.textAlign='left';
+    const chars=Array.from(txt);let w=0;chars.forEach(function(ch){w+=ctx.measureText(ch).width+track});w-=track;
+    let x=(W-w)/2;chars.forEach(function(ch){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+track});
+  };
+  spaced('XHAMIA E FSHATIT RATKOC',372,28,'#FFFFFF',10);
+  ctx.fillStyle=GOLD;ctx.fillRect((W-230)/2,412,230,2);
+  // data
+  ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font="700 58px 'Cormorant Garamond', Georgia, serif";
+  ctx.fillText(WD[date.getDay()].replace(/^e /,'').replace(/^./,function(x){return x.toUpperCase()})+', '+date.getDate()+' '+MO[date.getMonth()]+' '+date.getFullYear(),W/2,500);
+  if(rec.hijriSq){ctx.fillStyle=GOLD;ctx.font="600 26px Inter, sans-serif";ctx.fillText(rec.hijriSq,W/2,548)}
+  spaced('KOHËT E NAMAZIT',622,22,GOLD,7);
+  // kohët
   const keys=P().ORDER;const L=P().PRAYER_LABELS;
-  const x0=90,w=W-180,top=682,rowH=86,gap=12;
-  const isToday=P().ymd(date)===P().ymd(new Date());
-  const st=U().state;
+  const x0=150,x1=W-150,top=690,rowH=96;
   keys.forEach(function(k,i){
-    const y=top+i*(rowH+gap);
-    const cur=isToday&&st.nextPrayerKey===k&&st.nextPrayerDate&&st.nextPrayerDate.getDate()===date.getDate();
-    rr(ctx,x0,y,w,rowH,26);
-    if(cur){const gg=ctx.createLinearGradient(x0,0,x0+w,0);gg.addColorStop(0,'rgba(31,59,44,.95)');gg.addColorStop(1,'rgba(14,20,48,.95)');ctx.fillStyle=gg}
-    else ctx.fillStyle=k==='Sunrise'?'rgba(255,255,255,.035)':'rgba(255,255,255,.06)';
-    ctx.fill();
-    ctx.lineWidth=2;ctx.strokeStyle=cur?'rgba(214,199,161,.7)':'rgba(255,255,255,.08)';ctx.stroke();
-    ctx.textAlign='left';ctx.fillStyle=k==='Sunrise'?'rgba(233,237,247,.6)':'#E9EDF7';
-    ctx.font="600 36px Inter, sans-serif";ctx.fillText(L[k],x0+40,y+rowH/2+13);
-    const nw=ctx.measureText(L[k]).width;
-    if(k==='Sunrise'){ctx.fillStyle='rgba(233,237,247,.42)';ctx.font="500 24px Inter, sans-serif";ctx.fillText('· nuk falet namaz',x0+40+nw+16,y+rowH/2+10)}
-    ctx.textAlign='right';ctx.fillStyle=cur?'#E6CF96':(k==='Sunrise'?'rgba(233,237,247,.6)':'#fff');
-    ctx.font="800 46px 'Plus Jakarta Sans', Inter, sans-serif";ctx.fillText(rec.times[k]||'--:--',x0+w-40,y+rowH/2+16);
+    const y=top+i*rowH;
+    const muted=k==='Sunrise';
+    ctx.textAlign='left';ctx.fillStyle=muted?'rgba(244,239,228,.55)':'#FFFFFF';
+    ctx.font="700 50px 'Cormorant Garamond', Georgia, serif";ctx.fillText(L[k],x0,y+34);
+    ctx.textAlign='right';ctx.fillStyle=muted?'rgba(244,239,228,.55)':GOLD;
+    ctx.font="800 46px 'Plus Jakarta Sans', Inter, sans-serif";ctx.fillText(rec.times[k]||'--:--',x1,y+34);
+    if(i<keys.length-1){ctx.fillStyle='rgba(217,180,106,.22)';ctx.fillRect(x0,y+64,x1-x0,1.5)}
   });
-  ctx.textAlign='center';ctx.fillStyle='rgba(233,237,247,.5)';ctx.font="500 24px Inter, sans-serif";
-  ctx.fillText('Burimi: '+((P().SOURCES[rec.source]||{}).label||'BIK')+' · Ratkoc, Rahovec, Kosovë',W/2,H-34);
-  return new Promise(function(res){c.toBlob(function(b){res(b)},'image/jpeg',0.9)});
+  ctx.textAlign='center';ctx.fillStyle='rgba(244,239,228,.55)';ctx.font="500 22px Inter, sans-serif";
+  ctx.fillText('Burimi: '+((P().SOURCES[rec.source]||{}).label||'BIK'),W/2,H-92);
+  return new Promise(function(res){c.toBlob(function(b){res(b)},'image/jpeg',0.92)});
 }
 async function shareImage(){
   const st=U().state;const rec=st.viewRec||st.today;if(!rec){toast('Kohët ende po ngarkohen.','info');return}

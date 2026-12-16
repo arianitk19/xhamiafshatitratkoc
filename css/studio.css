@@ -11,17 +11,17 @@
 .dd-track{fill:none;stroke:rgba(255,255,255,.05);stroke-width:20}
 .dd-seg{fill:none;stroke-width:20;stroke-linecap:butt;transition:opacity .3s ease}
 .dd-seg.is-muted{opacity:.35}
-.dd-start{stroke:rgba(7,10,22,.9);stroke-width:2.2}
-.dd-tick{stroke:rgba(233,237,247,.22);stroke-width:1.2}
-.dd-tick.is-major{stroke:rgba(233,237,247,.5);stroke-width:1.6}
-.dd-hour{font:600 10.5px Inter,system-ui,sans-serif;fill:rgba(233,237,247,.42);text-anchor:middle;letter-spacing:.04em}
+.dd-start{stroke:rgba(14,38,32,.9);stroke-width:2.2}
+.dd-tick{stroke:rgba(244,239,228,.22);stroke-width:1.2}
+.dd-tick.is-major{stroke:rgba(244,239,228,.5);stroke-width:1.6}
+.dd-hour{font:600 10.5px Inter,system-ui,sans-serif;fill:rgba(244,239,228,.42);text-anchor:middle;letter-spacing:.04em}
 .dd-daylight{fill:none;stroke:rgba(255,214,140,.32);stroke-width:2;stroke-dasharray:1 4;stroke-linecap:round}
 .dd-hz{fill:rgba(255,214,140,.65)}
 .dd-hand{stroke:rgba(255,255,255,.35);stroke-width:1.4;stroke-dasharray:2 3}
 .dd-glow{opacity:.55}
 .dd-glow.is-sun{fill:rgba(255,206,110,.35)}
 .dd-glow.is-moon{fill:rgba(170,184,255,.25)}
-.dd-now{stroke:#0B1020;stroke-width:3}
+.dd-now{stroke:#183F35;stroke-width:3}
 .dd-now.is-sun{fill:#FFE29A}
 .dd-now.is-moon{fill:#DDE3FF}
 @media (prefers-reduced-motion:no-preference){.dd-glow{animation:ddPulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
@@ -29,9 +29,9 @@
 
 .dial-center{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;gap:.15rem}
 .dc-kicker{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand,#D6C7A1)}
-.dc-cd,.dc-name{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:clamp(1.9rem,9cqi,2.5rem);letter-spacing:-.02em;line-height:1.05;color:var(--ink,#E9EDF7)}
+.dc-cd,.dc-name{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:clamp(1.9rem,9cqi,2.5rem);letter-spacing:-.02em;line-height:1.05;color:var(--ink,#F4EFE4)}
 .dc-name{font-size:clamp(1.5rem,7cqi,2rem)}
-.dc-sub{font-size:.78rem;color:var(--ink-dim,#9aa3b8)}
+.dc-sub{font-size:.78rem;color:var(--ink-dim,#A8B7AF)}
 
 /* Lista e hapësirave */
 .ps-list{display:flex;flex-direction:column;gap:.4rem}
@@ -52,7 +52,7 @@
 .ps-row.is-past{opacity:.55}
 .ps-row.is-past .ps-time{font-weight:700}
 .ps-row.is-muted .ps-name,.ps-row.is-muted .ps-time{color:var(--ink-dim)}
-.ps-row.is-current{background:linear-gradient(135deg,rgba(31,59,44,.75),rgba(14,20,48,.7));border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 12px 30px -18px rgba(0,0,0,.7)}
+.ps-row.is-current{background:linear-gradient(135deg,rgba(31,59,44,.75),rgba(24,63,53,.7));border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 12px 30px -18px rgba(0,0,0,.7)}
 .ps-row.is-current .ps-time{color:#EBD7A4}
 .ps-row.is-next{border-color:color-mix(in srgb,var(--sand) 30%,transparent)}
 .ps-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
@@ -83,18 +83,18 @@
 /* Tema e çelët */
 html.theme-light .dd-core{stroke:rgba(0,0,0,.06)}
 html.theme-light .dd-track{stroke:rgba(0,0,0,.05)}
-html.theme-light .dd-tick{stroke:rgba(27,31,43,.22)}
-html.theme-light .dd-tick.is-major{stroke:rgba(27,31,43,.45)}
-html.theme-light .dd-hour{fill:rgba(27,31,43,.5)}
+html.theme-light .dd-tick{stroke:rgba(23,38,33,.22)}
+html.theme-light .dd-tick.is-major{stroke:rgba(23,38,33,.45)}
+html.theme-light .dd-hour{fill:rgba(23,38,33,.5)}
 html.theme-light .dd-start{stroke:#FBF7EE}
 html.theme-light .dd-now{stroke:#FBF7EE}
 html.theme-light .dd-now.is-sun{fill:#F2B84B}
 html.theme-light .dd-now.is-moon{fill:#5866B8}
 html.theme-light .dd-daylight{stroke:rgba(180,120,30,.45)}
 html.theme-light .dd-hz{fill:rgba(180,120,30,.75)}
-html.theme-light .dd-hand{stroke:rgba(27,31,43,.3)}
+html.theme-light .dd-hand{stroke:rgba(23,38,33,.3)}
 html.theme-light .ps-row,html.theme-light .ins-item{background:rgba(255,255,255,.72);border-color:rgba(30,25,10,.07)}
-html.theme-light .ps-row.is-current{--ink:#E9EDF7;--ink-dim:#a3abc0;--sand:#D6C7A1;background:linear-gradient(135deg,#1F3B2C,#0E1430)}
+html.theme-light .ps-row.is-current{--ink:#F4EFE4;--ink-dim:#AEBCB4;--sand:#D6C7A1;background:linear-gradient(135deg,#1F4C3F,#1B4539)}
 html.theme-light .ps-bar{background:rgba(255,255,255,.12)}
 
 /* ================= SHIRITI I DITËS (Kreu) ================= */
@@ -103,17 +103,17 @@ html.theme-light .ps-bar{background:rgba(255,255,255,.12)}
 .tl-track{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.05)}
 .tl-seg{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c2))}
 .tl-seg.is-muted{opacity:.3}
-.tl-now{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(7,10,22,.9),0 0 14px rgba(255,226,154,.8)}
+.tl-now{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(14,38,32,.9),0 0 14px rgba(255,226,154,.8)}
 .tl-labels{position:relative;height:1rem;margin-top:.4rem;font-size:.62rem;font-weight:600;letter-spacing:.06em;color:var(--ink-dim);font-variant-numeric:tabular-nums}
 html.theme-light .tl-track{background:rgba(0,0,0,.06)}
-html.theme-light .tl-now{background:#1B1F2B;box-shadow:0 0 0 3px #FBF7EE}
+html.theme-light .tl-now{background:#18261F;box-shadow:0 0 0 3px #FBF7EE}
 
 /* ================= DESKTOP ================= */
 @media (min-width:1024px){
   /* Navigimi lart, si në një faqe interneti, në vend të shiritit të poshtëm */
   #bottomNav{top:0;bottom:auto !important;left:var(--side-w) !important;right:0;height:var(--hdr-h);display:flex;align-items:center;justify-content:flex-end;padding:0 2.5rem;pointer-events:none;background:none}
   #bottomNav>div.nav-wrap{width:auto !important;pointer-events:auto}
-  #bottomNav .nav-shell{display:flex !important;gap:2px;padding:4px !important;border-radius:999px !important;background:rgba(14,19,38,.72) !important;border:1px solid rgba(255,255,255,.08) !important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px -18px rgba(0,0,0,.8) !important}
+  #bottomNav .nav-shell{display:flex !important;gap:2px;padding:4px !important;border-radius:999px !important;background:rgba(20,52,44,.72) !important;border:1px solid rgba(255,255,255,.08) !important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px -18px rgba(0,0,0,.8) !important}
   #bottomNav .nav-btn{flex-direction:row !important;gap:.45rem;padding:.48rem .95rem !important;border-radius:999px;min-width:0}
   #bottomNav .nav-btn .nav-icon{width:17px;height:17px}
   #bottomNav .nav-btn .nav-icon svg{width:17px;height:17px}

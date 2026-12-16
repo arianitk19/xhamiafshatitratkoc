@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
 
   try {
     const now = L.localNow(url.searchParams.get('at') ? new Date(url.searchParams.get('at')) : new Date());
-    const times = await L.timesFor(now.m, now.d);
+    const times = await L.timesFor(now.m, now.d, now.y);
     if (!times) return L.send(res, 200, { ok: true, note: 'S’ka kohë për këtë datë' });
 
     const flat = (await L.redis(['HGETALL', L.SUBS_KEY])) || [];
