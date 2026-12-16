@@ -8,43 +8,25 @@ Për të parë nëse është aktiv, hap `https://xhamiafshatitratkoc.vercel.app/
 
 ---
 
-## 1. Baza e të dhënave (falas)
-1. Hap **vercel.com** → projekti **xhamiafshatitratkoc** → skeda **Storage**.
-2. Zgjidh **Create Database** (ose **Browse Marketplace**) → **Upstash** → **Redis**, planin **Free** dhe rajonin **Frankfurt (eu-central-1)**.
-3. Shtyp **Connect** dhe zgjidh projektin **xhamiafshatitratkoc** për të gjitha mjediset (Production, Preview, Development).
+## 1. Baza e të dhënave (falas, me klikime)
+1. Hap **vercel.com**, zgjidh projektin **xhamiafshatitratkoc** dhe shko te skeda **Storage**.
+2. Zgjidh **Create Database** → **Upstash** → **Redis**, planin **Free** dhe rajonin **Frankfurt (eu-central-1)**.
+3. Shtyp **Connect** te projekti **xhamiafshatitratkoc**.
+4. **Deployments → ⋯ → Redeploy.**
 
-Vercel i shton vetë variablat `KV_REST_API_URL` dhe `KV_REST_API_TOKEN`.
+Çelësat e njoftimeve (VAPID) nuk duhen vendosur me dorë. Serveri i krijon vetë herën e parë dhe i ruan në këtë bazë.
+Nëse dëshiron, mund të vendosësh `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` te Environment Variables, dhe atëherë përdoren ato.
 
-## 2. Çelësat (Environment Variables)
-Shko te **Settings → Environment Variables** dhe shto këto katër vlera, secilën për **Production**:
-
-| Emri | Vlera |
-|---|---|
-| `VAPID_PUBLIC_KEY` | çelësi publik |
-| `VAPID_PRIVATE_KEY` | çelësi privat (**sekret**, mos e publiko) |
-| `VAPID_SUBJECT` | `https://xhamiafshatitratkoc.vercel.app` |
-| `CRON_SECRET` | një fjalëkalim i gjatë i rastësishëm (**sekret**) |
-
-Si t'i krijosh çelësat: në kompjuter, brenda dosjes së projektit, ekzekuto
-`npx web-push generate-vapid-keys`
-
-> Çelësat **nuk** vendosen kurrë në GitHub. Skedari `.env.local` është te `.gitignore`.
-
-## 3. Publiko sërish
-Shko te **Deployments** → deploy-i i fundit → **⋯ → Redeploy**.
-
-Pastaj hap `/api/push`. Duhet të shohësh `"configured": true`.
-
-## 4. Ora që i dërgon njoftimet (falas)
-Vercel në planin falas e lejon cron-in vetëm një herë në ditë, prandaj përdorim **cron-job.org**:
-1. Krijo një llogari falas te **https://cron-job.org**.
+## 2. Ora që i dërgon njoftimet (falas)
+1. Krijo një llogari te **https://cron-job.org**.
 2. Zgjidh **Create cronjob** dhe plotëso:
-   - **URL:** `https://xhamiafshatitratkoc.vercel.app/api/cron?key=CRON_SECRET`, ku `CRON_SECRET` zëvendësohet me fjalëkalimin nga hapi 2.
+   - **URL:** `https://xhamiafshatitratkoc.vercel.app/api/cron`
    - **Execution schedule:** **Every 1 minute**
-   - **Timezone:** Europe/Belgrade
 3. Ruaje. Te **History** çdo thirrje duhet të tregojë `200` dhe `"ok": true`.
 
-## 5. Provo në telefon
+Fjalëkalimi `CRON_SECRET` është opsional. Edhe pa të, çdo njoftim dërgohet vetëm një herë, sado herë të thirret URL-ja.
+
+## 3. Provo në telefon
 1. **iPhone:** hap faqen në Safari → **Share → Add to Home Screen**, pastaj hape aplikacionin **nga ikona** (iOS 16.4 ose më i ri).
    **Android:** Chrome → **Instalo aplikacionin** (ose përdore direkt nga Chrome).
 2. Te aplikacioni: **Më shumë → Njoftimet për namaz** → ndize çelësin → **Lejo**.
@@ -52,7 +34,7 @@ Vercel në planin falas e lejon cron-in vetëm një herë në ditë, prandaj pë
 
 Statusi te Cilësimet:
 - **"Aktive"**: njoftimet vijnë edhe me aplikacionin të mbyllur.
-- **"Aktive · lokale"**: serveri nuk është konfiguruar ende (shih hapat 1–4).
+- **"Vijnë kur aplikacioni është i hapur"**: serveri nuk është konfiguruar ende (shih hapat 1–2).
 
 ---
 

@@ -1,7 +1,8 @@
 /* api/_lib.js — Funksione të përbashkëta për njoftimet push (nuk është endpoint).
  * Kërkon variablat e mjedisit në Vercel:
- *   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT (p.sh. mailto:email@domain.com)
- *   CRON_SECRET (fjalëkalim për /api/cron)
+ *   (opsionale) VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY — nëse mungojnë, serveri i krijon vetë
+ *     herën e parë dhe i ruan në Redis (xr:vapid), kështu që mjafton vetëm lidhja e Upstash.
+ *   (opsionale) CRON_SECRET — nëse vendoset, /api/cron kërkon ?key=…
  *   KV_REST_API_URL + KV_REST_API_TOKEN   (krijohen vetë nga Vercel → Storage → Upstash Redis)
  *   ose UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN
  */
@@ -33,14 +34,32 @@ async function redis(cmd){
 }
 
 /* ---------- Web Push ---------- */
-let _wp = null;
-function webpush(){
+const VAPID_KEY = 'xr:vapid';
+let _wp = null, _keys = null;
+/* Çelësat VAPID: nga Environment Variables, ose të krijuar një herë dhe të ruajtur në Redis */
+async function vapidKeys(){
+  if (_keys) return _keys;
+  if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY){
+    _keys = { publicKey: process.env.VAPID_PUBLIC_KEY, privateKey: process.env.VAPID_PRIVATE_KEY };
+    return _keys;
+  }
+  let raw = await redis(['GET', VAPID_KEY]);
+  if (!raw){
+    const k = require('web-push').generateVAPIDKeys();
+    await redis(['SET', VAPID_KEY, JSON.stringify(k), 'NX']);   // vetëm i pari fiton, edhe nëse dy thirrje vijnë njëherësh
+    raw = await redis(['GET', VAPID_KEY]);
+  }
+  _keys = JSON.parse(raw);
+  return _keys;
+}
+async function webpush(){
   if (_wp) return _wp;
+  const k = await vapidKeys();
   const wp = require('web-push');
-  wp.setVapidDetails(process.env.VAPID_SUBJECT || 'https://xhamiafshatitratkoc.vercel.app', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
+  wp.setVapidDetails(process.env.VAPID_SUBJECT || 'https://xhamiafshatitratkoc.vercel.app', k.publicKey, k.privateKey);
   _wp = wp; return wp;
 }
-function pushConfigured(){ return !!(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY && redisCfg()); }
+function pushConfigured(){ return !!redisCfg(); }
 function subId(endpoint){ return crypto.createHash('sha256').update(String(endpoint)).digest('hex').slice(0, 32); }
 
 /* ---------- Koha lokale (Kosovë) ---------- */
@@ -102,4 +121,4 @@ function readJson(req){
 }
 function send(res, code, obj){ res.statusCode = code; res.setHeader('Content-Type','application/json; charset=utf-8'); res.setHeader('Cache-Control','no-store'); res.end(JSON.stringify(obj)); }
 
-module.exports = { redis, redisCfg, webpush, pushConfigured, subId, localNow, timesFor, message, hhmm, readJson, send, ORDER, LABELS, SUBS_KEY };
+module.exports = { vapidKeys, redis, redisCfg, webpush, pushConfigured, subId, localNow, timesFor, message, hhmm, readJson, send, ORDER, LABELS, SUBS_KEY };
