@@ -171,3 +171,82 @@ html.bg-classic.theme-light .hero-hijri{color:#8A6A2E !important}
   html.bg-classic.theme-light .side-panel{color:#fff}
   html.bg-classic.theme-light .side-panel .hero-clock{color:#fff !important}
 }
+
+/* =====================================================================
+ * v3.7 — KREMI (parazgjedhja): letër krem, e gjelbra e xhamisë për tekst dhe logo,
+ * ari për theks. E gjelbra e plotë mbetet opsion te Cilësimet → Tema.
+ * ===================================================================== */
+html.theme-light{
+  --cream-bg:#F4EEDD;--cream-card:#FFFDF7;--ink:#183F35;--ink-dim:#5F6E66;--sand:#8F6E31;--gold:#B08A43;
+  --gold-line:rgba(176,138,67,.55);--gold-hair:rgba(176,138,67,.2);
+}
+html.theme-light body,html.theme-light .bg-scene{background:var(--cream-bg) !important}
+html.theme-light.bg-classic #app{background:radial-gradient(1100px 520px at 50% -12%,rgba(176,138,67,.10),transparent 62%),var(--cream-bg) !important}
+/* Kartat: letër e bardhë me fije ari */
+html.theme-light .glass-card{background:var(--cream-card) !important;border:1px solid var(--gold-hair) !important;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 26px -22px rgba(60,45,15,.35) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.theme-light .glass-card::before{display:none}
+html.theme-light .eyebrow,html.theme-light .menu-label{color:#7C8A82}
+html.theme-light .text-gold,html.theme-light .eyebrow-gold,html.theme-light .times-link,html.theme-light .link-btn,html.theme-light .sub-back{color:#9A7637 !important}
+/* Koka */
+html.theme-light .app-header .tb-word{color:#183F35 !important;text-shadow:none !important}
+html.theme-light .tb-logo{filter:none !important;content:url(../assets/icons/logo-green.svg)}
+html.theme-light .tb-rule{background:linear-gradient(90deg,transparent,rgba(176,138,67,.5),transparent) !important}
+/* Kreu */
+html.theme-light .home-hero,html.theme-light .home-hero .hero-clock{color:#183F35 !important;text-shadow:none !important}
+html.theme-light .hero-clock .sec,html.theme-light .hero-clock small,html.theme-light .hero-clock sup{color:#B08A43 !important}
+html.theme-light .qp-list .qp-name{color:#183F35}
+html.theme-light .qp-list .qp-time{color:#183F35}
+html.theme-light .qp-ic{color:#B08A43;background:rgba(176,138,67,.1) !important;border-color:rgba(176,138,67,.18) !important}
+html.theme-light .qp-list .is-current .qp-time,html.theme-light .qp-list .is-next .qp-time{color:#9A7637 !important}
+html.theme-light .qp-list .quick-prayer-item.is-current{background:rgba(176,138,67,.1) !important;box-shadow:inset 2px 0 0 #B08A43 !important}
+html.theme-light .tl-track{background:rgba(24,63,53,.08)}
+html.theme-light .tl-seg{background:#B08A43 !important}
+html.theme-light .tl-now{background:#183F35;box-shadow:0 0 0 3px #FFFDF7 !important}
+/* Faqja e namazit */
+html.theme-light .ps-name,html.theme-light .ps-time{color:#183F35}
+html.theme-light .ps-dot{background:#B08A43 !important}
+html.theme-light .ps-row.is-current .ps-name,html.theme-light .ps-row.is-current .ps-time{color:#fff}
+html.theme-light .ps-row.is-current .ps-time{color:#D9B46A !important}
+html.theme-light .ins-item b{color:#183F35}
+html.theme-light .src-btn.is-active,html.theme-light .theme-btn.is-active,html.theme-light .qfilter.is-active{background:#183F35 !important;border-color:#183F35 !important;color:#F4EFE4 !important}
+html.theme-light .badge.is-verified{color:#183F35;background:rgba(24,63,53,.08);border-color:rgba(24,63,53,.22)}
+/* Navigimi */
+html.theme-light #bottomNav .nav-shell{background:rgba(250,246,236,.94) !important;border-color:rgba(176,138,67,.2) !important}
+html.theme-light #bottomNav .nav-btn{color:rgba(24,63,53,.48) !important}
+html.theme-light #bottomNav .nav-btn.is-active,html.theme-light #bottomNav .nav-btn.is-active .nav-label{color:#183F35 !important}
+html.theme-light #bottomNav .nav-btn.is-active::before{background:linear-gradient(90deg,#B08A43,#D9B46A,#B08A43) !important}
+/* Ekrani i hapjes në krem */
+html.theme-light #splash{background:#F4EEDD !important}
+html.theme-light .splash-logo{content:url(../assets/icons/logo-green.svg)}
+html.theme-light .splash-caps{color:#183F35 !important}
+html.theme-light .splash-frame{border-color:rgba(176,138,67,.6)}
+html.theme-light #splash .brand-rule{background:#B08A43}
+html.theme-light #splash .splash-bismillah{color:#9A7637}
+/* Desktop: paneli krem si postimi, me logo të gjelbër dhe kornizë ari */
+@media (min-width:1024px){
+  html.bg-classic.theme-light .bg-scene{background:#EFE7D2 !important}
+  html.bg-classic.theme-light .side-panel{color:#183F35 !important}
+  html.bg-classic.theme-light .side-panel::before{border-color:rgba(176,138,67,.6)}
+  html.bg-classic.theme-light .sp-logo{content:url(../assets/icons/logo-green.svg)}
+  html.bg-classic.theme-light .sp-brand .brand-caps{color:#183F35}
+  html.bg-classic.theme-light .sp-brand .brand-rule{background:#B08A43}
+  html.bg-classic.theme-light .side-panel .hero-clock{color:#183F35 !important}
+  html.bg-classic.theme-light .sp-next .eyebrow{color:#9A7637 !important}
+  html.bg-classic.theme-light .sp-next b,html.bg-classic.theme-light .sp-next span{color:#183F35 !important}
+  html.bg-classic.theme-light .sp-date{color:#5F6E66 !important}
+  html.bg-classic.theme-light #app{border-left-color:rgba(176,138,67,.25) !important}
+  html.theme-light #bottomNav .nav-btn.is-active{background:rgba(24,63,53,.08) !important}
+}
+/* Zgjedhësi i temës */
+.th-light{background:linear-gradient(135deg,#FFFDF7,#EDE4CF) !important;box-shadow:0 0 0 1px rgba(176,138,67,.35) inset !important}
+.th-dark{background:linear-gradient(135deg,#1F4C3F,#183F35) !important}
+.th-soft{background:linear-gradient(135deg,#2B5E50,#1F4C3F) !important}
+.th-auto{background:linear-gradient(135deg,#FFFDF7 0 50%,#183F35 50% 100%) !important}
+html.theme-light .clock-sec{color:#B08A43 !important}
+html.theme-light .glass-card.next-card-v2{background:#183F35 !important;border-color:rgba(217,180,106,.55) !important;box-shadow:0 18px 40px -28px rgba(24,63,53,.6) !important}
+html.theme-light .next-card-v2 .nx2-kicker{color:#D9B46A}
+html.theme-light .next-card-v2 .nx2-name,html.theme-light .next-card-v2 .nx2-cd b{color:#fff}
+html.theme-light .next-card-v2 .nx2-time{color:#D9B46A}
+html.theme-light .next-card-v2 .nx2-sub{color:rgba(244,239,228,.75)}
+html.theme-light .next-card-v2 .nx2-cd span{color:rgba(244,239,228,.55)}
+html.theme-light .next-card-v2 .next-progress{background:#D9B46A !important}
