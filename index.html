@@ -130,17 +130,18 @@
     </div>
   </aside>
 
-  <div id="splash" class="fixed inset-0 z-100 flex flex-col items-center justify-center">
-    <div class="splash-bg"></div>
-    <div class="splash-frame" aria-hidden="true"></div>
-    <img src="assets/icons/logo-white.svg" alt="Logo" class="splash-logo" />
-    <h1 class="brand-caps splash-caps">Xhamia e Fshatit Ratkoc</h1>
-    <span class="brand-rule"></span>
-    <p class="splash-bismillah font-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <div class="mt-10 w-40 h-1 rounded-full overflow-hidden bg-white/5">
-      <div class="splash-bar h-1 next-progress"></div>
+  <div id="splash" aria-hidden="true">
+    <img src="assets/icons/logo-white.svg" alt="" class="sp2-logo" />
+    <div class="sp2-text">
+      <p class="sp2-caps">Xhamia e Fshatit Ratkoc</p>
+      <span class="sp2-rule"></span>
+      <p class="sp2-bism font-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     </div>
   </div>
+  <script>
+  /* iPhone i instaluar: logoja është tashmë në ekranin e nisjes — mos e rifillo animacionin e saj */
+  try{if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('is-standalone')}catch(e){}
+  </script>
 
   <div id="app" class="min-h-screen pb-28" style="display:none">
 

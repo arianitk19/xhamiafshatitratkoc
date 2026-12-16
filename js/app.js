@@ -2,11 +2,18 @@
 (function(global){
 'use strict';
 const APP_VERSION='3.7.0';
+/* Hyrja: lë animacionin e logos të përfundojë (min. ~1.6 s), pastaj dalje e butë */
+const SPLASH_MIN=1600;
+let _splashDone=false;
 function hideSplash(){
+  if(_splashDone)return;
+  const wait=Math.max(0,SPLASH_MIN-(global.performance&&performance.now?performance.now():SPLASH_MIN));
+  if(wait>0){setTimeout(hideSplash,wait);return}
+  _splashDone=true;
   const s=document.getElementById('splash');const a=document.getElementById('app');
+  if(a){a.style.display='';a.classList.add('app-enter');setTimeout(function(){a.classList.remove('app-enter')},900)}
   if(s)s.classList.add('hide');
-  if(a)a.style.display='';
-  setTimeout(function(){if(s)s.remove()},600);
+  setTimeout(function(){if(s)s.remove()},900);
 }
 function setVersion(){const e=document.getElementById('appVersion');if(e)e.textContent=APP_VERSION}
 function handleSWMessages(){
@@ -29,5 +36,5 @@ async function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
 else start();
-setTimeout(function(){const s=document.getElementById('splash');if(s&&!s.classList.contains('hide'))hideSplash()},6000);
+setTimeout(function(){if(!_splashDone)hideSplash()},6000);
 })(window);
