@@ -128,7 +128,7 @@ function humanIn(ms){
   if(m<1)return 'pas pak sekondash';
   if(m<60)return 'pas '+m+' minut'+(m===1?'e':'ash');
   const h=Math.floor(m/60),r=m%60;
-  return 'pas '+h+' or'+(h===1?'e':'ësh')+(r?' e '+r+' min':'');
+  return 'pas '+h+' or'+(h===1?'ë':'ësh')+(r?' e '+r+' min':'');
 }
 const PI={
   Fajr:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.5 5.5 4 4M20 20l-1.5-1.5M5.5 18.5 4 20M20 4l-1.5 1.5"/></svg>',
@@ -165,6 +165,8 @@ function renderQuickPrayerList(){
   }).join('');
 }
 function renderFullPrayerList(){
+  // v3.5: studio e re e kohëve (prayer-studio.js) e vizaton listën dhe unazën
+  if(global.XR_Studio){global.XR_Studio.render();return}
   const host=$('#prayerList');if(!host)return;
   const rec=state.viewRec||state.today;if(!rec)return;
   const isToday=!state.viewRec;

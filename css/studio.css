@@ -1,0 +1,150 @@
+/* studio.css — v3.5: studio e kohëve të namazit, shiriti i ditës dhe paraqitja për desktop */
+
+/* ================= STUDIO ================= */
+.studio-card{container-type:inline-size}
+.prayer-studio{display:grid;grid-template-columns:1fr;gap:1.1rem}
+#sunArc,#currentPrayerCard{display:none !important}
+.studio-dial{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.dd-host,.dd-svg{position:absolute;inset:0;width:100%;height:100%}
+.dd-svg{overflow:visible}
+.dd-core{fill:url(#ddCore);stroke:rgba(255,255,255,.06);stroke-width:1}
+.dd-track{fill:none;stroke:rgba(255,255,255,.05);stroke-width:20}
+.dd-seg{fill:none;stroke-width:20;stroke-linecap:butt;transition:opacity .3s ease}
+.dd-seg.is-muted{opacity:.35}
+.dd-start{stroke:rgba(7,10,22,.9);stroke-width:2.2}
+.dd-tick{stroke:rgba(233,237,247,.22);stroke-width:1.2}
+.dd-tick.is-major{stroke:rgba(233,237,247,.5);stroke-width:1.6}
+.dd-hour{font:600 10.5px Inter,system-ui,sans-serif;fill:rgba(233,237,247,.42);text-anchor:middle;letter-spacing:.04em}
+.dd-daylight{fill:none;stroke:rgba(255,214,140,.32);stroke-width:2;stroke-dasharray:1 4;stroke-linecap:round}
+.dd-hz{fill:rgba(255,214,140,.65)}
+.dd-hand{stroke:rgba(255,255,255,.35);stroke-width:1.4;stroke-dasharray:2 3}
+.dd-glow{opacity:.55}
+.dd-glow.is-sun{fill:rgba(255,206,110,.35)}
+.dd-glow.is-moon{fill:rgba(170,184,255,.25)}
+.dd-now{stroke:#0B1020;stroke-width:3}
+.dd-now.is-sun{fill:#FFE29A}
+.dd-now.is-moon{fill:#DDE3FF}
+@media (prefers-reduced-motion:no-preference){.dd-glow{animation:ddPulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes ddPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.25);opacity:.22}}
+
+.dial-center{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;gap:.15rem}
+.dc-kicker{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand,#D6C7A1)}
+.dc-cd,.dc-name{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:clamp(1.9rem,9cqi,2.5rem);letter-spacing:-.02em;line-height:1.05;color:var(--ink,#E9EDF7)}
+.dc-name{font-size:clamp(1.5rem,7cqi,2rem)}
+.dc-sub{font-size:.78rem;color:var(--ink-dim,#9aa3b8)}
+
+/* Lista e hapësirave */
+.ps-list{display:flex;flex-direction:column;gap:.4rem}
+.ps-row{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;padding:.78rem .9rem .78rem .8rem;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);overflow:hidden;transition:background .25s ease,border-color .25s ease,opacity .25s ease}
+.ps-dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.ps-main{min-width:0}
+.ps-line1{display:flex;align-items:center;gap:.5rem}
+.ps-name{font-weight:700;font-size:1rem;color:var(--ink)}
+.ps-line2{display:flex;flex-wrap:wrap;gap:.15rem .6rem;margin-top:.15rem;font-size:.72rem;color:var(--ink-dim)}
+.ps-range{font-variant-numeric:tabular-nums}
+.ps-ik{color:var(--sand)}
+.ps-right{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem}
+.ps-time{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.01em;color:var(--ink)}
+.ps-meta{font-size:.7rem;color:var(--ink-dim);white-space:nowrap}
+.ps-delta{font-variant-numeric:tabular-nums;opacity:.85}
+.ps-chip{white-space:nowrap;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.18rem .5rem;border-radius:999px;color:var(--sand);border:1px solid color-mix(in srgb,var(--sand) 45%,transparent)}
+.ps-chip.is-now{color:#1B1402;background:linear-gradient(135deg,#E6CF96,#BFA46F);border-color:transparent}
+.ps-row.is-past{opacity:.55}
+.ps-row.is-past .ps-time{font-weight:700}
+.ps-row.is-muted .ps-name,.ps-row.is-muted .ps-time{color:var(--ink-dim)}
+.ps-row.is-current{background:linear-gradient(135deg,rgba(31,59,44,.75),rgba(14,20,48,.7));border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 12px 30px -18px rgba(0,0,0,.7)}
+.ps-row.is-current .ps-time{color:#EBD7A4}
+.ps-row.is-next{border-color:color-mix(in srgb,var(--sand) 30%,transparent)}
+.ps-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.ps-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,var(--c),#E6CF96);border-radius:0 3px 3px 0}
+
+/* Të dhënat e ditës/natës */
+.day-insights{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.day-insights:empty{display:none}
+.ins-item{display:flex;flex-direction:column;gap:.2rem;padding:.75rem .85rem;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.ins-item span{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.ins-item b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:1.1rem;color:var(--ink)}
+.prayer-studio.is-other-day .dd-glow,.prayer-studio.is-other-day .dd-now,.prayer-studio.is-other-day .dd-hand{display:none}
+
+.tl-labels span{position:absolute;top:0}
+/* Desktop / tablet: paneli — unaza + të dhënat lart, kohët në dy kolona poshtë */
+@container (min-width:600px){
+  .prayer-studio{grid-template-columns:minmax(260px,330px) 1fr;grid-template-areas:"dial ins" "list list";align-items:center;column-gap:1.8rem;row-gap:1.4rem}
+  .studio-dial{grid-area:dial;width:100%;max-width:330px}
+  .day-insights{grid-area:ins;grid-template-columns:1fr 1fr;gap:.6rem}
+  .ins-item{padding:1rem 1.05rem}
+  .ins-item b{font-size:1.35rem}
+  .studio-side{grid-area:list}
+  .ps-list{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+}
+@container (min-width:860px){.ps-list{grid-template-columns:repeat(3,1fr)}}
+@container (max-width:599px){.day-insights{margin-top:.2rem}}
+
+/* Tema e çelët */
+html.theme-light .dd-core{stroke:rgba(0,0,0,.06)}
+html.theme-light .dd-track{stroke:rgba(0,0,0,.05)}
+html.theme-light .dd-tick{stroke:rgba(27,31,43,.22)}
+html.theme-light .dd-tick.is-major{stroke:rgba(27,31,43,.45)}
+html.theme-light .dd-hour{fill:rgba(27,31,43,.5)}
+html.theme-light .dd-start{stroke:#FBF7EE}
+html.theme-light .dd-now{stroke:#FBF7EE}
+html.theme-light .dd-now.is-sun{fill:#F2B84B}
+html.theme-light .dd-now.is-moon{fill:#5866B8}
+html.theme-light .dd-daylight{stroke:rgba(180,120,30,.45)}
+html.theme-light .dd-hz{fill:rgba(180,120,30,.75)}
+html.theme-light .dd-hand{stroke:rgba(27,31,43,.3)}
+html.theme-light .ps-row,html.theme-light .ins-item{background:rgba(255,255,255,.72);border-color:rgba(30,25,10,.07)}
+html.theme-light .ps-row.is-current{--ink:#E9EDF7;--ink-dim:#a3abc0;--sand:#D6C7A1;background:linear-gradient(135deg,#1F3B2C,#0E1430)}
+html.theme-light .ps-bar{background:rgba(255,255,255,.12)}
+
+/* ================= SHIRITI I DITËS (Kreu) ================= */
+.day-timeline{padding:.2rem .3rem .55rem}
+.day-timeline:empty{display:none}
+.tl-track{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.05)}
+.tl-seg{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.tl-seg.is-muted{opacity:.3}
+.tl-now{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(7,10,22,.9),0 0 14px rgba(255,226,154,.8)}
+.tl-labels{position:relative;height:1rem;margin-top:.4rem;font-size:.62rem;font-weight:600;letter-spacing:.06em;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+html.theme-light .tl-track{background:rgba(0,0,0,.06)}
+html.theme-light .tl-now{background:#1B1F2B;box-shadow:0 0 0 3px #FBF7EE}
+
+/* ================= DESKTOP ================= */
+@media (min-width:1024px){
+  /* Navigimi lart, si në një faqe interneti, në vend të shiritit të poshtëm */
+  #bottomNav{top:0;bottom:auto !important;left:var(--side-w) !important;right:0;height:var(--hdr-h);display:flex;align-items:center;justify-content:flex-end;padding:0 2.5rem;pointer-events:none;background:none}
+  #bottomNav>div.nav-wrap{width:auto !important;pointer-events:auto}
+  #bottomNav .nav-shell{display:flex !important;gap:2px;padding:4px !important;border-radius:999px !important;background:rgba(14,19,38,.72) !important;border:1px solid rgba(255,255,255,.08) !important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px -18px rgba(0,0,0,.8) !important}
+  #bottomNav .nav-btn{flex-direction:row !important;gap:.45rem;padding:.48rem .95rem !important;border-radius:999px;min-width:0}
+  #bottomNav .nav-btn .nav-icon{width:17px;height:17px}
+  #bottomNav .nav-btn .nav-icon svg{width:17px;height:17px}
+  #bottomNav .nav-btn .nav-label{font-size:.8rem !important;font-weight:600;margin:0 !important;letter-spacing:0}
+  #bottomNav .nav-btn.is-active{background:rgba(214,199,161,.14)}
+  #bottomNav .nav-btn:hover:not(.is-active){background:rgba(255,255,255,.05)}
+  #bottomNav .nav-btn::before,#bottomNav .nav-glider,#bottomNav .nav-pill{display:none !important}
+  html.theme-light #bottomNav .nav-shell{background:rgba(255,253,248,.85) !important;border-color:rgba(0,0,0,.07) !important}
+  html.theme-light #bottomNav .nav-btn.is-active{background:rgba(154,120,56,.14)}
+  .topbar .tb-rule{display:none}
+  .topbar .tb-word{letter-spacing:.3em;font-size:.72rem}
+  main.max-w-2xl{padding-bottom:4rem !important}
+  .live-pill{display:none}
+  /* Kursori dhe hover-at si në desktop */
+  .ps-row:hover,.menu-item:hover,.surah-item:hover{background:rgba(255,255,255,.055)}
+  html.theme-light .ps-row:hover{background:#fff}
+  .glass-card{scroll-margin-top:calc(var(--hdr-h) + 12px)}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-thumb{background:rgba(214,199,161,.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+  ::-webkit-scrollbar-track{background:transparent}
+}
+@media (min-width:1024px) and (max-width:1279px){.topbar .tb-word{display:none}}
+@media (min-width:1280px){
+  main.max-w-2xl{max-width:54rem !important}
+  .topbar{max-width:54rem}
+}
+@media (min-width:1600px){
+  main.max-w-2xl{max-width:60rem !important}
+  .topbar{max-width:60rem}
+}
+@media (min-width:1024px){
+  html.theme-light .app-header .tb-word{color:#2B2414;text-shadow:none}
+  html.theme-light .app-header{background:linear-gradient(180deg,rgba(244,238,221,.92),rgba(244,238,221,0))}
+}
