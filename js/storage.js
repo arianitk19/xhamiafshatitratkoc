@@ -12,7 +12,7 @@ const DEFAULTS=Object.freeze({
   notif:{prayers:{Fajr:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true},before:10,atTime:true},
   push:{active:false},
   // Pamja: sfondi me foton e xhamise
-  background:'front',      // 'front' | 'aerial' | 'dynamic' | 'classic'
+  background:'classic',    // 'classic' (e gjelbër, pa foto) | 'front' | 'aerial' | 'dynamic'
   bgMotion:true,           // levizja e lehte e sfondit
   // Ikameti (minuta pas ezanit) — opsional, i fikur si parazgjedhje
   ikamet:{enabled:false,Fajr:20,Dhuhr:10,Asr:10,Maghrib:5,Isha:10},

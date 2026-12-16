@@ -64,7 +64,7 @@ async function renderMonth(){
       const fri=d.getDay()===5;
       return '<tr class="'+(r.date===today?'is-today':'')+(fri?' is-fri':'')+'"'+(r.date===today?' id="monthToday"':'')+'><td><b>'+d.getDate()+'</b> <span>'+WDS[d.getDay()]+'</span><small>'+(r.hijri?r.hijri.day:'')+'</small></td>'+head.map(function(k){return '<td>'+(r.times[k]||'—')+'</td>'}).join('')+'</tr>';
     }).join('')+'</tbody></table></div>';
-  const src=$('#monthSrc');if(src){const s=P().SOURCES[P().getSource()];src.textContent='Burimi: '+(s?s.label:'BIK')+' · Ratkoc'+(ik.enabled?' · ikameti shfaqet në listën ditore':'')}
+  const src=$('#monthSrc');if(src){const s=P().SOURCES[P().getSource()];src.textContent='Burimi: '+(s?s.label:'BIK')}
   const t=$('#monthToday');
   if(t&&t.parentElement){const wrap=host.querySelector('.month-table-wrap');if(wrap)wrap.scrollTop=Math.max(0,t.offsetTop-wrap.clientHeight/2)}
 }

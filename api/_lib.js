@@ -9,7 +9,8 @@
 const crypto = require('crypto');
 
 const TZ = 'Europe/Belgrade';
-const BIK_URL = 'https://raw.githubusercontent.com/drilonjaha/kohet-e-namazit-kosove-json/main/kosovo-prayer-times.min.json';
+/* Takvimi zyrtar i BIK ruhet në projekt (data/bik-YYYY.json), njëjtë si në aplikacion */
+const BIK = { 2026: require('../data/bik-2026.json') };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const LABELS = { Fajr:'Sabahu', Sunrise:'Lindja', Dhuhr:'Dreka', Asr:'Ikindia', Maghrib:'Akshami', Isha:'Jacia' };
 const GEN = { Fajr:'sabahut', Sunrise:'lindjes së diellit', Dhuhr:'drekës', Asr:'ikindisë', Maghrib:'akshamit', Isha:'jacisë' };
@@ -51,22 +52,31 @@ function localNow(d){
 }
 
 /* ---------- Kohët e namazit (njëjtë si në aplikacion) ---------- */
-let _bik = null, _bikAt = 0;
-async function bikData(){
-  if (_bik && Date.now() - _bikAt < 12 * 3600 * 1000) return _bik;
-  const r = await fetch(BIK_URL);
-  if (!r.ok) throw new Error('BIK JSON ' + r.status);
-  _bik = await r.json(); _bikAt = Date.now();
-  return _bik;
+function bikYearFor(y){
+  const ys = Object.keys(BIK).map(Number);
+  if (ys.includes(y)) return y;
+  const older = ys.filter(x => x < y);
+  return older.length ? Math.max(...older) : Math.min(...ys);
+}
+/* Ndryshimi i orës (CET/CEST) për një datë, në minuta */
+function tzOffsetMin(y, m0, d){
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date(Date.UTC(y, m0, d, 12)));
+  const o = {}; parts.forEach(p => { o[p.type] = p.value; });
+  return (+o.hour) * 60 + (+o.minute) - 720;
 }
 function toMin(v){ const m = String(v || '').match(/^(\d{1,2})[:.](\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; }
 function hhmm(min){ const n = ((min % 1440) + 1440) % 1440; return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); }
-async function timesFor(m, d){
-  const data = await bikData();
+async function timesFor(m, d, y){
+  y = y || new Date().getFullYear();
+  const dy = bikYearFor(y);
+  const data = BIK[dy];
   const arr = data.prayer_times[MONTHS[m - 1]] || [];
-  const e = arr.find(x => x.day === d);
+  let e = arr.find(x => x.day === d);
+  if (!e && m === 2 && d === 29) e = arr.find(x => x.day === 28);
   if (!e) return null;
-  const t = { Sunrise: toMin(e.sunrise), Dhuhr: toMin(e.dhuhr), Asr: toMin(e.asr), Maghrib: toMin(e.maghrib), Isha: toMin(e.isha) };
+  // Vit pa takvim të vetin: e njëjta ditë, me korrigjimin e orës verore
+  const delta = dy === y ? 0 : tzOffsetMin(y, m - 1, d) - tzOffsetMin(dy, m - 1, e.day);
+  const t = { Sunrise: toMin(e.sunrise) + delta, Dhuhr: toMin(e.dhuhr) + delta, Asr: toMin(e.asr) + delta, Maghrib: toMin(e.maghrib) + delta, Isha: toMin(e.isha) + delta };
   t.Fajr = t.Sunrise - 40; // rregulli i xhamisë: Sabahu = Lindja − 40 min (si në aplikacion)
   return t;
 }

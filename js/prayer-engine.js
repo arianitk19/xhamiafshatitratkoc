@@ -1,7 +1,7 @@
 /* prayer-engine.js — BIK Kosovo primary + Aladhan/Diyanet fallback
  *
  * BIK source strategy:
- *  1. Fetch official JSON from drilonjaha/kohet-e-namazit-kosove-json on first load
+ *  1. Load the official BIK takvim from data/bik-YYYY.json (stored inside the app)
  *     (cached forever — same data every year per BIK methodology).
  *  2. If GitHub unreachable: compute locally with BIK parameters
  *     (Fajr 18 deg, Isha 17 deg, Hanafi school, +6 min Temkin, Decan reference).
@@ -20,12 +20,15 @@ const SOURCES={
   aladhan:{label:'Aladhan',method:3,school:0,timezone:'Europe/Belgrade'},
   diyanet:{label:'Diyanet',method:13,school:0,timezone:'Europe/Belgrade'}
 };
-const BIK_JSON_URL='https://raw.githubusercontent.com/drilonjaha/kohet-e-namazit-kosove-json/main/kosovo-prayer-times.min.json';
+/* Takvimi zyrtar i BIK ruhet brenda aplikacionit: data/bik-YYYY.json.
+ * Kur del takvimi i një viti të ri, shtohet skedari dhe viti në BIK_YEARS. */
+const BIK_YEARS=[2026];
+function bikUrl(y){return 'data/bik-'+y+'.json'}
 const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const HIJRI_MONTHS_SQ=['Muharrem','Safer','Rebiul-Evvel','Rebiul-Ahir','Xhumadel-Ula','Xhumadel-Ahire','Rexheb','Shaban','Ramazan','Sheval','Dhul-Kade','Dhul-Hixhe'];
 
 let currentSource='bik';
-let bikDataCache=null;
+const bikCache={};
 
 function setSource(s){if(SOURCES[s])currentSource=s}
 function getSource(){return currentSource}
@@ -137,25 +140,45 @@ function gregorianToHijri(date){
 function formatHijriSq(h){if(!h)return'';return h.day+' '+HIJRI_MONTHS_SQ[h.month-1]+' '+h.year+' h.'}
 
 /* ---------- BIK: fetch from GitHub JSON ---------- */
-async function loadBIKData(){
-  if(bikDataCache)return bikDataCache;
-  // Try cached in IndexedDB first
-  const stored=await global.XR_Storage.getMeta('bikData');
-  if(stored&&stored.prayer_times){bikDataCache=stored;return stored}
-  if(!navigator.onLine)return null;
+function bikYearFor(y){
+  if(BIK_YEARS.indexOf(y)>=0)return y;
+  const older=BIK_YEARS.filter(function(x){return x<y});
+  return older.length?Math.max.apply(null,older):Math.min.apply(null,BIK_YEARS);
+}
+async function loadBIKData(year){
+  const y=bikYearFor(year||new Date().getFullYear());
+  if(bikCache[y])return bikCache[y];
+  const key='bik-'+y;
+  try{const stored=await global.XR_Storage.getMeta(key);if(stored&&stored.prayer_times){bikCache[y]=stored;return stored}}catch(e){}
   try{
     const ctrl=new AbortController();
     const tm=setTimeout(function(){ctrl.abort()},10000);
-    const res=await fetch(BIK_JSON_URL,{signal:ctrl.signal,cache:'force-cache'});
+    const res=await fetch(bikUrl(y),{signal:ctrl.signal});
     clearTimeout(tm);
     if(!res.ok)return null;
     const data=await res.json();
     if(!data||!data.prayer_times)return null;
-    bikDataCache=data;
-    try{await global.XR_Storage.setMeta('bikData',data)}catch(e){}
-    try{await global.XR_Storage.setPrefs({bikDataVersion:data.metadata&&data.metadata.year?data.metadata.year:'unknown'})}catch(e){}
+    bikCache[y]=data;
+    try{await global.XR_Storage.setMeta(key,data)}catch(e){}
+    try{await global.XR_Storage.setPrefs({bikDataVersion:y})}catch(e){}
     return data;
   }catch(e){return null}
+}
+
+/* Ndryshimi i orës (CET/CEST) në Kosovë për një datë, në minuta */
+function tzOffsetMin(y,m,d){
+  try{
+    const dt=new Date(Date.UTC(y,m,d,12,0));
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Belgrade',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(dt);
+    const h=+parts.find(function(p){return p.type==='hour'}).value,mi=+parts.find(function(p){return p.type==='minute'}).value;
+    return (h*60+mi)-12*60;
+  }catch(e){return 60}
+}
+function shiftHHMM(v,delta){
+  if(!v||!delta)return v;
+  const m=String(v).match(/^(\d{1,2})[:.](\d{2})/);if(!m)return v;
+  const t=((parseInt(m[1],10)*60+parseInt(m[2],10)+delta)%1440+1440)%1440;
+  return pad2(Math.floor(t/60))+':'+pad2(t%60);
 }
 
 function bikLookup(data,date){
@@ -163,17 +186,23 @@ function bikLookup(data,date){
   const monthName=MONTH_EN[date.getMonth()];
   const arr=data.prayer_times[monthName];
   if(!arr)return null;
-  const day=date.getDate();
-  const entry=arr.find(function(d){return d.day===day});
+  let day=date.getDate();
+  const dataYear=data.metadata&&data.metadata.year?+data.metadata.year:date.getFullYear();
+  let entry=arr.find(function(d){return d.day===day});
+  if(!entry&&day===29&&date.getMonth()===1)entry=arr.find(function(d){return d.day===28});
   if(!entry)return null;
+  // Për një vit pa takvim të vetin: përdor të njëjtën ditë dhe korrigjo ndryshimin e orës verore.
+  const delta=dataYear===date.getFullYear()?0:tzOffsetMin(date.getFullYear(),date.getMonth(),date.getDate())-tzOffsetMin(dataYear,date.getMonth(),Math.min(day,entry.day));
+  const f=function(v){return v==null?null:shiftHHMM(String(v).replace('.',':'),delta)};
   return{
-    Imsak:entry.imsak?String(entry.imsak).replace('.',':'):null,
-    Fajr:String(entry.fajr).replace('.',':'),
-    Sunrise:String(entry.sunrise).replace('.',':'),
-    Dhuhr:String(entry.dhuhr).replace('.',':'),
-    Asr:String(entry.asr).replace('.',':'),
-    Maghrib:String(entry.maghrib).replace('.',':'),
-    Isha:String(entry.isha).replace('.',':')
+    Imsak:entry.imsak?f(entry.imsak):null,
+    Fajr:f(entry.fajr),
+    Sunrise:f(entry.sunrise),
+    Dhuhr:f(entry.dhuhr),
+    Asr:f(entry.asr),
+    Maghrib:f(entry.maghrib),
+    Isha:f(entry.isha),
+    _exactYear:dataYear===date.getFullYear()
   };
 }
 
@@ -263,11 +292,11 @@ async function getForDate(date,opts){
   let verified=false;
 
   if(source==='bik'){
-    const data=await loadBIKData();
+    const data=await loadBIKData(date.getFullYear());
     if(data){
       times=bikLookup(data,date);
       if(times){
-        verified=true;
+        verified=times._exactYear;delete times._exactYear;
         times=applyCityOffset(times,prefs.location.cityOffset||0);
       }
     }
@@ -389,5 +418,5 @@ async function getOfficialEvents(){
   return out;
 }
 
-global.XR_Prayer={PRAYER_LABELS:LABELS,SOURCES:SOURCES,ORDER:ORDER,PRAYER_ORDER:PRAYER_ORDER,setSource:setSource,getSource:getSource,getForDate:getForDate,getMonth:getMonth,hhmmToMin:hhmmToMin,minToHHMM:minToHHMM,LABELS:LABELS,getToday:getToday,nextPrayer:nextPrayer,currentPrayer:currentPrayer,currentAndNext:currentAndNext,formatTime:formatTime,formatCountdown:formatCountdown,parseTimeToDate:parseTimeToDate,gregorianToHijri:gregorianToHijri,formatHijriSq:formatHijriSq,ymd:ymd,preloadBIKData:preloadBIKData,getOfficialEvents:getOfficialEvents,BIK_JSON_URL:BIK_JSON_URL};
+global.XR_Prayer={PRAYER_LABELS:LABELS,SOURCES:SOURCES,ORDER:ORDER,PRAYER_ORDER:PRAYER_ORDER,setSource:setSource,getSource:getSource,getForDate:getForDate,getMonth:getMonth,hhmmToMin:hhmmToMin,minToHHMM:minToHHMM,LABELS:LABELS,getToday:getToday,nextPrayer:nextPrayer,currentPrayer:currentPrayer,currentAndNext:currentAndNext,formatTime:formatTime,formatCountdown:formatCountdown,parseTimeToDate:parseTimeToDate,gregorianToHijri:gregorianToHijri,formatHijriSq:formatHijriSq,ymd:ymd,preloadBIKData:preloadBIKData,getOfficialEvents:getOfficialEvents,BIK_YEARS:BIK_YEARS};
 })(window);

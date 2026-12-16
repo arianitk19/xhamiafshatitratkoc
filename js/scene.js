@@ -62,7 +62,9 @@ function setPhoto(key,instant){
 function apply(){
   if(!SC.el)return;
   const p=prefs();
-  SC.mode=p.background||'front';
+  // v3.6: sfondi parazgjedhur është e gjelbra pa foto — kalim i njëhershëm edhe për përdoruesit ekzistues
+  if(!p.bgV36){p.background='classic';p.bgV36=true;try{global.XR_Storage.setPrefs({background:'classic',bgV36:true}).catch(function(){})}catch(e){}}
+  SC.mode=p.background||'classic';
   SC.motion=p.bgMotion!==false&&!reduced();
   const html=document.documentElement;
   html.classList.toggle('bg-classic',SC.mode==='classic');

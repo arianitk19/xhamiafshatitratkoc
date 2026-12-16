@@ -141,6 +141,8 @@ const PI={
 
 /* Ikameti: minuta pas ezanit (nese eshte aktivizuar ne cilesime) */
 function ikametFor(k,timeStr){
+  return null; // v3.6: ikameti nuk shfaqet më
+
   const ik=state.prefs&&state.prefs.ikamet;
   if(!ik||!ik.enabled||ik[k]==null||ik[k]==='')return null;
   const m=global.XR_Prayer.hhmmToMin(timeStr);if(m==null)return null;
@@ -161,7 +163,7 @@ function renderQuickPrayerList(){
     const nx=state.nextPrayerKey===k&&!(state.nextPrayerDate&&state.nextPrayerDate.getDate()!==new Date().getDate());
     const ik=ikametFor(k,t);
     const cls=cur?'is-current':(nx?'is-next':(isPast(k,state.today)?'is-past':''));
-    return '<div class="quick-prayer-item '+cls+'" data-k="'+k+'"><div class="qp-name"><span class="qp-ic">'+(PI[k]||'')+'</span>'+L[k]+'</div><div class="qp-time">'+t+'</div>'+(ik?'<div class="qp-ik">Ikameti '+ik+'</div>':'')+(cur?'<span class="qp-tag">Tani</span>':(nx?'<span class="qp-tag is-next">Pastaj</span>':''))+'</div>';
+    return '<div class="quick-prayer-item '+cls+'" data-k="'+k+'"><div class="qp-name"><span class="qp-ic">'+(PI[k]||'')+'</span>'+L[k]+'</div><div class="qp-time">'+t+'</div>'+'</div>';
   }).join('');
 }
 function renderFullPrayerList(){
@@ -275,7 +277,7 @@ function renderSettings(){
   $$('button.src-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-source')===state.prefs.prayerSource)});
   $$('button.theme-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-theme')===state.prefs.theme)});
   applyTheme(state.prefs.theme);
-  $$('button.bg-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-bg')===(state.prefs.background||'front'))});
+  $$('button.bg-btn').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-bg')===(state.prefs.background||'classic'))});
   sc('#setBgMotion',state.prefs.bgMotion!==false);
   const ik=state.prefs.ikamet||{};
   sc('#setIkametEnabled',ik.enabled);
@@ -300,7 +302,7 @@ function applyTheme(pref){
   h.classList.toggle('theme-auto',pref==='auto');
   if(!_schemeMQ){try{_schemeMQ=global.matchMedia('(prefers-color-scheme: light)');_schemeMQ.addEventListener('change',function(){if(state.prefs&&state.prefs.theme==='auto')applyTheme('auto')})}catch(e){}}
   const m=document.querySelector('meta[name="theme-color"]');
-  if(m)m.setAttribute('content',t==='light'?'#F4EEDD':(t==='soft'?'#0F1530':'#0B1020'));
+  if(m)m.setAttribute('content',t==='light'?'#F4EEDD':(t==='soft'?'#1D4A3E':'#183F35'));
 }
 
 function wireSettings(){

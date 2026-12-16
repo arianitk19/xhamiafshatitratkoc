@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B1020" />
+  <meta name="theme-color" content="#183F35" />
   <meta name="color-scheme" content="dark light" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Xhamia Ratkoc" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="application-name" content="Xhamia Ratkoc" />
-  <meta name="description" content="Aplikacioni zyrtar i Xhamisë së Fshatit Ratkoc — Rahovec, Kosovë. Kohët e namazit sipas BIK, Kurani me audio, kibla, tesbih, dhikri dhe kalendari islam." />
+  <meta name="description" content="Aplikacioni zyrtar i Xhamisë së Fshatit Ratkoc. Kohët e namazit sipas BIK, Kurani me audio, kibla, tesbih, dhikri dhe kalendari islam." />
   <meta property="og:title" content="Xhamia e Fshatit Ratkoc" />
   <meta property="og:description" content="Kohët e namazit, Kurani, kibla, tesbihu dhe kalendari islam — për komunitetin e Ratkocit." />
   <meta property="og:image" content="assets/bg/xhamia-front.jpg" />
@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="css/premium.css" />
   <link rel="stylesheet" href="css/apple.css" />
   <link rel="stylesheet" href="css/studio.css" />
+  <link rel="stylesheet" href="css/brand.css" />
   <style>
     /* Inline utilities so we don't need Tailwind CDN (works fully offline) */
     .min-h-screen{min-height:100vh}
@@ -67,8 +68,8 @@
     .uppercase{text-transform:uppercase}.tracking-wide{letter-spacing:.06em}.tracking-widest{letter-spacing:.18em}
     .leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}
     .text-center{text-align:center}.text-right{text-align:right}.text-left{text-align:left}
-    .text-sand{color:#D6C7A1}.text-gold{color:#BFA46F}.text-ink{color:#E9EDF7}.text-ink-dim{color:#9aa3b8}
-    .bg-midnight{background-color:#0B1020}.bg-emerald{background-color:#1F3B2C}
+    .text-sand{color:#D6C7A1}.text-gold{color:#BFA46F}.text-ink{color:#F4EFE4}.text-ink-dim{color:#A8B7AF}
+    .bg-midnight{background-color:#183F35}.bg-emerald{background-color:#1F4C3F}
     .rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
     .overflow-hidden{overflow:hidden}.relative{position:relative}.absolute{position:absolute}.fixed{position:fixed}.sticky{position:sticky}
     .top-0{top:0}.top-4{top:1rem}.right-4{right:1rem}.bottom-0{bottom:0}.bottom-6{bottom:1.5rem}.bottom-24{bottom:6rem}.left-4{left:1rem}.left-3{left:.75rem}.right-3{right:.75rem}.inset-x-0{left:0;right:0}.inset-0{top:0;right:0;bottom:0;left:0}.left-1\/2{left:50%}.top-1\/2{top:50%}
@@ -76,7 +77,7 @@
     .border{border-width:1px}.border-b{border-bottom-width:1px}.border-white\/5{border-color:rgba(255,255,255,.05)}.border-white\/10{border-color:rgba(255,255,255,.1)}
     .tabular-nums{font-variant-numeric:tabular-nums}
     .backdrop-blur-xl{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-    .bg-midnight\/70{background-color:rgba(11,16,32,.7)}.bg-black\/90{background-color:rgba(0,0,0,.9)}.bg-white\/5{background-color:rgba(255,255,255,.05)}
+    .bg-midnight\/70{background-color:rgba(18,47,40,.7)}.bg-black\/90{background-color:rgba(0,0,0,.9)}.bg-white\/5{background-color:rgba(255,255,255,.05)}
     .opacity-0{opacity:0}
     .pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}
     .max-w-full{max-width:100%}.max-h-full{max-height:100%}
@@ -85,7 +86,7 @@
     .ring-1{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
     /* Hero card backgrounds */
     .hero-grad{background:radial-gradient(1200px 600px at 10% -10%,rgba(31,59,44,.55),transparent 60%),radial-gradient(900px 600px at 110% 10%,rgba(191,164,111,.15),transparent 60%),radial-gradient(800px 600px at 50% 120%,rgba(31,59,44,.35),transparent 60%);}
-    .next-card{background:linear-gradient(135deg,rgba(31,59,44,.7),rgba(14,20,48,.7));box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 8px 24px -10px rgba(0,0,0,.45)}
+    .next-card{background:linear-gradient(135deg,rgba(31,59,44,.7),rgba(24,63,53,.7));box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 8px 24px -10px rgba(0,0,0,.45)}
     .next-progress{background:linear-gradient(90deg,#BFA46F,#D6C7A1,#BFA46F);background-size:200% 100%;animation:shine 6s linear infinite}
     @keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
     .font-display{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
@@ -111,8 +112,12 @@
   <!-- Paneli anësor (vetëm në desktop) -->
   <aside id="sidePanel" class="side-panel" aria-hidden="true">
     <div class="sp-inner">
+      <div class="sp-brand">
+        <img src="assets/icons/logo-white.svg" alt="" class="sp-logo" />
+        <p class="brand-caps">Xhamia e Fshatit Ratkoc</p>
+        <span class="brand-rule"></span>
+      </div>
       <h2 class="hero-title sp-title">Xhamia e Fshatit <em>Ratkoc</em></h2>
-      <p class="sp-loc">Ratkoc · Rahovec · Kosovë</p>
       <div class="sp-clock-row">
         <div id="sideClock" class="hero-clock tabular-nums">--:--</div>
         <div class="sp-next"><span class="eyebrow eyebrow-gold">Namazi i radhës</span><b id="sideNext">—</b><span id="sideNextCd" class="tabular-nums">—</span></div>
@@ -123,13 +128,11 @@
 
   <div id="splash" class="fixed inset-0 z-100 flex flex-col items-center justify-center">
     <div class="splash-bg"></div>
-    <div class="splash-orb relative">
-      <div class="orb-ring"></div>
-      <img src="assets/icons/icon.svg" alt="Logo" class="w-24 h-24 rounded-3xl" style="box-shadow:0 0 0 1px rgba(191,164,111,.35),0 10px 30px -10px rgba(191,164,111,.35)" />
-    </div>
+    <div class="splash-frame" aria-hidden="true"></div>
+    <img src="assets/icons/logo-white.svg" alt="Logo" class="splash-logo" />
+    <h1 class="brand-caps splash-caps">Xhamia e Fshatit Ratkoc</h1>
+    <span class="brand-rule"></span>
     <p class="splash-bismillah font-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <h1 class="splash-title">Xhamia e Fshatit <em>Ratkoc</em></h1>
-    <p class="mt-3 text-sm splash-sub">Ratkoc · Rahovec · Kosovë</p>
     <div class="mt-10 w-40 h-1 rounded-full overflow-hidden bg-white/5">
       <div class="splash-bar h-1 next-progress"></div>
     </div>
@@ -140,7 +143,7 @@
     <header id="appHeader" class="app-header sticky top-0 z-40">
       <div class="topbar">
         <span class="tb-rule" aria-hidden="true"></span>
-        <p class="tb-word">Xhamia e Ratkocit</p>
+        <p class="tb-word"><img src="assets/icons/logo-white.svg" alt="" class="tb-logo" />Xhamia e Fshatit Ratkoc</p>
         <span class="tb-rule" aria-hidden="true"></span>
       </div>
     </header>
@@ -154,16 +157,16 @@
           <p class="hero-dates"><span id="dateGregorian">—</span><span id="dateHijri" class="hero-hijri">—</span></p>
         </div>
 
-        <div class="next-card-x glass-card">
-          <div class="nx-ring-wrap">
-            <svg viewBox="0 0 120 120" class="nx-ring"><circle cx="60" cy="60" r="52" class="nr-bg"/><circle id="nextRing" cx="60" cy="60" r="52" class="nr-fg" pathLength="100"/></svg>
-            <div class="nx-ring-in"><span id="nextPrayerIcon" class="nx-ic"></span><span id="nextCountdownBig" class="nx-cd tabular-nums">--:--</span><span class="nx-cd-l">mbetet</span></div>
+        <div class="next-card-x next-card-v2 glass-card">
+          <p class="nx2-kicker">Namazi i radhës</p>
+          <div class="nx2-row">
+            <p id="nextPrayerName" class="nx2-name">—</p>
+            <p id="nextPrayerTime" class="nx2-time tabular-nums">--:--</p>
           </div>
-          <div class="nx-main">
-            <p class="eyebrow eyebrow-gold">Namazi i radhës</p>
-            <p id="nextPrayerName" class="nx-name">—</p>
-            <p class="nx-time-row"><span id="nextPrayerTime" class="nx-time tabular-nums">--:--</span><span id="nextPrayerIkamet" class="nx-ik" style="display:none"></span></p>
-            <p id="nextPrayerCountdown" class="nx-sub tabular-nums">—</p>
+          <div class="nx2-rule" aria-hidden="true"></div>
+          <div class="nx2-foot">
+            <p id="nextPrayerCountdown" class="nx2-sub">—</p>
+            <p class="nx2-cd"><span>Mbetet</span><b id="nextCountdownBig" class="tabular-nums">--:--</b></p>
           </div>
           <div class="nx-bar"><div id="nextPrayerProgress" class="h-1.5 next-progress" style="width:0%"></div></div>
         </div>
@@ -203,7 +206,6 @@
               </div>
               <div class="flex flex-col items-end">
                 <span id="prayerSourceBadge" class="badge">BIK</span>
-                <span class="text-xs text-ink-dim mt-1">Ratkoc · Kosovë</span>
               </div>
             </div>
 
@@ -214,10 +216,7 @@
             </div>
 
             <div id="prayerStudio" class="prayer-studio mt-4">
-              <div class="studio-dial">
-                <div id="dayDialSvg" class="dd-host" aria-hidden="false"></div>
-                <div id="dialCenter" class="dial-center" aria-live="off"></div>
-              </div>
+              <div id="nowStrip" class="now-strip" aria-live="off"></div>
               <div class="studio-side">
                 <div id="prayerList" class="ps-list"></div>
               </div>
@@ -445,7 +444,6 @@
             <img src="assets/icons/icon.svg" alt="" class="more-logo" />
             <div>
               <p class="more-title">Xhamia e Fshatit Ratkoc</p>
-              <p class="more-sub">Ratkoc · Rahovec · Kosovë</p>
             </div>
           </div>
           <p class="menu-label">Xhamia</p>
@@ -457,12 +455,12 @@
           <p class="menu-label">Aplikacioni</p>
           <div class="menu-group glass-card">
             <button class="menu-item" data-goto="cilesimet" data-focus="notif" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="mi-txt"><b>Njoftimet për namaz</b><small><span id="moreNotifStatus">Joaktive</span></small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-            <button class="menu-item" data-goto="cilesimet" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="mi-txt"><b>Cilësimet</b><small>Sfondi, tema, recituesi, ikameti</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="menu-item" data-goto="cilesimet" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="mi-txt"><b>Cilësimet</b><small>Sfondi, tema, recituesi</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
             <button class="menu-item" id="btnMoreCalendar" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></span><span class="mi-txt"><b>Kohët në Kalendar</b><small>Apple / Google Calendar, me kujtesë</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
             <button class="menu-item" id="btnMoreInstall" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M9 12l3 3 3-3"/></svg></span><span class="mi-txt"><b>Instalo aplikacionin</b><small>Në ekranin kryesor të telefonit</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
             <button class="menu-item" id="btnMoreShare" type="button"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="mi-txt"><b>Ndaj aplikacionin</b><small>Dërgoja familjes dhe miqve</small></span><svg class="mi-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
-          <p class="more-foot">Bashkësia Islame e Kosovës · Xhamia e Fshatit Ratkoc<br/>Versioni <span class="app-ver">3.5.0</span></p>
+          <p class="more-foot">Bashkësia Islame e Kosovës · Xhamia e Fshatit Ratkoc<br/>Versioni <span class="app-ver">3.6.0</span></p>
         </div>
       </section>
 
@@ -530,12 +528,12 @@
           </div>
           <div class="glass-card p-5">
             <p class="text-xs uppercase tracking-widest text-ink-dim">Sfondi</p>
-            <p class="text-xs text-ink-dim mt-1">Zgjidh pamjen e xhamisë në sfond</p>
+            <p class="text-xs text-ink-dim mt-1">Parazgjedhja është ngjyra e xhamisë. Nëse dëshiron, vendos një foto të xhamisë në sfond.</p>
             <div class="bg-picker mt-3">
+              <button data-bg="classic" class="bg-btn" type="button"><span class="bg-thumb is-classic"></span><span>E gjelbër</span></button>
               <button data-bg="front" class="bg-btn" type="button"><span class="bg-thumb" style="background-image:url(assets/gallery/thumbs/xhamia-front.webp)"></span><span>Përpara</span></button>
               <button data-bg="aerial" class="bg-btn" type="button"><span class="bg-thumb" style="background-image:url(assets/gallery/thumbs/xhamia-aerial.webp)"></span><span>Nga lart</span></button>
               <button data-bg="dynamic" class="bg-btn" type="button"><span class="bg-thumb is-split"><i style="background-image:url(assets/gallery/thumbs/xhamia-front.webp)"></i><i style="background-image:url(assets/gallery/thumbs/xhamiaa1.webp)"></i></span><span>Ditë / Natë</span></button>
-              <button data-bg="classic" class="bg-btn" type="button"><span class="bg-thumb is-classic"></span><span>Klasik</span></button>
             </div>
             <label class="toggle-row mt-3">
               <div>
@@ -550,23 +548,7 @@
             <p class="text-xs text-ink-dim mt-1">Zgjidh zërin e recitimit për të gjitha suret</p>
             <select id="setReciterSel" class="settings-select mt-3" aria-label="Recituesi i Kuranit"></select>
           </div>
-          <div class="glass-card p-5">
-            <p class="text-xs uppercase tracking-widest text-ink-dim">Ikameti</p>
-            <label class="toggle-row mt-3">
-              <div>
-                <p class="text-sm font-semibold">Shfaq kohën e ikametit</p>
-                <p class="text-xs text-ink-dim">Sa minuta pas ezanit fillon namazi me xhemat</p>
-              </div>
-              <input type="checkbox" id="setIkametEnabled" class="toggle" />
-            </label>
-            <div id="ikametFields" class="ik-fields mt-3">
-              <label><span>Sabahu</span><input type="number" min="0" max="120" inputmode="numeric" data-ik="Fajr" /><em>min</em></label>
-              <label><span>Dreka</span><input type="number" min="0" max="120" inputmode="numeric" data-ik="Dhuhr" /><em>min</em></label>
-              <label><span>Ikindia</span><input type="number" min="0" max="120" inputmode="numeric" data-ik="Asr" /><em>min</em></label>
-              <label><span>Akshami</span><input type="number" min="0" max="120" inputmode="numeric" data-ik="Maghrib" /><em>min</em></label>
-              <label><span>Jacia</span><input type="number" min="0" max="120" inputmode="numeric" data-ik="Isha" /><em>min</em></label>
-            </div>
-          </div>
+          
           <div class="glass-card p-5">
             <p class="text-xs uppercase tracking-widest text-ink-dim">Burimi i kohëve të namazit</p>
             <div class="mt-3 grid grid-cols-3 gap-2">
@@ -596,13 +578,12 @@
               <span id="offlineIndicator" class="badge">—</span>
             </div>
             <button id="btnClearCache" class="danger-btn" type="button" style="margin-top:1rem;width:100%">Pastro kujtesën e aplikacionit</button>
-            <p class="text-xs text-ink-dim mt-3">Versioni: <span id="appVersion">3.5.0</span></p>
+            <p class="text-xs text-ink-dim mt-3">Versioni: <span id="appVersion">3.6.0</span></p>
           </div>
           <div class="glass-card p-5 text-center">
             <p class="font-arabic text-gold" style="font-size:1.35rem">جَزَاكُمُ اللَّهُ خَيْرًا</p>
             <p class="text-xs text-ink-dim mt-2">Me dashuri për komunitetin e Ratkocit</p>
             <p class="text-xs text-ink-dim mt-1">Bashkësia Islame e Kosovës · BIK</p>
-            <p class="text-xs text-ink-dim mt-3">Të dhënat e namazit: <a href="https://github.com/drilonjaha/kohet-e-namazit-kosove-json" target="_blank" rel="noopener" style="color:#BFA46F">drilonjaha/kohet-e-namazit-kosove-json</a></p>
           </div>
         </div>
       </section>
