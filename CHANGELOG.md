@@ -1,5 +1,19 @@
 # Ndryshimet
 
+## 3.5.0
+
+### Studio e kohëve të namazit
+- **Unaza 24-orëshe**, si fytyra "Solar" e Apple Watch. Çdo namaz ka hapësirën e vet kohore me ngjyrë dhe dielli ose hëna tregon orën e tanishme. Mesdita është lart, mesnata poshtë, dhe një vijë me pika shënon kohën kur dielli është mbi horizont.
+- **Qendra e gjallë:** namazi aktiv dhe sa mbetet, me sekonda. Gjatë sabahut numëron deri te lindja ("mbaron sabahu"). Nga lindja deri te dreka shkruan "Paradite".
+- **Lista e hapësirave:** "11:37 – 13:57" për çdo namaz, shiriti i progresit për namazin aktual, "pas 1 orë 37 min" / "para 5 orë", ikameti dhe **ndryshimi nga dita e djeshme** (+1 min).
+- **Dita dhe nata:** gjatësia e ditës, gjatësia e natës, gjysma e natës dhe e treta e fundit e natës (koha e tehexhudit).
+- **Shiriti i ditës** në Kreu: të gjitha kohët në një vijë, me pikën e orës së tanishme.
+
+### Desktop
+- Navigim lart, në formë kapsule, si në faqet e internetit. Shiriti i poshtëm i celularit nuk shfaqet më në desktop.
+- Studio në formë paneli: unaza dhe të dhënat e natës lart, kohët poshtë në dy kolona (në tre kolona në ekrane të gjera).
+- Përmbajtja përshtatet në ekranet 1280px dhe 1600px+. Shtova efekte hover, shirit lëvizës të hollë dhe titullin e errët në temën e çelët.
+
 ## 3.4.0
 
 ### Ndjesia e një aplikacioni iOS

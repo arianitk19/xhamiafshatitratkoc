@@ -2,7 +2,7 @@
  * Strategjia: kodi i aplikacionit (HTML/JS/CSS/JSON) merret GJITHMONË i freskët nga rrjeti
  * (network-first) dhe kesh-i përdoret vetëm kur s'ka internet — kështu nuk mbetet kurrë
  * version i vjetër, por app-i punon edhe offline. Fotot: stale-while-revalidate. */
-const APP_VERSION='3.4.0';
+const APP_VERSION='3.5.0';
 const STATIC_CACHE='xr-static-'+APP_VERSION;
 const RUNTIME_CACHE='xr-runtime-'+APP_VERSION;
 const PRAYER_CACHE='xr-prayer-'+APP_VERSION;
@@ -12,8 +12,8 @@ const QURAN_CACHE='xr-quran-'+APP_VERSION;   // teksti i sureve (alquran.cloud)
 const AUDIO_CACHE='xr-audio';                // recitimet (i pavarur nga versioni — nuk fshihet ne update)
 
 const PRECACHE=[
-  './','./index.html','./manifest.json','./css/fonts.css','./css/styles.css','./css/premium.css','./css/apple.css',
-  './js/app.js','./js/storage.js','./js/prayer-engine.js','./js/quran-data.js','./js/adhkar-data.js','./js/daily-content.js','./js/notifications.js','./js/quran-controller.js','./js/ibadet.js','./js/ui-controller.js','./js/scene.js','./js/prayer-plus.js','./js/apple-plus.js','./js/announcements.js','./js/sw-register.js',
+  './','./index.html','./manifest.json','./css/fonts.css','./css/styles.css','./css/premium.css','./css/apple.css','./css/studio.css',
+  './js/app.js','./js/storage.js','./js/prayer-engine.js','./js/quran-data.js','./js/adhkar-data.js','./js/daily-content.js','./js/notifications.js','./js/quran-controller.js','./js/ibadet.js','./js/ui-controller.js','./js/scene.js','./js/prayer-plus.js','./js/apple-plus.js','./js/prayer-studio.js','./js/announcements.js','./js/sw-register.js',
   './data/njoftime.json',
   './assets/fonts/amiri-arabic-400-normal.woff2','./assets/fonts/amiri-arabic-700-normal.woff2','./assets/fonts/amiri-latin-400-normal.woff2','./assets/fonts/amiri-latin-700-normal.woff2','./assets/fonts/cormorant-garamond-latin-600-italic.woff2','./assets/fonts/cormorant-garamond-latin-600-normal.woff2','./assets/fonts/cormorant-garamond-latin-700-italic.woff2','./assets/fonts/cormorant-garamond-latin-700-normal.woff2','./assets/fonts/inter-latin-400-normal.woff2','./assets/fonts/inter-latin-500-normal.woff2','./assets/fonts/inter-latin-600-normal.woff2','./assets/fonts/inter-latin-700-normal.woff2','./assets/fonts/inter-latin-800-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-500-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-600-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-700-normal.woff2','./assets/fonts/plus-jakarta-sans-latin-800-normal.woff2',
   './assets/icons/icon.svg','./assets/icons/maskable.svg','./assets/icons/icon-192.png','./assets/icons/badge-96.png','./assets/icons/apple-touch-icon.png',
