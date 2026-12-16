@@ -32,8 +32,8 @@ Fjalëkalimi `CRON_SECRET` është opsional. Edhe pa të, çdo njoftim dërgohet
 2. Te aplikacioni: **Më shumë → Njoftimet për namaz** → ndize çelësin → **Lejo**.
 3. Shtyp **Provo një njoftim tani**. Duhet të dalë mesazhi **"Njoftimi u dërgua nga serveri"** dhe njoftimi të vijë menjëherë. Provoje edhe me aplikacionin të mbyllur.
 
-Statusi te Cilësimet:
-- **"Aktive"**: njoftimet vijnë edhe me aplikacionin të mbyllur.
+Teksti nën çelësin "Më njofto për namazin":
+- **"Vijnë edhe kur aplikacioni është i mbyllur"**: gjithçka punon.
 - **"Vijnë kur aplikacioni është i hapur"**: serveri nuk është konfiguruar ende (shih hapat 1–2).
 
 ---
