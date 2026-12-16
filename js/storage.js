@@ -9,7 +9,7 @@ const DEFAULTS=Object.freeze({
   location:{name:'Ratkoc, Rahovec, Kosove',lat:42.40,lng:20.65,tz:'Europe/Belgrade',cityOffset:0},
   lastSync:null,installDismissed:false,bikDataVersion:null,
   // Njoftimet: cilat kohë dhe sa minuta para
-  notif:{prayers:{Fajr:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true},before:10,atTime:true},
+  notif:{prayers:{Fajr:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true},before:0,atTime:true},
   push:{active:false},
   // Pamja: sfondi me foton e xhamise
   background:'classic',    // 'classic' (e gjelbër, pa foto) | 'front' | 'aerial' | 'dynamic'

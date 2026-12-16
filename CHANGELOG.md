@@ -1,5 +1,14 @@
 # Ndryshimet
 
+## 3.8.0
+
+- **Hyrja:** ekrani i nisjes në iPhone/iPad dhe hyrja në aplikacion janë tani identike: logoja, emri "Xhamia e Fshatit Ratkoc" dhe vija e artë. Kur hapet nga ikona nuk kërcen asgjë, vetëm një kalim i butë te aplikacioni. Bismilja në arabisht u hoq nga hyrja.
+- **Ibadeti:** shiriti sipër mjeteve (Kibla, Tesbihu…) u zëvendësua me një titull të thjeshtë dhe lidhjen "‹ Ibadeti", si te Cilësimet.
+- **Faqja Namazi:** u hoq etiketa "BIK" pranë datës. Burimi shënohet ende poshtë.
+- **Njoftimet:**
+  - U hoq etiketa e statusit ("Aktive · lokale").
+  - U hoq "Kujtesa para kohës": njoftimi vjen vetëm kur hyn koha e namazit.
+
 ## 3.7.0
 
 - **Kremi është pamja kryesore** (si letër): kartat janë të bardha me fije ari, dhe logoja e teksti marrin të gjelbrën e xhamisë. Karta e namazit të radhës, namazi aktiv dhe shiriti "Tani" mbeten të gjelbra si theks.

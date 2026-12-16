@@ -269,7 +269,7 @@ function renderSettings(){
   const nb=$('#notifBadge');
   if(nb){nb.textContent=state.prefs.notificationsEnabled?(pushOn?'Aktive':'Aktive · lokale'):'Joaktive';nb.classList.toggle('is-verified',!!state.prefs.notificationsEnabled)}
   const nsl=$('#notifStatusLine');
-  if(nsl)nsl.textContent=state.prefs.notificationsEnabled?(pushOn?'Vijnë edhe kur aplikacioni është i mbyllur':'Vijnë kur aplikacioni është i hapur'):'Njoftim kur hyn koha dhe kujtesë para saj';
+  if(nsl)nsl.textContent=state.prefs.notificationsEnabled?(pushOn?'Vijnë edhe kur aplikacioni është i mbyllur':'Vijnë kur aplikacioni është i hapur'):'Njoftim kur hyn koha e namazit';
   const ms=$('#moreNotifStatus');if(ms)ms.textContent=state.prefs.notificationsEnabled?(pushOn?'Aktive · edhe me app të mbyllur':'Aktive'):'Joaktive — prek për t’i aktivizuar';
   try{const N=global.XR_Notifications;const ih=$('#iosHint');if(ih&&N&&N.isIOS()&&!N.isStandalone())ih.style.display=''}catch(e){}
   sc('#setAdhanEnabled',state.prefs.adhanEnabled);

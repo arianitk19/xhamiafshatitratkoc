@@ -28,7 +28,9 @@ function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in g
 
 async function opts(){
   const p=await global.XR_Storage.getPrefs();
-  return Object.assign({},global.XR_Storage.DEFAULTS.notif,p.notif||{});
+  const o=Object.assign({},global.XR_Storage.DEFAULTS.notif,p.notif||{});
+  o.before=0; // v3.8: vetëm njoftimi kur hyn koha (kujtesa para kohës u hoq)
+  return o;
 }
 
 /* Ezani: sekuencë e qetë tonesh me Web Audio */

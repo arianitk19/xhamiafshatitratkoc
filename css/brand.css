@@ -286,3 +286,10 @@ html.is-standalone .sp2-logo{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.sp2-logo,.sp2-caps,.sp2-rule,.sp2-bism,#app.app-enter{animation:none !important;opacity:1}}
 /* Koka: pa vijat anësore */
 .tb-rule{display:none !important}
+
+/* v3.8 — Ibadeti: titull i thjeshtë si te Cilësimet (pa shirit) */
+.ib-head{margin-bottom:.9rem}
+.ib-head .sub-back{margin-top:.2rem}
+/* v3.8 — Hyrja: në iPhone të instaluar, logoja dhe emri janë tashmë në ekranin e nisjes (identik) —
+   pa animacion hyrjeje, vetëm dalje e butë te aplikacioni */
+html.is-standalone .sp2-caps,html.is-standalone .sp2-rule{animation:none;opacity:1;transform:none}
