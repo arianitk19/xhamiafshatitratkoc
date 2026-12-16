@@ -8,6 +8,8 @@
 - **Njoftimet:**
   - U hoq etiketa e statusit ("Aktive · lokale").
   - U hoq "Kujtesa para kohës": njoftimi vjen vetëm kur hyn koha e namazit.
+  - Serveri krijon vetë çelësat e njoftimeve dhe i ruan në Redis, kështu që nuk duhet vendosur asnjë çelës me dorë.
+  - Ora që i dërgon njoftimet është tani një **GitHub Action** (`.github/workflows/njoftimet.yml`), falas dhe pa llogari të tjera. cron-job.org nuk nevojitet më.
 
 ## 3.7.0
 

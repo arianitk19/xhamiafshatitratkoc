@@ -17,14 +17,12 @@ Për të parë nëse është aktiv, hap `https://xhamiafshatitratkoc.vercel.app/
 Çelësat e njoftimeve (VAPID) nuk duhen vendosur me dorë. Serveri i krijon vetë herën e parë dhe i ruan në këtë bazë.
 Nëse dëshiron, mund të vendosësh `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` te Environment Variables, dhe atëherë përdoren ato.
 
-## 2. Ora që i dërgon njoftimet (falas)
-1. Krijo një llogari te **https://cron-job.org**.
-2. Zgjidh **Create cronjob** dhe plotëso:
-   - **URL:** `https://xhamiafshatitratkoc.vercel.app/api/cron`
-   - **Execution schedule:** **Every 1 minute**
-3. Ruaje. Te **History** çdo thirrje duhet të tregojë `200` dhe `"ok": true`.
-
-Fjalëkalimi `CRON_SECRET` është opsional. Edhe pa të, çdo njoftim dërgohet vetëm një herë, sado herë të thirret URL-ja.
+## 2. Ora që i dërgon njoftimet: GitHub Actions (automatike)
+Nuk duhet bërë asgjë. Skedari `.github/workflows/njoftimet.yml` e thërret serverin çdo minutë, pa asnjë llogari tjetër.
+Për repo publike është falas.
+- Kontroll: te GitHub → **Actions → "Njoftimet e namazit"** duhet të shohësh xhiro që nisin çdo orë dhe punojnë rreth 90 minuta.
+- Për ta nisur menjëherë: **Actions → Njoftimet e namazit → Run workflow**.
+- GitHub e ndal një workflow pas 60 ditësh pa aktivitet. Ky workflow e riaktivizon vetveten në çdo xhiro, dhe nëse prapë ndalet, GitHub dërgon email dhe mjafton **Enable workflow**.
 
 ## 3. Provo në telefon
 1. **iPhone:** hap faqen në Safari → **Share → Add to Home Screen**, pastaj hape aplikacionin **nga ikona** (iOS 16.4 ose më i ri).
