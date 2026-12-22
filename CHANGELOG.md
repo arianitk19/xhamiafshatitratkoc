@@ -11,9 +11,9 @@
   - Vjen një herë, ndërmjet 06:30 dhe 22:00, edhe kur aplikacioni është i mbyllur.
   - Ndizet ose fiket te Cilësimet → "Njoftimet e xhamisë".
 - **Zekati u hoq** nga aplikacioni.
-- **Hyrja e re, minimaliste (rreth 2.4 sekonda):**
-  - Logoja shfaqet butë në qendër, emri "Xhamia e Fshatit Ratkoc" vjen poshtë saj dhe vija e artë hapet nga mesi.
-  - Ekrani i nisjes në iPhone tani është vetëm sfondi krem, kështu që hyrja luhet e plotë edhe kur app-i hapet nga ikona.
+- **Hyrja: vetëm një, minimaliste (rreth 2.4 sekonda):**
+  - Në app-in e instaluar në iPhone, ekrani i nisjes dhe hyrja janë identike, kështu që nuk shfaqen më dy hyrje njëra pas tjetrës. Logoja dhe emri qëndrojnë, një dritë e butë kalon mbi vijën e artë dhe pastaj hapet aplikacioni.
+  - Në shfletues, logoja shfaqet butë, pastaj vjen emri "Xhamia e Fshatit Ratkoc" dhe hapet vija e artë.
 - Njoftimet publikohen duke ndryshuar `data/njoftime.json` në GitHub; si shembull është vënë njoftimi për hytbenë e xhumasë.
 
 ## 3.8.0
