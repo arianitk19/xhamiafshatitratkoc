@@ -1,7 +1,7 @@
 /* app.js — Bootstrap */
 (function(global){
 'use strict';
-const APP_VERSION='3.9.0';
+const APP_VERSION='3.9.1';
 /* Hyrja: lë animacionin e logos të përfundojë (min. ~1.6 s), pastaj dalje e butë */
 const SPLASH_MIN=2400; // hyrja zgjat të paktën 2 sekonda
 let _splashDone=false;
