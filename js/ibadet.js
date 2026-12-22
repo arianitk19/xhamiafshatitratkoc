@@ -32,6 +32,7 @@ const IC={
   calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M15.5 13.2a2.6 2.6 0 1 0 0 4.6 3.2 3.2 0 1 1 0-4.6z"/></svg>',
   news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l6 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/><path d="M7 15l1.2 4.5"/></svg>',
   pin:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l3 3.2H6z"/></svg>',
+  place:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
   clock:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
   sunrise:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18h18"/><path d="M6 14a6 6 0 0 1 12 0"/><path d="M12 4v3M4.9 7.9l1.4 1.4M19.1 7.9l-1.4 1.4"/></svg>',
@@ -503,7 +504,7 @@ function newsCard(n,isNew){
     '<div class="nw-meta"><span class="nw-type">'+esc(N.typeLabel(n.lloji))+'</span>'+(n.ngjitur?'<span class="nw-pin">'+IC.pin+'I rëndësishëm</span>':'')+'<span class="nw-date">'+esc(N.fmtDate(n.data))+'</span></div>'+
     '<h3 class="nw-title">'+(isNew?'<i class="nw-dot" aria-label="I ri"></i>':'')+esc(n.titulli)+'</h3>'+
     (n.teksti?'<p class="nw-text">'+esc(n.teksti)+'</p>':'')+
-    (n.ora||n.vendi?'<p class="nw-when">'+IC.clock+'<span>'+esc([n.ora?'Ora '+n.ora:'',n.vendi||''].filter(Boolean).join(' · '))+'</span></p>':'')+
+    (n.ora||n.vendi?'<p class="nw-when">'+(n.ora?IC.clock:IC.place)+'<span>'+esc([n.ora?'Ora '+n.ora:'',n.vendi||''].filter(Boolean).join(' · '))+'</span></p>':'')+
   '</article>';
 }
 async function renderNews(host){

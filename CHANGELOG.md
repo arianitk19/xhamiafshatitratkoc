@@ -11,7 +11,7 @@
   - Vjen një herë, ndërmjet 06:30 dhe 22:00, edhe kur aplikacioni është i mbyllur.
   - Ndizet ose fiket te Cilësimet → "Njoftimet e xhamisë".
 - **Zekati u hoq** nga aplikacioni.
-- Njoftimet publikohen duke ndryshuar `data/njoftime.json` në GitHub; shembulli është brenda skedarit.
+- Njoftimet publikohen duke ndryshuar `data/njoftime.json` në GitHub; si shembull është vënë njoftimi për hytbenë e xhumasë.
 
 ## 3.8.0
 

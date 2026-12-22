@@ -39,7 +39,7 @@ Teksti nën çelësin "Më njofto për namazin":
 ## Si publikohet një njoftim i xhamisë
 
 1. Në GitHub hap `data/njoftime.json` dhe shtyp lapsin (Edit).
-2. Brenda `"njoftime": [ ]` shto një njoftim si `_shembull` në krye të skedarit: `data`, `lloji`, `titulli`, `teksti`, dhe sipas dëshirës `ora`, `vendi`, `deri`, `ngjitur`.
+2. Brenda `"njoftime": [ ]` shto një njoftim si ai që është në skedar (hytbeja e xhumasë): `data`, `lloji`, `titulli`, `teksti`, dhe sipas dëshirës `ora`, `vendi`, `deri`, `ngjitur`.
 3. Shtyp **Commit changes**. Pas 1–2 minutash njoftimi shfaqet te Ibadeti → Njoftimet e xhamisë, dhe telefonat me njoftime aktive marrin njoftimin (ndërmjet 06:30 dhe 22:00).
 
 ## Si funksionon

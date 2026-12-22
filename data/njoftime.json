@@ -1,14 +1,12 @@
 {
-  "_udhezime": "Për të publikuar një njoftim: kopjo shembullin nga '_shembull' brenda listës 'njoftime' dhe ndrysho fushat. 'data' = dita e publikimit (VVVV-MM-DD). 'deri' (opsionale) = pas kësaj date njoftimi kalon te 'Njoftimet e kaluara'. 'lloji': info, aktivitet, mesim, xhenaze, ramazan ose bajram. 'ora' dhe 'vendi' janë opsionale. 'ngjitur': true e mban në krye si 'I rëndësishëm'. Kur ruhet ndryshimi në GitHub, njoftimi shfaqet në aplikacion dhe telefonat me njoftime aktive marrin një njoftim (ndërmjet 06:30 dhe 22:00).",
-  "_shembull": {
-    "data": "2026-12-24",
-    "lloji": "mesim",
-    "titulli": "Mësimi i Kuranit për fëmijë",
-    "teksti": "Fillon mësimi i rregullt i Kuranit për fëmijë çdo të shtunë dhe të diel.",
-    "ora": "10:00",
-    "vendi": "Xhamia e Fshatit Ratkoc",
-    "deri": "2027-01-31",
-    "ngjitur": false
-  },
-  "njoftime": []
+  "_udhezime": "Për të publikuar një njoftim: kopjo një objekt brenda listës 'njoftime' dhe ndrysho fushat. 'data' = dita e publikimit (VVVV-MM-DD). 'deri' (opsionale) = pas kësaj date njoftimi kalon te 'Njoftimet e kaluara'. 'lloji': info, aktivitet, mesim, xhenaze, ramazan ose bajram. 'ora' dhe 'vendi' janë opsionale. 'ngjitur': true e mban në krye si 'I rëndësishëm'. Kur ruhet ndryshimi në GitHub, njoftimi shfaqet në aplikacion dhe telefonat me njoftime aktive marrin një njoftim (ndërmjet 06:30 dhe 22:00).",
+  "njoftime": [
+    {
+      "data": "2026-12-22",
+      "lloji": "info",
+      "titulli": "Hytbeja dhe namazi i xhumasë",
+      "teksti": "Çdo të premte hytbeja dhe namazi i xhumasë mbahen në xhami në kohën e drekës.",
+      "vendi": "Xhamia e Fshatit Ratkoc"
+    }
+  ]
 }
