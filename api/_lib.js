@@ -17,6 +17,10 @@ const LABELS = { Fajr:'Sabahu', Sunrise:'Lindja', Dhuhr:'Dreka', Asr:'Ikindia', 
 const GEN = { Fajr:'sabahut', Sunrise:'lindjes së diellit', Dhuhr:'drekës', Asr:'ikindisë', Maghrib:'akshamit', Isha:'jacisë' };
 const ORDER = ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
 const SUBS_KEY = 'xr:subs';
+/* Njoftimet e xhamisë (data/njoftime.json) — çdo ndryshim në GitHub sjell një deploy të ri */
+let NEWS = { njoftime: [] };
+try { NEWS = require('../data/njoftime.json'); } catch (e) {}
+const NEWS_TYPES = { info:'Njoftim', aktivitet:'Aktivitet', mesim:'Mësim', xhenaze:'Xhenaze', ramazan:'Ramazan', bajram:'Bajram' };
 
 /* ---------- Redis (Upstash REST) ---------- */
 function redisCfg(){
@@ -112,6 +116,28 @@ function message(k, kind, before, time, friday){
   return { title:'Hyri koha e ' + g + ' · ' + time, body:'Allahu Ekber! Eja në namaz.' };
 }
 
+/* ---------- Njoftimet e xhamisë ---------- */
+function ymdNum(s){ const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +(m[1] + m[2] + m[3]) : null; }
+/* Njoftimet që duhen dërguar tani: aktive dhe të publikuara këto 3 ditët e fundit */
+function freshNews(now, list){
+  const today = +now.ymd.replace(/-/g, '');
+  const t = new Date(Date.UTC(now.y, now.m - 1, now.d - 3));
+  const from = t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate();
+  return ((list || NEWS).njoftime || []).filter(n => {
+    if (!n || !String(n.titulli || '').trim()) return false;
+    const d = ymdNum(n.data), deri = ymdNum(n.deri);
+    if (!d || d > today || d < from) return false;
+    return !(deri && deri < today);
+  }).map(n => ({ n, id: crypto.createHash('sha256').update(String(n.data) + '|' + String(n.titulli)).digest('hex').slice(0, 20) }));
+}
+function newsMessage(n){
+  const type = NEWS_TYPES[n.lloji] || 'Njoftim';
+  let body = String(n.teksti || '').replace(/\s+/g, ' ').trim();
+  if (body.length > 150) body = body.slice(0, 147).replace(/\s+\S*$/, '') + '…';
+  const when = [n.ora ? 'Ora ' + n.ora : '', n.vendi || ''].filter(Boolean).join(' · ');
+  return { title: type + ' · ' + String(n.titulli).trim(), body: body || when || 'Njoftim i ri nga Xhamia e Fshatit Ratkoc.' };
+}
+
 function readJson(req){
   return new Promise(resolve => {
     if (req.body && typeof req.body === 'object') return resolve(req.body);
@@ -121,4 +147,4 @@ function readJson(req){
 }
 function send(res, code, obj){ res.statusCode = code; res.setHeader('Content-Type','application/json; charset=utf-8'); res.setHeader('Cache-Control','no-store'); res.end(JSON.stringify(obj)); }
 
-module.exports = { vapidKeys, redis, redisCfg, webpush, pushConfigured, subId, localNow, timesFor, message, hhmm, readJson, send, ORDER, LABELS, SUBS_KEY };
+module.exports = { freshNews, newsMessage, vapidKeys, redis, redisCfg, webpush, pushConfigured, subId, localNow, timesFor, message, hhmm, readJson, send, ORDER, LABELS, SUBS_KEY };

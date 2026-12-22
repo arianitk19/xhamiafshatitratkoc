@@ -293,3 +293,54 @@ html.is-standalone .sp2-logo{animation:none;opacity:1}
 /* v3.8 — Hyrja: në iPhone të instaluar, logoja dhe emri janë tashmë në ekranin e nisjes (identik) —
    pa animacion hyrjeje, vetëm dalje e butë te aplikacioni */
 html.is-standalone .sp2-caps,html.is-standalone .sp2-rule{animation:none;opacity:1;transform:none}
+
+/* ===================== v3.9 · Njoftimet e xhamisë ===================== */
+.ib-tile-badge{position:absolute;top:.85rem;right:.85rem;min-width:22px;height:22px;padding:0 .4rem;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#183F35;background:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.18)}
+.ib-tile-badge[hidden]{display:none}
+.nw-chips{display:flex;gap:.45rem;overflow-x:auto;padding:.1rem .1rem .25rem;margin:0 -.1rem .85rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nw-chips::-webkit-scrollbar{display:none}
+.nw-chip{flex:none;font:inherit;font-size:.8rem;font-weight:600;padding:.5rem .95rem;min-height:36px;border-radius:99px;cursor:pointer;color:var(--ink-dim);background:rgba(255,255,255,.04);border:1px solid var(--gold-hair);transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.nw-chip.is-on{color:#183F35;background:var(--gold);border-color:var(--gold)}
+.nw-list{display:flex;flex-direction:column;gap:.7rem}
+.nw-card{position:relative;padding:1.05rem 1.1rem 1.1rem;border-radius:20px;background:var(--brand-card,rgba(255,255,255,.04));border:1px solid var(--gold-hair);animation:tileIn .45s var(--ease-out,ease) both}
+.nw-card.is-pinned{border-color:var(--gold-line);background:linear-gradient(135deg,rgba(217,180,106,.10),rgba(217,180,106,.03))}
+.nw-meta{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-size:.68rem;color:var(--ink-dim)}
+.nw-type{font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--gold)}
+.nw-card.t-xhenaze .nw-type{color:#C9D3CE}
+.nw-pin{display:inline-flex;align-items:center;gap:.25rem;font-weight:700;color:var(--gold)}
+.nw-date{margin-left:auto}
+.nw-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.32rem;line-height:1.22;margin:.45rem 0 0;color:var(--ink)}
+.nw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:.45rem;vertical-align:.2em;box-shadow:0 0 0 3px rgba(217,180,106,.2)}
+.nw-text{font-size:.88rem;line-height:1.6;margin-top:.4rem;color:var(--ink-dim);white-space:pre-line}
+.nw-when{display:flex;align-items:center;gap:.4rem;margin-top:.65rem;font-size:.78rem;font-weight:600;color:var(--gold)}
+.nw-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.2rem 1.4rem}
+.nw-empty-ic{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--gold);border:1px solid var(--gold-line)}
+.nw-empty-ic svg{width:28px;height:28px}
+.nw-empty-t{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:700;margin-top:1rem;color:var(--ink)}
+.nw-empty-s{font-size:.82rem;line-height:1.55;margin-top:.35rem;color:var(--ink-dim);max-width:30ch}
+.nw-past{margin-top:1rem}
+.nw-past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;border-radius:16px;font-size:.85rem;font-weight:600;color:var(--ink-dim);border:1px solid var(--gold-hair)}
+.nw-past>summary::-webkit-details-marker{display:none}
+.nw-past>summary span{font-size:.72rem;font-weight:800;padding:.1rem .5rem;border-radius:99px;color:var(--gold);border:1px solid var(--gold-line)}
+.nw-past .nw-card{opacity:.78}
+.nw-alert{width:100%;margin-top:1rem;display:flex;align-items:center;gap:.85rem;text-align:left;padding:1rem;border-radius:20px;cursor:pointer;font:inherit;color:var(--ink)}
+.nw-alert-ic{flex:none;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#183F35;background:var(--gold)}
+.nw-alert-ic svg{width:22px;height:22px}
+.nw-alert.is-on .nw-alert-ic{background:transparent;color:var(--gold);border:1px solid var(--gold-line)}
+.nw-alert-m{flex:1;display:flex;flex-direction:column;gap:.15rem}
+.nw-alert-m b{font-size:.9rem}
+.nw-alert-m small{font-size:.74rem;line-height:1.4;color:var(--ink-dim)}
+.nw-alert-chev{color:var(--ink-dim)}
+html.theme-light .nw-card{background:var(--cream-card,#FFFDF7)}
+html.theme-light .nw-card.is-pinned{background:linear-gradient(135deg,#FBF4E4,#FFFDF7)}
+html.theme-light .nw-chip{background:#FFFDF7;color:#4F6158;border-color:rgba(176,138,67,.28)}
+html.theme-light .nw-chip.is-on{background:#183F35;color:#F4EFE4;border-color:#183F35}
+html.theme-light :is(.nw-type,.nw-pin,.nw-when){color:#8F6E31}
+html.theme-light .nw-card.t-xhenaze .nw-type{color:#4F6158}
+html.theme-light .nw-title,html.theme-light .nw-empty-t{color:#183F35}
+html.theme-light :is(.nw-text,.nw-empty-s,.nw-meta,.nw-alert-m small,.nw-past>summary){color:#4F6158}
+html.theme-light :is(.nw-dot,.ib-tile-badge){background:#B08A43;color:#fff}
+html.theme-light .nw-empty-ic,html.theme-light .nw-alert.is-on .nw-alert-ic{color:#8F6E31;border-color:rgba(176,138,67,.45)}
+html.theme-light .nw-alert-ic{background:#183F35;color:#F4EFE4}
+html.theme-light .nw-past>summary span{color:#8F6E31;border-color:rgba(176,138,67,.45)}
+@media (prefers-reduced-motion:reduce){.nw-card{animation:none}}

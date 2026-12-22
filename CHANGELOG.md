@@ -1,5 +1,18 @@
 # Ndryshimet
 
+## 3.9.0
+
+- **Njoftimet e xhamisë** zënë vendin e Zekatit te Ibadeti:
+  - Ekran i ri me filtra sipas kategorisë: Njoftim, Aktivitet, Mësim, Xhenaze, Ramazan, Bajram.
+  - Njoftimet e rëndësishme qëndrojnë në krye. Njoftimet e reja kanë pikë ari, dhe shenja me numër shfaqet në pllakë dhe në ikonën e aplikacionit.
+  - Ora dhe vendi shfaqen kur jepen. Njoftimet që kanë kaluar ruhen te "Njoftimet e kaluara".
+  - "Shiko të gjitha" në faqen kryesore e hap këtë ekran.
+- **Njoftim në telefon për çdo njoftim të ri të xhamisë:**
+  - Vjen një herë, ndërmjet 06:30 dhe 22:00, edhe kur aplikacioni është i mbyllur.
+  - Ndizet ose fiket te Cilësimet → "Njoftimet e xhamisë".
+- **Zekati u hoq** nga aplikacioni.
+- Njoftimet publikohen duke ndryshuar `data/njoftime.json` në GitHub; shembulli është brenda skedarit.
+
 ## 3.8.0
 
 - **Hyrja:** ekrani i nisjes në iPhone/iPad dhe hyrja në aplikacion janë tani identike: logoja, emri "Xhamia e Fshatit Ratkoc" dhe vija e artë. Kur hapet nga ikona nuk kërcen asgjë, vetëm një kalim i butë te aplikacioni. Bismilja në arabisht u hoq nga hyrja.

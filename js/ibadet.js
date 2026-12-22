@@ -1,5 +1,5 @@
 /* ibadet.js — Moduli "Ibadeti": Kibla, Tesbih, Dhikri & Duatë, Kalendari islam
- * (me festat, muajin hixhri dhe imsakinë e Ramazanit) dhe Zekati.
+ * (me festat, muajin hixhri dhe imsakinë e Ramazanit) dhe Njoftimet e xhamisë.
  * Modul i pavarur: XR_Ibadet. Nuk prek logjikën ekzistuese. */
 (function(global){
 'use strict';
@@ -30,7 +30,9 @@ const IC={
   tesbih:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="19" r="1.6"/></svg>',
   adhkar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21c-1.7-1.3-3-3.5-3-6.5V9.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 21c1.7-1.3 3-3.5 3-6.5V9.5a1.5 1.5 0 0 0-3 0V13"/><path d="M7 13V6a1.5 1.5 0 0 1 3 0v6M17 13V6a1.5 1.5 0 0 0-3 0v6"/><path d="M10 7.5V4a1.5 1.5 0 0 1 3 0v3.5"/></svg>',
   calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M15.5 13.2a2.6 2.6 0 1 0 0 4.6 3.2 3.2 0 1 1 0-4.6z"/></svg>',
-  zakat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/><path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg>',
+  news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l6 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/><path d="M7 15l1.2 4.5"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l3 3.2H6z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
   sunrise:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18h18"/><path d="M6 14a6 6 0 0 1 12 0"/><path d="M12 4v3M4.9 7.9l1.4 1.4M19.1 7.9l-1.4 1.4"/></svg>',
   sunset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18h18"/><path d="M6 14a6 6 0 0 1 12 0"/><path d="M12 9V4m-2 3 2 2 2-2"/></svg>',
@@ -49,7 +51,7 @@ const TOOLS=[
   {id:'tesbih',title:'Tesbihu',sub:'Numërues digjital',ic:'tesbih'},
   {id:'adhkar',title:'Dhikri & Duatë',sub:'Mëngjes, mbrëmje, pas namazit',ic:'adhkar'},
   {id:'kalendari',title:'Kalendari islam',sub:'Festat, muaji hixhri, imsakia',ic:'calendar'},
-  {id:'zekati',title:'Zekati',sub:'Llogarit zekatin tënd',ic:'zakat'}
+  {id:'njoftimet',title:'Njoftimet e xhamisë',sub:'Aktivitete, mësime, xhenaze',ic:'news'}
 ];
 
 const I={booted:false,view:'hub',prefs:null,qibla:{},tes:{},adh:{cat:'mengjes'},cal:{offset:0},events:null,official:null};
@@ -492,51 +494,53 @@ async function renderHomeWidget(){
 }
 
 /* =====================================================================
-   ZEKATI
+   NJOFTIMET E XHAMISË
    ===================================================================== */
-const NISAB_GOLD=85,NISAB_SILVER=595,RATE=0.025;
-function renderZakat(host){
-  const z=Object.assign({},S().DEFAULTS.zakat,I.prefs.zakat||{});
-  const fld=function(id,label,hint,val,suffix){return '<label class="z-field"><span class="z-lbl">'+label+'</span><span class="z-inp"><input type="number" inputmode="decimal" min="0" step="any" id="'+id+'" value="'+(val==null||val===0?'':val)+'" placeholder="0" /><em>'+suffix+'</em></span>'+(hint?'<span class="z-hint">'+hint+'</span>':'')+'</label>'};
-  host.innerHTML=
-    '<div class="glass-card p-5"><p class="eyebrow">Çmimet aktuale</p><p class="text-xs text-ink-dim mt-1">Shkruaj çmimin e sotëm për gram (p.sh. nga argjendaria ose banka). Nisabi llogaritet prej tyre.</p>'+
-      '<div class="z-grid mt-3">'+fld('zGoldP','Ari (për gram)','',z.goldPrice,'€')+fld('zSilverP','Argjendi (për gram)','opsionale',z.silverPrice,'€')+'</div></div>'+
-    '<div class="glass-card p-5 mt-3"><p class="eyebrow">Pasuria që ka kaluar një vit</p>'+
-      '<div class="z-grid mt-3">'+fld('zCash','Para në dorë & bankë','',z.cash,'€')+fld('zGold','Ar','',z.gold,'g')+fld('zSilver','Argjend','',z.silver,'g')+fld('zOther','Mall tregtar & të tjera','',z.other,'€')+fld('zDebts','Borxhet që duhet t’i kthesh','zbriten',z.debts,'€')+'</div></div>'+
-    '<div class="glass-card zakat-result p-5 mt-3" id="zRes"></div>'+
-    '<p class="text-xs text-ink-dim mt-3 leading-relaxed">Zekati është 2.5% e pasurisë neto kur ajo arrin nisabin (vlera e 85 g ari) dhe ka kaluar një vit hënor. Për raste të veçanta (bujqësi, bagëti, biznes) konsultohu me imamin.</p>';
-  $$('input',host).forEach(function(i){i.addEventListener('input',calcZakat)});
-  calcZakat();
+const NEWS_TYPES=[['all','Të gjitha'],['info','Njoftim'],['aktivitet','Aktivitet'],['mesim','Mësim'],['xhenaze','Xhenaze'],['ramazan','Ramazan'],['bajram','Bajram']];
+function newsCard(n,isNew){
+  const N=global.XR_News;
+  return '<article class="nw-card'+(n.ngjitur?' is-pinned':'')+(isNew?' is-new':'')+' t-'+esc(n.lloji||'info')+'">'+
+    '<div class="nw-meta"><span class="nw-type">'+esc(N.typeLabel(n.lloji))+'</span>'+(n.ngjitur?'<span class="nw-pin">'+IC.pin+'I rëndësishëm</span>':'')+'<span class="nw-date">'+esc(N.fmtDate(n.data))+'</span></div>'+
+    '<h3 class="nw-title">'+(isNew?'<i class="nw-dot" aria-label="I ri"></i>':'')+esc(n.titulli)+'</h3>'+
+    (n.teksti?'<p class="nw-text">'+esc(n.teksti)+'</p>':'')+
+    (n.ora||n.vendi?'<p class="nw-when">'+IC.clock+'<span>'+esc([n.ora?'Ora '+n.ora:'',n.vendi||''].filter(Boolean).join(' · '))+'</span></p>':'')+
+  '</article>';
 }
-let _zSave=null;
-function calcZakat(){
-  const v=function(id){const e=$('#'+id);const n=e?parseFloat(String(e.value).replace(',','.')):0;return isFinite(n)&&n>0?n:0};
-  const z={goldPrice:v('zGoldP')||null,silverPrice:v('zSilverP')||null,cash:v('zCash'),gold:v('zGold'),silver:v('zSilver'),other:v('zOther'),debts:v('zDebts')};
-  clearTimeout(_zSave);_zSave=setTimeout(function(){S().setPrefs({zakat:z})},500);
-  const res=$('#zRes');if(!res)return;
-  const eur=function(n){const f=n.toFixed(2).split('.');return f[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+f[1]+' €'};
-  if(!z.goldPrice){res.innerHTML='<p class="eyebrow">Rezultati</p><p class="text-sm mt-2" style="color:var(--ink-dim)">Shkruaj çmimin e arit për gram që të llogaritet nisabi.</p>';return}
-  const assets=z.cash+z.gold*z.goldPrice+(z.silverPrice?z.silver*z.silverPrice:0)+z.other;
-  const net=Math.max(0,assets-z.debts);
-  const nisab=NISAB_GOLD*z.goldPrice;
-  const due=net>=nisab;
-  const zk=due?net*RATE:0;
-  res.innerHTML='<p class="eyebrow">Rezultati</p>'+
-    '<div class="z-rows mt-3"><div><span>Pasuria neto</span><b>'+eur(net)+'</b></div><div><span>Nisabi (85 g ari)</span><b>'+eur(nisab)+'</b></div></div>'+
-    '<div class="z-total'+(due?' is-due':'')+'"><span>'+(due?'Zekati yt (2.5%)':'Nuk je obligues për zekat')+'</span><b>'+(due?eur(zk):'—')+'</b></div>'+
-    (!due&&net>0?'<p class="text-xs text-ink-dim mt-2">Të mungojnë '+eur(nisab-net)+' deri te nisabi.</p>':'')+
-    (z.silver>0&&!z.silverPrice?'<p class="text-xs mt-2" style="color:#fbbf24">Shkruaj çmimin e argjendit që të llogaritet edhe argjendi.</p>':'');
+async function renderNews(host){
+  const N=global.XR_News;
+  if(!N){host.innerHTML='<div class="glass-card p-5"><p class="text-sm">Njoftimet nuk u ngarkuan.</p></div>';return}
+  host.innerHTML='<div class="glass-card p-5"><p class="text-sm" style="color:var(--ink-dim)">Duke ngarkuar…</p></div>';
+  const d=await N.data();
+  const seen=N.seenSet();
+  const filt=I.newsFilter||'all';
+  const present={};d.active.concat(d.past).forEach(function(n){present[n.lloji||'info']=1});
+  const chips=NEWS_TYPES.filter(function(t){return t[0]==='all'||present[t[0]]});
+  const act=d.active.filter(function(n){return filt==='all'||(n.lloji||'info')===filt});
+  const past=d.past.filter(function(n){return filt==='all'||(n.lloji||'info')===filt});
+  const p=I.prefs||{};const no=Object.assign({},S().DEFAULTS.notif,p.notif||{});
+  const pushOn=!!(p.notificationsEnabled&&no.news!==false);
+  let h='';
+  if(chips.length>2)h+='<div class="nw-chips" role="tablist">'+chips.map(function(t){return '<button type="button" class="nw-chip'+(t[0]===filt?' is-on':'')+'" data-nf="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
+  if(act.length)h+='<div class="nw-list">'+act.map(function(n){return newsCard(n,!seen.has(N.id(n)))}).join('')+'</div>';
+  else h+='<div class="glass-card nw-empty"><span class="nw-empty-ic">'+IC.news+'</span><p class="nw-empty-t">'+(filt==='all'?'Nuk ka njoftime aktive':'Nuk ka njoftime në këtë kategori')+'</p><p class="nw-empty-s">Këtu publikohen aktivitetet, mësimet, xhenazet dhe lajmet e Xhamisë së Fshatit Ratkoc.</p></div>';
+  if(past.length)h+='<details class="nw-past"><summary>Njoftimet e kaluara <span>'+past.length+'</span></summary><div class="nw-list mt-3">'+past.map(function(n){return newsCard(n,false)}).join('')+'</div></details>';
+  h+='<button type="button" class="glass-card nw-alert'+(pushOn?' is-on':'')+'" id="nwAlert"><span class="nw-alert-ic">'+IC.news+'</span><span class="nw-alert-m"><b>'+(pushOn?'Njoftimet në telefon janë aktive':'Merr njoftim në telefon')+'</b><small>'+(pushOn?'Do të të vijë njoftim sa herë që xhamia publikon një njoftim të ri.':'Aktivizo njoftimet që të mësosh menjëherë për çdo njoftim të ri të xhamisë.')+'</small></span><span class="nw-alert-chev">'+IC.chev+'</span></button>';
+  host.innerHTML=h;
+  $$('[data-nf]',host).forEach(function(b){b.addEventListener('click',function(){I.newsFilter=b.getAttribute('data-nf');hap(6);renderNews(host)})});
+  const al=$('#nwAlert',host);if(al)al.addEventListener('click',function(){try{global.XR_UI.setTab('cilesimet')}catch(e){}});
+  N.markSeen();
 }
 
 /* =====================================================================
    NAVIGIMI I MODULIT
    ===================================================================== */
-const VIEWS={qibla:{t:'Kibla',r:renderQibla},tesbih:{t:'Tesbihu',r:renderTesbih},adhkar:{t:'Dhikri & Duatë',r:renderAdhkar},kalendari:{t:'Kalendari islam',r:renderCalendar},zekati:{t:'Zekati',r:renderZakat}};
+const VIEWS={qibla:{t:'Kibla',r:renderQibla},tesbih:{t:'Tesbihu',r:renderTesbih},adhkar:{t:'Dhikri & Duatë',r:renderAdhkar},kalendari:{t:'Kalendari islam',r:renderCalendar},njoftimet:{t:'Njoftimet e xhamisë',r:renderNews}};
 function renderHub(){
   const hub=$('#ibHubGrid');if(!hub||hub.dataset.ready)return;
   hub.dataset.ready='1';
-  hub.innerHTML=TOOLS.map(function(t,i){return '<button class="ib-tile'+(i===0?' is-wide':'')+'" data-ib="'+t.id+'" type="button" style="--d:'+(i*60)+'ms"><span class="ib-tile-ic">'+IC[t.ic]+'</span><span class="ib-tile-t">'+t.title+'</span><span class="ib-tile-s">'+t.sub+'</span></button>'}).join('');
+  hub.innerHTML=TOOLS.map(function(t,i){return '<button class="ib-tile'+(i===0?' is-wide':'')+'" data-ib="'+t.id+'" type="button" style="--d:'+(i*60)+'ms"><span class="ib-tile-ic">'+IC[t.ic]+'</span>'+(t.id==='njoftimet'?'<span class="ib-tile-badge" id="ibNewsBadge" hidden></span>':'')+'<span class="ib-tile-t">'+t.title+'</span><span class="ib-tile-s">'+t.sub+'</span></button>'}).join('');
   $$('[data-ib]',hub).forEach(function(b){b.addEventListener('click',function(){open(b.dataset.ib)})});
+  try{global.XR_News&&global.XR_News.syncBadge()}catch(e){}
 }
 async function open(view){
   if(!VIEWS[view])return;

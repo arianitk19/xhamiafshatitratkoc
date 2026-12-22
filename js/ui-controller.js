@@ -264,6 +264,7 @@ function renderSettings(){
   const no=Object.assign({},global.XR_Storage.DEFAULTS.notif,state.prefs.notif||{});
   $$('#notifPrayers [data-np]').forEach(function(b){b.classList.toggle('is-on',!!(no.prayers&&no.prayers[b.getAttribute('data-np')]))});
   $$('#notifBefore [data-b]').forEach(function(b){b.classList.toggle('is-active',parseInt(b.getAttribute('data-b'),10)===no.before)});
+  sc('#setNotifNews',no.news!==false);
   const nOpts=$('#notifOptions');if(nOpts)nOpts.classList.toggle('is-off',!state.prefs.notificationsEnabled);
   const pushOn=!!(state.prefs.push&&state.prefs.push.active);
   const nb=$('#notifBadge');
@@ -336,6 +337,13 @@ function wireSettings(){
       await global.XR_Notifications.setOptions({before:parseInt(b.getAttribute('data-b'),10)});
       state.prefs=await global.XR_Storage.getPrefs();renderSettings();
     });
+  });
+  const nn=$('#setNotifNews');
+  if(nn)nn.addEventListener('change',async function(ev){
+    tinyHaptic();
+    await global.XR_Notifications.setOptions({news:ev.target.checked});
+    state.prefs=await global.XR_Storage.getPrefs();renderSettings();
+    toast(ev.target.checked?'Do të njoftohesh për njoftimet e reja të xhamisë.':'Njoftimet e xhamisë u çaktivizuan.','info');
   });
   const a=$('#setAdhanEnabled');
   if(a)a.addEventListener('change',async function(ev){

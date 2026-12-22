@@ -1,4 +1,14 @@
 {
-  "_udhezime": "Për të shtuar një njoftim: kopjo një objekt brenda 'njoftime' dhe ndrysho fushat. 'data' në formatin VVVV-MM-DD. 'deri' (opsionale) = data kur njoftimi fshihet vetë. 'lloji' mund të jetë: info, aktivitet, mesim, xhenaze, ramazan, bajram. 'ngjitur': true e mban njoftimin në krye.",
+  "_udhezime": "Për të publikuar një njoftim: kopjo shembullin nga '_shembull' brenda listës 'njoftime' dhe ndrysho fushat. 'data' = dita e publikimit (VVVV-MM-DD). 'deri' (opsionale) = pas kësaj date njoftimi kalon te 'Njoftimet e kaluara'. 'lloji': info, aktivitet, mesim, xhenaze, ramazan ose bajram. 'ora' dhe 'vendi' janë opsionale. 'ngjitur': true e mban në krye si 'I rëndësishëm'. Kur ruhet ndryshimi në GitHub, njoftimi shfaqet në aplikacion dhe telefonat me njoftime aktive marrin një njoftim (ndërmjet 06:30 dhe 22:00).",
+  "_shembull": {
+    "data": "2026-12-24",
+    "lloji": "mesim",
+    "titulli": "Mësimi i Kuranit për fëmijë",
+    "teksti": "Fillon mësimi i rregullt i Kuranit për fëmijë çdo të shtunë dhe të diel.",
+    "ora": "10:00",
+    "vendi": "Xhamia e Fshatit Ratkoc",
+    "deri": "2027-01-31",
+    "ngjitur": false
+  },
   "njoftime": []
 }
