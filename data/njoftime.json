@@ -1,4 +1,12 @@
 {
-  "_udhezime": "Për të shtuar një njoftim: kopjo një objekt brenda 'njoftime' dhe ndrysho fushat. 'data' në formatin VVVV-MM-DD. 'deri' (opsionale) = data kur njoftimi fshihet vetë. 'lloji' mund të jetë: info, aktivitet, mesim, xhenaze, ramazan, bajram. 'ngjitur': true e mban njoftimin në krye.",
-  "njoftime": []
+  "_udhezime": "Për të publikuar një njoftim: kopjo një objekt brenda listës 'njoftime' dhe ndrysho fushat. 'data' = dita e publikimit (VVVV-MM-DD). 'deri' (opsionale) = pas kësaj date njoftimi kalon te 'Njoftimet e kaluara'. 'lloji': info, aktivitet, mesim, xhenaze, ramazan ose bajram. 'ora' dhe 'vendi' janë opsionale. 'ngjitur': true e mban në krye si 'I rëndësishëm'. Kur ruhet ndryshimi në GitHub, njoftimi shfaqet në aplikacion dhe telefonat me njoftime aktive marrin një njoftim (ndërmjet 06:30 dhe 22:00).",
+  "njoftime": [
+    {
+      "data": "2026-12-22",
+      "lloji": "info",
+      "titulli": "Hytbeja dhe namazi i xhumasë",
+      "teksti": "Çdo të premte hytbeja dhe namazi i xhumasë mbahen në xhami në kohën e drekës.",
+      "vendi": "Xhamia e Fshatit Ratkoc"
+    }
+  ]
 }

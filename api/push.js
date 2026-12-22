@@ -11,14 +11,18 @@ function cleanPrefs(p){
   p = p || {};
   const prayers = {};
   L.ORDER.forEach(k => { prayers[k] = !!(p.prayers && p.prayers[k]); });
-  const before = [0, 5, 10, 15, 30].indexOf(+p.before) >= 0 ? +p.before : 10;
-  return { prayers, before, atTime: p.atTime !== false };
+  const before = [0, 5, 10, 15, 30].indexOf(+p.before) >= 0 ? +p.before : 0;
+  return { prayers, before, atTime: p.atTime !== false, news: p.news !== false };
 }
 function validSub(s){ return s && typeof s.endpoint === 'string' && /^https:\/\//.test(s.endpoint) && s.keys && s.keys.p256dh && s.keys.auth; }
 
 module.exports = async (req, res) => {
   try {
-    if (req.method === 'GET') return L.send(res, 200, { configured: L.pushConfigured(), publicKey: process.env.VAPID_PUBLIC_KEY || null });
+    if (req.method === 'GET'){
+      if (!L.pushConfigured()) return L.send(res, 200, { configured: false, publicKey: null });
+      const k = await L.vapidKeys();
+      return L.send(res, 200, { configured: true, publicKey: k.publicKey });
+    }
     if (req.method !== 'POST') return L.send(res, 405, { error: 'Metoda nuk lejohet' });
     if (!L.pushConfigured()) return L.send(res, 503, { error: 'Njoftimet push nuk janë konfiguruar në server' });
     const body = await L.readJson(req);
@@ -37,7 +41,7 @@ module.exports = async (req, res) => {
     if (body.op === 'test'){
       if (!validSub(body.subscription)) return L.send(res, 400, { error: 'Abonim i pavlefshëm' });
       const now = L.localNow();
-      await L.webpush().sendNotification(body.subscription, JSON.stringify({
+      await (await L.webpush()).sendNotification(body.subscription, JSON.stringify({
         title: 'Xhamia e Ratkocit',
         body: 'Njoftimet funksionojnë. Do të njoftoheni për çdo kohë namazi, edhe kur aplikacioni është i mbyllur.',
         tag: 'test-' + now.ymd + '-' + now.min, url: './index.html?tab=namazi'

@@ -7,7 +7,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 const WD=['e Diel','e Hënë','e Martë','e Mërkurë','e Enjte','e Premte','e Shtunë'];
 const MO=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
 const TYPES={info:'Njoftim',aktivitet:'Aktivitet',mesim:'Mësim',xhenaze:'Xhenaze',ramazan:'Ramazan',bajram:'Bajram'};
-const N={items:[],expanded:false};
+const N={items:[],past:[],raw:null,loaded:null};
 /* Njoftimet e palexuara: shenjë (badge) në ikonën e aplikacionit (iPhone iOS 16.4+, Android, desktop) */
 const SEEN_KEY='xr.news.seen';
 function nid(n){return String(n.data||'')+'|'+String(n.titulli||'')}
@@ -15,6 +15,7 @@ function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(SEEN_KEY)|
 function unseen(){const s=seenSet();return N.items.filter(function(n){return !s.has(nid(n))})}
 function syncBadge(){
   const c=unseen().length;
+  const tb=document.getElementById('ibNewsBadge');if(tb){tb.hidden=!c;tb.textContent=c>9?'9+':String(c)}
   try{if('setAppBadge' in navigator){if(c>0)navigator.setAppBadge(c).catch(function(){});else navigator.clearAppBadge().catch(function(){})}}catch(e){}
 }
 function markSeen(){
@@ -43,9 +44,14 @@ async function load(){
     try{return await global.XR_Storage.getMeta('njoftime')}catch(_){return null}
   }
 }
+function valid(n){return n&&typeof n==='object'&&String(n.titulli||'').trim()}
+function past(list){
+  const today=new Date();today.setHours(0,0,0,0);
+  return(list||[]).filter(valid).filter(function(n){const d=parseYmd(n.deri);return d&&d<today}).sort(function(a,b){return(parseYmd(b.data)||0)-(parseYmd(a.data)||0)}).slice(0,20);
+}
 function active(list){
   const today=new Date();today.setHours(0,0,0,0);
-  return(list||[]).filter(function(n){const d=parseYmd(n.deri);return!d||d>=today}).sort(function(a,b){
+  return(list||[]).filter(valid).filter(function(n){const d=parseYmd(n.deri);return!d||d>=today}).sort(function(a,b){
     if(!!b.ngjitur!==!!a.ngjitur)return b.ngjitur?1:-1;
     return(parseYmd(b.data)||0)-(parseYmd(a.data)||0);
   });
@@ -54,15 +60,15 @@ function render(){
   const host=$('#homeNews');if(!host)return;
   if(!N.items.length){host.innerHTML='';host.style.display='none';return}
   host.style.display='';
-  const shown=N.expanded?N.items:N.items.slice(0,2);
+  const shown=N.items.slice(0,2);
   host.innerHTML='<div class="glass-card p-5 news-card"><div class="flex items-center justify-between"><p class="eyebrow">Njoftimet e xhamisë</p><span class="news-count">'+N.items.length+'</span></div>'+
     '<div class="news-list mt-3">'+shown.map(function(n){
       const d=parseYmd(n.data);
       const isNew=!seenSet().has(nid(n));
       return '<article class="news-item'+(n.ngjitur?' is-pinned':'')+(isNew?' is-new':'')+'"><div class="news-meta"><span class="news-type t-'+esc(n.lloji||'info')+'">'+esc(TYPES[n.lloji]||'Njoftim')+'</span><span>'+fmt(d)+'</span></div><p class="news-title">'+esc(n.titulli)+'</p>'+(n.teksti?'<p class="news-text">'+esc(n.teksti)+'</p>':'')+'</article>';
     }).join('')+'</div>'+
-    (N.items.length>2?'<button type="button" class="link-btn mt-3" id="newsMore">'+(N.expanded?'Shfaq më pak':'Shiko të gjitha ('+N.items.length+')')+'</button>':'')+'</div>';
-  const m=$('#newsMore');if(m)m.addEventListener('click',function(){N.expanded=!N.expanded;render()});
+    '<button type="button" class="link-btn mt-3" id="newsMore">'+(N.items.length>2?'Shiko të gjitha ('+N.items.length+')':'Hap njoftimet e xhamisë')+'</button></div>';
+  const m=$('#newsMore');if(m)m.addEventListener('click',function(){try{global.XR_Ibadet.open('njoftimet')}catch(e){}});
 }
 
 /* ---------- Xhumaja ---------- */
@@ -86,7 +92,8 @@ async function renderJumuah(){
 
 async function boot(){
   const j=await load();
-  N.items=active(j&&j.njoftime);
+  N.raw=j;N.items=active(j&&j.njoftime);N.past=past(j&&j.njoftime);
+  document.dispatchEvent(new CustomEvent('news:updated',{detail:{count:N.items.length}}));
   render();
   syncBadge();scheduleSeen();
   if(!N._wired){N._wired=true;document.addEventListener('tab:changed',scheduleSeen);document.addEventListener('visibilitychange',scheduleSeen)}
@@ -94,6 +101,14 @@ async function boot(){
   document.addEventListener('prayer:source-changed',renderJumuah);
   setInterval(renderJumuah,30*60000);
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,300)});else setTimeout(boot,300);
-global.XR_News={reload:boot,renderJumuah:renderJumuah};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bootOnce,300)});else setTimeout(bootOnce,300);
+function bootOnce(){if(!N.loaded)N.loaded=boot();return N.loaded}
+async function data(){
+  await bootOnce();
+  // rifresko në sfond që njoftimi i ri të shfaqet pa rihapur app-in
+  load().then(function(j){if(!j)return;N.raw=j;N.items=active(j.njoftime);N.past=past(j.njoftime);render();syncBadge()}).catch(function(){});
+  return{active:N.items.slice(),past:N.past.slice()};
+}
+global.XR_News={reload:boot,renderJumuah:renderJumuah,data:data,seenSet:seenSet,id:nid,markSeen:markSeen,syncBadge:syncBadge,
+  typeLabel:function(t){return TYPES[t]||'Njoftim'},fmtDate:function(s){return fmt(parseYmd(s))}};
 })(window);

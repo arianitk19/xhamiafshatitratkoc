@@ -2,7 +2,7 @@
  * Strategjia: kodi i aplikacionit (HTML/JS/CSS/JSON) merret GJITHMONË i freskët nga rrjeti
  * (network-first) dhe kesh-i përdoret vetëm kur s'ka internet — kështu nuk mbetet kurrë
  * version i vjetër, por app-i punon edhe offline. Fotot: stale-while-revalidate. */
-const APP_VERSION='3.8.0';
+const APP_VERSION='3.9.0';
 const STATIC_CACHE='xr-static-'+APP_VERSION;
 const RUNTIME_CACHE='xr-runtime-'+APP_VERSION;
 const PRAYER_CACHE='xr-prayer-'+APP_VERSION;

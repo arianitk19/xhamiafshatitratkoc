@@ -8,53 +8,39 @@ Për të parë nëse është aktiv, hap `https://xhamiafshatitratkoc.vercel.app/
 
 ---
 
-## 1. Baza e të dhënave (falas)
-1. Hap **vercel.com** → projekti **xhamiafshatitratkoc** → skeda **Storage**.
-2. Zgjidh **Create Database** (ose **Browse Marketplace**) → **Upstash** → **Redis**, planin **Free** dhe rajonin **Frankfurt (eu-central-1)**.
-3. Shtyp **Connect** dhe zgjidh projektin **xhamiafshatitratkoc** për të gjitha mjediset (Production, Preview, Development).
+## 1. Baza e të dhënave (falas, me klikime)
+1. Hap **vercel.com**, zgjidh projektin **xhamiafshatitratkoc** dhe shko te skeda **Storage**.
+2. Zgjidh **Create Database** → **Upstash** → **Redis**, planin **Free** dhe rajonin **Frankfurt (eu-central-1)**.
+3. Shtyp **Connect** te projekti **xhamiafshatitratkoc**.
+4. **Deployments → ⋯ → Redeploy.**
 
-Vercel i shton vetë variablat `KV_REST_API_URL` dhe `KV_REST_API_TOKEN`.
+Çelësat e njoftimeve (VAPID) nuk duhen vendosur me dorë. Serveri i krijon vetë herën e parë dhe i ruan në këtë bazë.
+Nëse dëshiron, mund të vendosësh `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` te Environment Variables, dhe atëherë përdoren ato.
 
-## 2. Çelësat (Environment Variables)
-Shko te **Settings → Environment Variables** dhe shto këto katër vlera, secilën për **Production**:
+## 2. Ora që i dërgon njoftimet: GitHub Actions (automatike)
+Nuk duhet bërë asgjë. Skedari `.github/workflows/njoftimet.yml` e thërret serverin çdo minutë, pa asnjë llogari tjetër.
+Për repo publike është falas.
+- Kontroll: te GitHub → **Actions → "Njoftimet e namazit"** duhet të shohësh xhiro që nisin çdo orë dhe punojnë rreth 90 minuta.
+- Për ta nisur menjëherë: **Actions → Njoftimet e namazit → Run workflow**.
+- GitHub e ndal një workflow pas 60 ditësh pa aktivitet. Ky workflow e riaktivizon vetveten në çdo xhiro, dhe nëse prapë ndalet, GitHub dërgon email dhe mjafton **Enable workflow**.
 
-| Emri | Vlera |
-|---|---|
-| `VAPID_PUBLIC_KEY` | çelësi publik |
-| `VAPID_PRIVATE_KEY` | çelësi privat (**sekret**, mos e publiko) |
-| `VAPID_SUBJECT` | `https://xhamiafshatitratkoc.vercel.app` |
-| `CRON_SECRET` | një fjalëkalim i gjatë i rastësishëm (**sekret**) |
-
-Si t'i krijosh çelësat: në kompjuter, brenda dosjes së projektit, ekzekuto
-`npx web-push generate-vapid-keys`
-
-> Çelësat **nuk** vendosen kurrë në GitHub. Skedari `.env.local` është te `.gitignore`.
-
-## 3. Publiko sërish
-Shko te **Deployments** → deploy-i i fundit → **⋯ → Redeploy**.
-
-Pastaj hap `/api/push`. Duhet të shohësh `"configured": true`.
-
-## 4. Ora që i dërgon njoftimet (falas)
-Vercel në planin falas e lejon cron-in vetëm një herë në ditë, prandaj përdorim **cron-job.org**:
-1. Krijo një llogari falas te **https://cron-job.org**.
-2. Zgjidh **Create cronjob** dhe plotëso:
-   - **URL:** `https://xhamiafshatitratkoc.vercel.app/api/cron?key=CRON_SECRET`, ku `CRON_SECRET` zëvendësohet me fjalëkalimin nga hapi 2.
-   - **Execution schedule:** **Every 1 minute**
-   - **Timezone:** Europe/Belgrade
-3. Ruaje. Te **History** çdo thirrje duhet të tregojë `200` dhe `"ok": true`.
-
-## 5. Provo në telefon
+## 3. Provo në telefon
 1. **iPhone:** hap faqen në Safari → **Share → Add to Home Screen**, pastaj hape aplikacionin **nga ikona** (iOS 16.4 ose më i ri).
    **Android:** Chrome → **Instalo aplikacionin** (ose përdore direkt nga Chrome).
 2. Te aplikacioni: **Më shumë → Njoftimet për namaz** → ndize çelësin → **Lejo**.
 3. Shtyp **Provo një njoftim tani**. Duhet të dalë mesazhi **"Njoftimi u dërgua nga serveri"** dhe njoftimi të vijë menjëherë. Provoje edhe me aplikacionin të mbyllur.
 
-Statusi te Cilësimet:
-- **"Aktive"**: njoftimet vijnë edhe me aplikacionin të mbyllur.
-- **"Aktive · lokale"**: serveri nuk është konfiguruar ende (shih hapat 1–4).
+Teksti nën çelësin "Më njofto për namazin":
+- **"Vijnë edhe kur aplikacioni është i mbyllur"**: gjithçka punon.
+- **"Vijnë kur aplikacioni është i hapur"**: serveri nuk është konfiguruar ende (shih hapat 1–2).
 
 ---
+
+## Si publikohet një njoftim i xhamisë
+
+1. Në GitHub hap `data/njoftime.json` dhe shtyp lapsin (Edit).
+2. Brenda `"njoftime": [ ]` shto një njoftim si ai që është në skedar (hytbeja e xhumasë): `data`, `lloji`, `titulli`, `teksti`, dhe sipas dëshirës `ora`, `vendi`, `deri`, `ngjitur`.
+3. Shtyp **Commit changes**. Pas 1–2 minutash njoftimi shfaqet te Ibadeti → Njoftimet e xhamisë, dhe telefonat me njoftime aktive marrin njoftimin (ndërmjet 06:30 dhe 22:00).
 
 ## Si funksionon
 - `api/push.js` regjistron telefonat dhe ruan zgjedhjet e tyre: cilat kohë dhe sa minuta para.

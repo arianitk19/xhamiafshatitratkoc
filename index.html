@@ -138,7 +138,7 @@
     </div>
   </div>
   <script>
-  /* iPhone i instaluar: logoja është tashmë në ekranin e nisjes — mos e rifillo animacionin e saj */
+  /* iPhone i instaluar: shënohet për stilet (hyrja luhet njëlloj kudo) */
   try{if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('is-standalone')}catch(e){}
   </script>
 
@@ -411,7 +411,7 @@
           <div class="mt-5 glass-card p-5 ib-hero">
             <p class="eyebrow">Ibadeti</p>
             <h2 class="font-display font-extrabold text-2xl mt-1 leading-tight">Mjetet e <span class="text-sand">besimtarit</span></h2>
-            <p class="text-xs text-ink-dim mt-1">Kibla, tesbihu, dhikri i përditshëm, kalendari islam dhe zekati — të gjitha edhe pa internet.</p>
+            <p class="text-xs text-ink-dim mt-1">Kibla, tesbihu, dhikri i përditshëm, kalendari islam dhe njoftimet e xhamisë — në një vend.</p>
           </div>
           <div id="ibHubGrid" class="ib-grid mt-4"></div>
         </div>
@@ -494,6 +494,13 @@
                 <button type="button" data-np="Maghrib">Akshami</button>
                 <button type="button" data-np="Isha">Jacia</button>
               </div>
+              <label class="toggle-row mt-2">
+                <div>
+                  <p class="text-sm font-semibold">Njoftimet e xhamisë</p>
+                  <p class="text-xs text-ink-dim">Kur xhamia publikon aktivitet, mësim, xhenaze ose lajm të ri</p>
+                </div>
+                <input type="checkbox" id="setNotifNews" class="toggle" />
+              </label>
               <label class="toggle-row mt-2">
                 <div>
                   <p class="text-sm font-semibold">Ezani (tingull)</p>

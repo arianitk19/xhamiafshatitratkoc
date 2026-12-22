@@ -1,5 +1,21 @@
 # Ndryshimet
 
+## 3.9.0
+
+- **Njoftimet e xhamisë** zënë vendin e Zekatit te Ibadeti:
+  - Ekran i ri me filtra sipas kategorisë: Njoftim, Aktivitet, Mësim, Xhenaze, Ramazan, Bajram.
+  - Njoftimet e rëndësishme qëndrojnë në krye. Njoftimet e reja kanë pikë ari, dhe shenja me numër shfaqet në pllakë dhe në ikonën e aplikacionit.
+  - Ora dhe vendi shfaqen kur jepen. Njoftimet që kanë kaluar ruhen te "Njoftimet e kaluara".
+  - "Shiko të gjitha" në faqen kryesore e hap këtë ekran.
+- **Njoftim në telefon për çdo njoftim të ri të xhamisë:**
+  - Vjen një herë, ndërmjet 06:30 dhe 22:00, edhe kur aplikacioni është i mbyllur.
+  - Ndizet ose fiket te Cilësimet → "Njoftimet e xhamisë".
+- **Zekati u hoq** nga aplikacioni.
+- **Hyrja e re, minimaliste (rreth 2.4 sekonda):**
+  - Logoja shfaqet butë në qendër, emri "Xhamia e Fshatit Ratkoc" vjen poshtë saj dhe vija e artë hapet nga mesi.
+  - Ekrani i nisjes në iPhone tani është vetëm sfondi krem, kështu që hyrja luhet e plotë edhe kur app-i hapet nga ikona.
+- Njoftimet publikohen duke ndryshuar `data/njoftime.json` në GitHub; si shembull është vënë njoftimi për hytbenë e xhumasë.
+
 ## 3.8.0
 
 - **Hyrja:** ekrani i nisjes në iPhone/iPad dhe hyrja në aplikacion janë tani identike: logoja, emri "Xhamia e Fshatit Ratkoc" dhe vija e artë. Kur hapet nga ikona nuk kërcen asgjë, vetëm një kalim i butë te aplikacioni. Bismilja në arabisht u hoq nga hyrja.
@@ -8,6 +24,8 @@
 - **Njoftimet:**
   - U hoq etiketa e statusit ("Aktive · lokale").
   - U hoq "Kujtesa para kohës": njoftimi vjen vetëm kur hyn koha e namazit.
+  - Serveri krijon vetë çelësat e njoftimeve dhe i ruan në Redis, kështu që nuk duhet vendosur asnjë çelës me dorë.
+  - Ora që i dërgon njoftimet është tani një **GitHub Action** (`.github/workflows/njoftimet.yml`), falas dhe pa llogari të tjera. cron-job.org nuk nevojitet më.
 
 ## 3.7.0
 

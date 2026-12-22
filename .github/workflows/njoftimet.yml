@@ -1,0 +1,40 @@
+# Ora e njoftimeve të namazit.
+# Thërret serverin (/api/cron) në çdo minutë, që telefonat të marrin njoftimin kur hyn koha.
+# Serveri dërgon çdo njoftim vetëm një herë, kështu që thirrjet e dyfishta nuk dëmtojnë.
+# Për repo publike GitHub Actions është falas.
+name: Njoftimet e namazit
+
+on:
+  schedule:
+    - cron: '0 * * * *'     # çdo orë nis një xhiro që punon ~90 min (mbivendosje, pa boshllëqe)
+  workflow_dispatch: {}
+
+concurrency:
+  group: njoftimet-e-namazit
+  cancel-in-progress: false  # xhiroja e radhës pret mbarimin e kësaj: ora nuk ndalet kurrë
+
+permissions:
+  actions: write             # vetëm për ta mbajtur të aktivizuar këtë workflow (shih hapin e fundit)
+  contents: read
+
+jobs:
+  ora:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Thirr serverin çdo minutë (90 minuta)
+        env:
+          URL: https://xhamiafshatitratkoc.vercel.app/api/cron
+        run: |
+          end=$(( $(date +%s) + 90*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            curl -sS --max-time 25 "$URL" || true
+            echo
+            sleep $(( 60 - $(date +%s) % 60 ))   # në fillim të çdo minute
+          done
+
+      - name: Mbaje workflow-in aktiv (GitHub i ndal pas 60 ditësh pa aktivitet)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/njoftimet.yml/enable" || true

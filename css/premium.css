@@ -413,25 +413,6 @@ html.theme-light .cal-ev-name{color:#18261F}
 .ramadan-moon svg{width:100%;height:100%}
 .imsak-table td:nth-child(3),.imsak-table td:nth-child(4){font-weight:700;color:var(--sand)}
 
-/* Zekati */
-.z-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
-.z-field{display:flex;flex-direction:column;gap:.35rem}
-.z-lbl{font-size:.72rem;font-weight:600;color:var(--ink-dim)}
-.z-inp{display:flex;align-items:center;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:0 .7rem;transition:border-color .2s ease}
-.z-inp:focus-within{border-color:rgba(191,164,111,.55)}
-.z-inp input{flex:1;width:100%;min-width:0;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-weight:700;font-size:1rem;padding:.7rem 0}
-.z-inp em{font-style:normal;color:var(--gold);font-weight:700;font-size:.85rem}
-.z-hint{font-size:.62rem;color:var(--ink-dim)}
-.z-rows{display:flex;flex-direction:column;gap:.45rem}
-.z-rows div{display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink-dim)}
-.z-rows b{color:var(--ink)}
-.z-total{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;padding:.9rem 1rem;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-weight:700;color:var(--ink-dim)}
-.z-total b{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem}
-.z-total.is-due{background:linear-gradient(135deg,rgba(31,59,44,.85),rgba(24,63,53,.8));border-color:rgba(191,164,111,.45);color:var(--sand)}
-.z-total.is-due b{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-html.theme-light .z-inp{background:rgba(255,255,255,.75);border-color:rgba(0,0,0,.1)}
-html.theme-light .z-inp input,html.theme-light .z-rows b{color:#18261F}
-
 /* ============================ GALERIA ============================ */
 .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
 .gallery-item{animation:tileIn .55s var(--ease-out) both;animation-delay:var(--d,0ms);border-radius:20px}

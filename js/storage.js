@@ -9,7 +9,7 @@ const DEFAULTS=Object.freeze({
   location:{name:'Ratkoc, Rahovec, Kosove',lat:42.40,lng:20.65,tz:'Europe/Belgrade',cityOffset:0},
   lastSync:null,installDismissed:false,bikDataVersion:null,
   // Njoftimet: cilat kohë dhe sa minuta para
-  notif:{prayers:{Fajr:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true},before:0,atTime:true},
+  notif:{prayers:{Fajr:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true},before:0,atTime:true,news:true},
   push:{active:false},
   // Pamja: sfondi me foton e xhamise
   background:'classic',    // 'classic' (e gjelbër, pa foto) | 'front' | 'aerial' | 'dynamic'
@@ -20,8 +20,6 @@ const DEFAULTS=Object.freeze({
   tesbih:{dhikr:0,count:0,target:33,total:0,today:0,day:null,rounds:0},
   // Adhkar: progresi ditor {day, done:{id:count}}
   adhkar:{day:null,done:{}},
-  // Zekati
-  zakat:{goldPrice:null,cash:0,gold:0,silver:0,silverPrice:null,other:0,debts:0},
   // Kurani
   quran:{
     translation:'ahmeti',reciter:'alafasy',fontScale:1,focusMode:false,
@@ -92,7 +90,7 @@ async function getPrefs(){
   p.quran=Object.assign({},DEFAULTS.quran,(rec&&rec.value&&rec.value.quran)||{});
   p.quran.stats=Object.assign({},DEFAULTS.quran.stats,p.quran.stats||{});
   p.location=Object.assign({},DEFAULTS.location,(rec&&rec.value&&rec.value.location)||{});
-  ['ikamet','tesbih','adhkar','zakat','notif','push'].forEach(function(k){p[k]=Object.assign({},DEFAULTS[k],(rec&&rec.value&&rec.value[k])||{})});
+  ['ikamet','tesbih','adhkar','notif','push'].forEach(function(k){p[k]=Object.assign({},DEFAULTS[k],(rec&&rec.value&&rec.value[k])||{})});
   mem.prefs=p;return p;
 }
 async function setPrefs(partial){
@@ -100,7 +98,7 @@ async function setPrefs(partial){
   const nxt=Object.assign({},cur,partial);
   if(partial.location)nxt.location=Object.assign({},cur.location,partial.location);
   if(partial.quran)nxt.quran=Object.assign({},cur.quran,partial.quran);
-  ['ikamet','tesbih','adhkar','zakat','notif','push'].forEach(function(k){if(partial[k])nxt[k]=Object.assign({},cur[k],partial[k])});
+  ['ikamet','tesbih','adhkar','notif','push'].forEach(function(k){if(partial[k])nxt[k]=Object.assign({},cur[k],partial[k])});
   mem.prefs=nxt;
   await put(SP,{key:'main',value:nxt});
   document.dispatchEvent(new CustomEvent('prefs:changed',{detail:nxt,changed:Object.keys(partial)}));
